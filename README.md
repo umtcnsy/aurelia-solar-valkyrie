@@ -1,0 +1,132 @@
+# Aurelia: Solar Valkyrie
+
+[![Play Instant Demo](https://img.shields.io/badge/%E2%96%B6_PLAY_NOW-Instant_Demo-00e701?style=for-the-badge)](https://umtcnsy.github.io/aurelia-solar-valkyrie/play/)
+[![Interactive Share Studio](https://img.shields.io/badge/SHARE_%26_QA_STUDIO-Base_%7C_Social_%7C_Replay-ffd54f?style=for-the-badge)](https://umtcnsy.github.io/aurelia-solar-valkyrie/share/)
+[![Latest Release](https://img.shields.io/badge/release-v8.0.0-8b5cf6?style=for-the-badge)](https://github.com/umtcnsy/aurelia-solar-valkyrie/releases/tag/v8.0.0)
+[![Stake Engine Compliant](https://img.shields.io/badge/Stake_Engine_RGS-100%25_Compliant-1a9fff?style=for-the-badge)](#-stake-engine-rgs--compliance-checklist)
+
+A **6×5 Pay Anywhere** cascading slot game built for **Stake Engine / RGS** compliance, pairing AAA 512×512 baroque-gold jewelry artwork, WebGL bloom & volumetric lighting, dual forked spear lightning choreography, zero-dependency procedural Web Audio synthesis, and a mathematically verified Python RGS simulation suite.
+
+![Aurelia: Solar Valkyrie v8.0.0 Flagship](docs/screenshots/v8_aurelia_flagship_1080p.png)
+
+---
+
+## Live Playable Share Links
+
+Anyone can try the game immediately in desktop or mobile browsers with zero sign-in:
+
+| Link | Description |
+| :--- | :--- |
+| **[Instant Fullscreen Play](https://umtcnsy.github.io/aurelia-solar-valkyrie/play/)** | Opens straight into full-screen playable demo mode (`$10,000.00` virtual credit, 15 Free Spins Bonus, Double Chance, Autoplay, Turbo). |
+| **[Interactive Share & QA Studio](https://umtcnsy.github.io/aurelia-solar-valkyrie/share/)** | Studio-style share bar with 1-click toggles for **Base Demo ($)**, **Social Sweeps (`SC` / `sweeps_en`)**, **Bet Replay (`replay=true`)**, **Popout L (800×450)**, **Popout S (400×225)**, **17 Languages**, and **Legacy Editions**. |
+| **[Social / Stake.US Demo (`SC`)](https://umtcnsy.github.io/aurelia-solar-valkyrie/play/?social=true&currency=XSC)** | Sweepstakes-compliant English (`sweeps_en`) mode with zero prohibited wagering terms and zero `$` prefixes on `SC`/`GC`. |
+| **[Bet Replay Demo](https://umtcnsy.github.io/aurelia-solar-valkyrie/play/?replay=true&mode=BONUS&event=1)** | Auth-free replay viewer with step-by-step tumble playback and cost/multiplier breakdown. |
+| **[Archive: v3.0 Olympus Thunder](https://umtcnsy.github.io/aurelia-solar-valkyrie/share/?edition=v3)** | Playable archived Zeus / Olympus Storm edition. |
+| **[Archive: v1.1 Starlight Princess AAA](https://umtcnsy.github.io/aurelia-solar-valkyrie/share/?edition=v1)** | Playable archived original Stake Dark-Mode Starlight Princess edition. |
+
+> **Want to publish directly to `https://studio.engine.io/share/...`?**
+> Download the pre-packaged `aurelia-solar-valkyrie-v8.0.0-stake-engine-frontend.zip` and `aurelia-solar-valkyrie-v8.0.0-stake-engine-math.zip` assets from the **[v8.0.0 GitHub Release](https://github.com/umtcnsy/aurelia-solar-valkyrie/releases/tag/v8.0.0)** and follow [docs/STAKE_ENGINE_PUBLISH.md](docs/STAKE_ENGINE_PUBLISH.md).
+
+---
+
+## Core Gameplay & Visual Features
+
+- **6×5 Pay Anywhere + Tumble Cascades**: 8+ matching symbols pay anywhere on the 30-cell grid; winning clusters burst into particles while remaining symbols drop and refill continuously until no new clusters form.
+- **2x–500x Baroque Winged Multiplier Medallions**: 4 custom 512×512 2×2-MSAA sculpted 24K filigree & faceted gemstone tiers (`2x–8x` Emerald, `10x–20x` Sapphire, `25x–50x` Imperial Ruby, `100x–500x` Solar Fire-Opal) with 3D beveled gold numerals.
+- **Solar Valkyrie Choreography**:
+  - Idle hand stays completely dark (`opacity: 0`) — ignites only when small multipliers (`2x–20x`) land.
+  - On big multipliers (`25x–500x`), **Aurelia surges to dead-center of the screen** as dual left & right forked lightning bolts strike her spear and fire a Solar Lance straight into the orb.
+  - **5 Celebration Tiers**: `BIG WIN`, `MEGA WIN`, `SUPER WIN`, `SENSATIONAL WIN`, and **`MAX WIN! 5,000x`** with un-dimmed Solar Overdrive.
+- **15 Free Spins & Global Multiplier Pool**: 4+ Valkyrie Crest Scatters award 15 Free Spins (3+ Scatters retrigger +5); every multiplier orb permanently accumulates into the Global Multiplier.
+- **Zero-Dependency Procedural Web Audio Engine**: Synthesizes reel chimes, ascending harmonic tumble chords, scatter tension risers, bass impacts, thunderclaps, and adaptive music via the Web Audio API.
+
+![Center-Stage 500x Solar Spear Lightning Surge](docs/screenshots/v8_center_surge_lightning.png)
+
+---
+
+## Stake Engine RGS & Compliance Checklist
+
+Verified across both the Frontend (`index.html`) and Python Math SDK (`math/starlight_math.py`):
+
+- **Strictly Stateless RGS**: Dynamic `rgs_url` query validation (never hardcoded), `/wallet/authenticate`, `/wallet/play`, and `/wallet/end-round` (strictly skipped on `0x` rounds). No jackpots, gamble features, continuations, or early cashouts.
+- **Micro-Units & Multi-Currency**: Exact `1,000,000 = 1.00` unit math with sub-cent precision across `USD`, `EUR`, `CAD`, `MXN`, `JPY`, `USDT`, `BTC`, `XSC` (`SC`), and `XGC` (`GC`).
+- **Bet Replay Mode (`replay=true`)**: Skips authentication, calls `GET https://{rgs_url}/bet/replay/{game}/{version}/{mode}/{event}`, hides wallet/bet/autoplay chrome, and renders full `Play` / `Play Again` cost & payout summaries (Popout S & Popout L verified).
+- **Stake.US / Social Mode (`social=true`)**: Forces `en` (`sweeps_en` dictionary), removes all `$` prefixes from `SC`/`GC`, strips every restricted wagering term across UI/modals/rules/replay, and uses compliant mode IDs (`BASE`, `DOUBLE_CHANCE`, `BONUS`).
+- **Strict XSS & UX Safeguards**: Zero external fonts, scripts, or CDN calls; zero Stake Engine logos/loaders; confirmation modals before Autoplay and modes > `2x`; `Space` key spin binding; 17 supported locales (`ar, de, en, es, fi, fr, hi, id, ja, ko, pl, pt, ru, tr, zh, vi, da`); verbatim `TM and © 2026 Engine.` legal notice.
+
+### Verified Math Model (`math/publish_files/compliance_report.json`)
+
+| Mode | Cost | Events | RTP | Std Dev (Per-Stake) | Hit Rate | Max Win | Per-Stake CVaR 99 | ETL (>40x) | Status |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `BASE` | `1.0x` | 18,000 | **96.50%** | `12.05` | `25.48%` | `2,515x` | `37.90` (<700) | `0.175` (<0.9) | PASS |
+| `DOUBLE_CHANCE` | `1.25x` | 18,000 | **96.45%** | `9.58` | `29.71%` | `2,000x` | `38.23` (<700) | `0.210` (<0.9) | PASS |
+| `BONUS` | `100.0x` | 10,000 | **96.63%** | `1.40` | `100.00%` | `3,084x` | `10.28` (<700) | `0.000` (<0.9) | PASS |
+
+---
+
+## Version Evolution (Full Git Tag & Release History)
+
+Every milestone built during development is preserved as an authentic tagged commit and GitHub Release:
+
+| Release | Theme / Milestone | Key Additions |
+| :--- | :--- | :--- |
+| **[v1.0.0](https://github.com/umtcnsy/aurelia-solar-valkyrie/releases/tag/v1.0.0)** | Starlight Princess — Stake Dark Edition | 6×5 Pay Anywhere core, tumble physics, 2x–500x multipliers, Buy Bonus, Ante Bet, Web Audio SFX. |
+| **[v1.1.0](https://github.com/umtcnsy/aurelia-solar-valkyrie/releases/tag/v1.1.0)** | Starlight Princess AAA Upgrade | AI-painted palace backdrop, hero portrait, luxury symbols, WebGL bloom & adaptive music. |
+| **[v2.0.0](https://github.com/umtcnsy/aurelia-solar-valkyrie/releases/tag/v2.0.0)** | Stake Engine RGS Compliance & Math SDK | Full RGS protocol, Bet Replay, Social `sweeps_en`, 17 locales, Strict XSS, Python `.jsonl.zst` math auditor. |
+| **[v3.0.0](https://github.com/umtcnsy/aurelia-solar-valkyrie/releases/tag/v3.0.0)** | Olympus Thunder — God of Sky | Zeus hero & Olympus storm palette, Crown/Chalice/Ring/Hourglass symbols, forked lightning VFX. |
+| **[v4.0.0](https://github.com/umtcnsy/aurelia-solar-valkyrie/releases/tag/v4.0.0)** | Aurelia: Solar Valkyrie | Original Sunset Temple & Golden Valkyrie identity, Helm/Aegis/Lyre/Crest symbols, 3D gems. |
+| **[v5.0.0](https://github.com/umtcnsy/aurelia-solar-valkyrie/releases/tag/v5.0.0)** | Full-Temple Integrated HUD & Popovers | Chrome-free temple layout, English default, Bet & Autoplay popovers, sculpted gold frame. |
+| **[v6.0.0](https://github.com/umtcnsy/aurelia-solar-valkyrie/releases/tag/v6.0.0)** | Solar Spear Awakening & 5,000x Max Win | Pixel-locked `685×860` spear corona/sky-beam rig, `MAX WIN! 5,000x` tier, 5-layer win clarity. |
+| **[v7.0.0](https://github.com/umtcnsy/aurelia-solar-valkyrie/releases/tag/v7.0.0)** | Center-Stage Surge & Dual Spear Lightning | Idle hand deactivated (`opacity: 0`), center-screen flight + dual lightning bolts on `25x–500x`. |
+| **[v8.0.0](https://github.com/umtcnsy/aurelia-solar-valkyrie/releases/tag/v8.0.0)** | AAA 512px Baroque Jewelry & Heroic Layout | 4 new 512px baroque winged medallions, 5 new 512px faceted filigree gems, enlarged HUD/logo, wing-over-board overlap, `/play/` & `/share/` launchers. |
+
+<details>
+<summary><strong>Evolution Gallery (v1 → v3 → v5 → v6 → v8)</strong></summary>
+
+| v1.1 Starlight Princess | v3.0 Olympus Thunder |
+| :---: | :---: |
+| ![v1](docs/screenshots/v1_starlight_princess.png) | ![v3](docs/screenshots/v3_olympus_zeus.png) |
+
+| v5.0 Full Temple HUD | v6.0 5,000x Max Win Overdrive |
+| :---: | :---: |
+| ![v5](docs/screenshots/v5_temple_hud_en.png) | ![v6](docs/screenshots/v6_maxwin_5000x.png) |
+
+</details>
+
+---
+
+## Project Structure
+
+```text
+aurelia-solar-valkyrie/
+├── index.html                  # Production Stake Engine RGS frontend (zero external assets)
+├── play/index.html             # Instant full-screen playable demo link
+├── share/index.html            # Studio-style share & QA sandbox (Base, Social, Replay, Popouts, Editions)
+├── versions/                   # Archived playable legacy builds (v1-starlight, v3-olympus)
+├── assets/                     # 512px baroque medallions, 512px faceted gems, hero art & backdrops
+├── math/
+│   ├── starlight_math.py       # Stake Engine Math SDK simulator & CVaR/ETL compliance auditor
+│   └── publish_files/          # index.json, books_*.jsonl.zst, lookUpTable_*.csv, compliance_report.json
+├── tools/                      # C# 2x2-MSAA studio renderers (OrbMasterAAA, GemMasterAAA, CleanValkyrie)
+└── docs/
+    ├── STAKE_ENGINE_PUBLISH.md # Guide to publish on studio.engine.io
+    └── screenshots/            # Milestone visual archive
+```
+
+## Running Locally
+
+```bash
+# 1. Start a local static server from the repo root
+python -m http.server 8080
+
+# 2. Open the instant playable demo or interactive share studio
+# http://localhost:8080/play/
+# http://localhost:8080/share/
+
+# 3. (Optional) Re-run the Python Stake Engine Math SDK & compliance verification
+python math/starlight_math.py
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE).

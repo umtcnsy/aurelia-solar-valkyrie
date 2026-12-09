@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Aurelia: Solar Valkyrie — Instant Play Demo</title>
+  <link rel="icon" type="image/x-icon" href="../assets/valkyrie.ico" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #14051f;
+    }
+    iframe {
+      display: block;
+      width: 100vw;
+      height: 100dvh;
+      border: 0;
+      background: #14051f;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="gameFrame" title="Aurelia: Solar Valkyrie" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  <script>
+    (function () {
+      var incoming = new URLSearchParams(window.location.search);
+      var params = new URLSearchParams();
+      params.set('rgs_url', incoming.get('rgs_url') || 'local.demo');
+      params.set('demo', incoming.get('demo') || 'true');
+      params.set('lang', incoming.get('lang') || 'en');
+      ['currency', 'social', 'replay', 'game', 'version', 'mode', 'event', 'amount', 'device', 'sessionID'].forEach(function (k) {
+        if (incoming.has(k)) params.set(k, incoming.get(k));
+      });
+      if (params.get('replay') === 'true') {
+        if (!params.has('game')) params.set('game', 'aurelia-solar-valkyrie');
+        if (!params.has('version')) params.set('version', '8.0.0');
+        if (!params.has('mode')) params.set('mode', 'BONUS');
+        if (!params.has('event')) params.set('event', '1');
+      }
+      var frame = document.getElementById('gameFrame');
+      frame.src = '../index.html?' + params.toString();
+      window.addEventListener('load', function () {
+        try { frame.focus(); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+# Changelog
+
+All notable versions of **Aurelia: Solar Valkyrie** (evolved from *Starlight Princess* & *Olympus Thunder*) are documented below and correspond directly to tagged commits and GitHub Releases.
+
+## [8.0.0] - 2026-12-09 — AAA 512px Baroque Jewelry, Heroic Overlap & Public Share Studio
+### Added
+- **4 AAA 512×512 Winged Baroque-Gold Multiplier Medallions** (`mult-green.png`, `mult-blue.png`, `mult-pink.png`, `mult-gold.png`) built with 2×2-MSAA compositing, real painted 24K filigree bezels, sculpted Valkyrie wings, deep 12-fold brilliant-cut gemstone cores, and 3D beveled gold lining-figure typography (`2x–500x`).
+- **5 AAA 512×512 Sculpted 24K Baroque-Gold Faceted Gemstones** (`sym-gem-ruby.png`, `sym-gem-amber.png`, `sym-gem-sapphire.png`, `sym-gem-emerald.png`, `sym-gem-amethyst.png`) featuring stepped metallic moldings, engraved scrollwork channels, corner crown clasps, bead rivets, and multi-tier brilliant crystal optics.
+- **Public Shareable Play Links**: `/play/` (zero-click fullscreen instant demo) and `/share/` (Stake-Engine-Studio-style QA & share launcher supporting Base, Social `SC`, Replay, Popout S/L, 17 languages, and playable legacy editions).
+- **Stake Engine Studio Upload Guide & Release Bundles**: `docs/STAKE_ENGINE_PUBLISH.md` plus downloadable `frontend.zip` and `math.zip` packages.
+- Procedural C# asset studio tools under `tools/` (`OrbMasterAAA.cs`, `GemMasterAAA.cs`, `CleanValkyrie.cs`).
+
+### Changed
+- Enlarged bottom-left HUD dock (`62px` circular icon buttons, `20px` `CREDIT`/`BET` labels, `33px` balance/bet figures on `1080p`; `52px`/`27px` on `768p`).
+- Expanded right hero column, raised and enlarged `AURELIA SOLAR VALKYRIE` logo crest (`~446px`), scaled Aurelia to colossal hero size with her left golden wing overlapping on top of the reel frame (`z-index: 20`, `pointer-events: none`) and her right wing extending off-screen (`overflow: hidden`, zero scroll).
+- Cleaned trapped white background cutout artifacts near Aurelia's spearhead and forearm/cape in `assets/valkyrie.png`.
+
+## [7.0.0] - 2026-12-09 — Center-Stage Valkyrie Surge & Dual Spear Lightning
+### Added
+- **Center-Stage Valkyrie Flight (`triggerCenterSpearSurge`)**: On big multipliers (`25x–500x`), Aurelia surges to dead-center of the screen before firing dual left & right forked thunderbolts (`emitSpearDualLightning`) into her spear and launching a Solar Lance into the multiplier orb.
+- Cleaned baked idle palm glow from `valkyrie.png` so Aurelia's casting hand stays completely off (`opacity: 0`) while idle or on standard tumbles, igniting exclusively for small multipliers (`2x–20x`).
+
+### Changed
+- Enlarged left Bonus / Double Chance / Tumble Wins plaques, Spin cluster, and bottom controls for commanding full-screen presence.
+
+## [6.0.0] - 2026-12-09 — Solar Spear Awakening & 5,000x Max Win Overdrive
+### Added
+- Pixel-locked `685×860` Solar Spear light rig (`.spear-sky-beam`, `.spear-corona-ring`, `.spear-blade-glow`, `.spear-tip-flare`) replacing palm effects on major multipliers and celebratory wins.
+- 5th celebratory win tier **`MAX WIN! 5,000x`** with un-dimmed blazing Solar Valkyrie Overdrive.
+- 5-layer win clarity system (floating gold/green per-cluster payout popups, live `SPIN WIN` total footer in Tumble Wins box, enlarged HUD banner, gold-pill bottom dock win counter, and enhanced celebrations).
+
+## [5.0.0] - 2026-12-09 — Full-Temple Integrated HUD, English Default & Popovers
+### Added
+- Chrome-free full-screen sunset temple layout integrating Bonus, Double Chance, Tumble Wins, Credits, Bet, Spin, and Autoplay directly inside the game stage.
+- Sleek obsidian Pragmatic-style Bet Selector & Autoplay popovers with Turbo/Quick Spin/Skip Screens toggles.
+- Sculpted gold reel frame with flared winged corners and crest brackets.
+
+### Changed
+- Set default locale to English (`lang=en`) while maintaining all 17 localized UI packs and `sweeps_en`.
+
+## [4.0.0] - 2026-12-09 — Aurelia: Solar Valkyrie Identity
+### Added
+- Original hero identity **Aurelia: Solar Valkyrie** (`bg-valhalla.jpg`, `valkyrie.png`) and custom hand-painted premium symbols (`sym-valk-helm.png`, `sym-aegis.png`, `sym-harp.png`, `sym-valk-scatter.png`).
+- Upgraded geometric gem symbols with 3D beveled mounts replacing flat-color shapes.
+
+## [3.0.0] - 2026-12-09 — Olympus Thunder (God of Sky)
+### Added
+- Thematic transformation with Olympus storm palace (`bg-olympus.jpg`), Zeus hero sprite (`zeus.png`), Olympus Crown, Chalice, Ring, Hourglass, and Zeus Scatter artwork, plus electric lightning VFX.
+
+## [2.0.0] - 2026-12-09 — Stake Engine RGS Compliance & Verified Python Math SDK
+### Added
+- Complete **Stake Engine RGS** compliance across all 5 audit pillars:
+  1. Strictly stateless RGS client (`/wallet/authenticate`, `/wallet/play`, `/wallet/end-round` skipped on `0x`), dynamic validated `rgs_url`, micro-unit currency engine (`1,000,000 = 1.00`), 9 currencies (`USD, EUR, CAD, MXN, JPY, USDT, BTC, XSC, XGC`).
+  2. Auth-free **Bet Replay** (`replay=true`) with Popout S (`400×225`) & Popout L (`800×450`) support.
+  3. **Stake.US / Social Mode (`social=true`)** with `sweeps_en` terminology dictionary and zero `$` on `SC`/`GC`.
+  4. Strict XSS compliance (zero external fonts/scripts), 17 locales, confirmation modals, full rules/paytable with verbatim `TM and © 2026 Engine.` notice.
+  5. Verified **Python Math SDK** (`math/starlight_math.py`) generating `.jsonl.zst` event books, `.csv` lookup tables, `index.json`, and `compliance_report.json` (`BASE` 96.50%, `DOUBLE_CHANCE` 96.45%, `BONUS` 96.63% RTP — all CVaR/ETL/hit-rate/tier checks passed).
+
+## [1.1.0] - 2026-12-09 — Starlight Princess AAA Visual & Audio Upgrade
+### Added
+- Hand-painted cosmic palace backdrop (`bg-palace.jpg`), anime princess hero (`princess.png`), luxury illustrated symbols (`sym-sun/moon/star/heart/scatter.png`).
+- WebGL additive bloom & volumetric god-ray shader pipeline, 3D perspective coin fountains, and adaptive procedural soundtrack.
+
+## [1.0.0] - 2026-12-09 — Initial Release (Starlight Princess — Stake Dark Edition)
+### Added
+- 6×5 Pay Anywhere slot engine with tumble cascades, 2x–500x multiplier orbs, 15 Free Spins with accumulating global multiplier, Buy Bonus (100x), Ante Bet (1.25x), Stake dark-mode UI (`#0f212e`/`#1a2c38`/`#00e701`), and Web Audio API synthesized SFX.
