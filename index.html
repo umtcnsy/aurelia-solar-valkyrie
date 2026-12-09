@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>Starlight Princess — Celestial Reels</title>
+<title>Olympus Thunder — God of Sky</title>
 <style>
   :root {
     --bg-primary: #0f212e;
@@ -495,8 +495,8 @@
     position: absolute;
     inset: -14px;
     z-index: 0;
-    background: url('assets/bg-palace.jpg') center center / cover no-repeat;
-    filter: brightness(0.76) saturate(1.15);
+    background: url('assets/bg-olympus.jpg') center center / cover no-repeat;
+    filter: brightness(0.74) saturate(1.22);
     animation: palaceDrift 24s ease-in-out infinite alternate;
     transition: filter 0.7s ease;
   }
@@ -505,18 +505,18 @@
     inset: 0;
     z-index: 1;
     background:
-      radial-gradient(ellipse at 42% 48%, rgba(16, 12, 42, 0.28) 0%, rgba(7, 10, 26, 0.74) 85%),
-      linear-gradient(180deg, rgba(12, 16, 40, 0.52) 0%, transparent 25%, rgba(8, 12, 28, 0.64) 100%);
+      radial-gradient(ellipse at 42% 48%, rgba(10, 20, 52, 0.24) 0%, rgba(5, 9, 24, 0.76) 85%),
+      linear-gradient(180deg, rgba(10, 18, 46, 0.52) 0%, transparent 25%, rgba(6, 10, 26, 0.66) 100%);
     pointer-events: none;
   }
   @keyframes palaceDrift {
     0%   { transform: scale(1.02) translate3d(0, 0, 0); }
     100% { transform: scale(1.08) translate3d(-10px, -6px, 0); }
   }
-  .game-stage.freespin-theme .stage-bg-art { filter: brightness(0.82) saturate(1.55) hue-rotate(38deg); }
+  .game-stage.freespin-theme .stage-bg-art { filter: brightness(0.82) saturate(1.65) hue-rotate(-32deg); }
   .game-stage.freespin-theme {
-    box-shadow: 0 0 42px rgba(255, 60, 172, 0.45), 0 18px 46px rgba(0, 0, 0, 0.7);
-    border-color: rgba(255, 110, 210, 0.78);
+    box-shadow: 0 0 52px rgba(0, 229, 255, 0.55), 0 0 32px rgba(255, 195, 0, 0.45), 0 18px 46px rgba(0, 0, 0, 0.75);
+    border-color: rgba(0, 229, 255, 0.85);
   }
 
   .game-stage.camera-punch { animation: cameraPunch 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -554,9 +554,10 @@
     100% { filter: none; }
   }
 
-  #bgCanvas, #fxCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  #bgCanvas { z-index: 2; }
-  #fxCanvas { z-index: 26; }
+  #glShaderCanvas, #bgCanvas, #fxCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #glShaderCanvas { z-index: 2; mix-blend-mode: screen; opacity: 0.9; }
+  #bgCanvas { z-index: 3; }
+  #fxCanvas { z-index: 27; }
 
   /* Stage HUD */
   .stage-hud {
@@ -665,29 +666,31 @@
     z-index: 10;
   }
 
-  /* Living Ornate Golden Celestial Frame with Flowing Plasma Border */
+  /* Living Ornate Olympian Marble-Gold Frame with Flowing Electric Cyan-Gold Plasma Border */
   .board-frame {
     position: relative;
     width: min(100%, 78vh * 1.24);
     max-height: 100%;
     padding: 9px;
     border-radius: 18px;
-    background: linear-gradient(125deg, #fff6b8 0%, #d48c00 18%, #ff3cac 38%, #ffd700 58%, #00e5ff 78%, #fff6b8 100%);
+    background: linear-gradient(125deg, #fff6b8 0%, #c88600 18%, #00e5ff 38%, #ffd700 58%, #3a86ff 78%, #fff6b8 100%);
     background-size: 260% 260%;
-    animation: frameEnergyFlow 7s ease infinite;
+    animation: frameEnergyFlow 6.5s ease infinite;
     box-shadow:
-      0 0 38px rgba(155, 81, 224, 0.58),
-      0 0 18px rgba(255, 215, 0, 0.35),
-      0 14px 36px rgba(0, 0, 0, 0.78),
-      inset 0 0 12px rgba(255, 255, 255, 0.5);
+      0 0 40px rgba(0, 210, 255, 0.48),
+      0 0 22px rgba(255, 215, 0, 0.4),
+      0 14px 36px rgba(0, 0, 0, 0.8),
+      inset 0 0 12px rgba(255, 255, 255, 0.55);
   }
   .game-stage.freespin-theme .board-frame {
-    animation-duration: 2.8s;
+    animation-duration: 2.2s;
+    background: linear-gradient(125deg, #ffffff 0%, #00f0ff 22%, #ffd700 48%, #ff3b30 74%, #00f0ff 100%);
+    background-size: 280% 280%;
     box-shadow:
-      0 0 54px rgba(255, 60, 172, 0.85),
-      0 0 28px rgba(255, 215, 0, 0.65),
-      0 14px 36px rgba(0, 0, 0, 0.82),
-      inset 0 0 16px rgba(255, 240, 180, 0.75);
+      0 0 58px rgba(0, 240, 255, 0.85),
+      0 0 34px rgba(255, 200, 0, 0.72),
+      0 14px 36px rgba(0, 0, 0, 0.85),
+      inset 0 0 18px rgba(255, 250, 210, 0.85);
   }
   @keyframes frameEnergyFlow {
     0%   { background-position: 0% 50%; }
@@ -866,48 +869,48 @@
     pointer-events: none;
   }
 
-  /* Warm Celestial Rim Aura casting onto the right reels */
+  /* Electric Storm Rim Aura casting onto the right reels */
   .princess-rim-glow {
     position: absolute;
-    width: min(360px, 46vh);
-    height: min(360px, 46vh);
+    width: min(370px, 48vh);
+    height: min(370px, 48vh);
     top: 44%;
-    left: 28%;
+    left: 30%;
     transform: translate(-50%, -50%);
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 70, 190, 0.36) 0%, rgba(255, 215, 0, 0.16) 42%, transparent 72%);
+    background: radial-gradient(circle, rgba(0, 229, 255, 0.42) 0%, rgba(255, 215, 0, 0.22) 44%, transparent 74%);
     filter: blur(18px);
     mix-blend-mode: screen;
     pointer-events: none;
-    animation: rimBreathe 3.2s ease-in-out infinite alternate;
+    animation: rimBreathe 2.8s ease-in-out infinite alternate;
   }
   .character-stage.casting .princess-rim-glow,
   .character-stage.excited .princess-rim-glow {
-    background: radial-gradient(circle, rgba(255, 230, 120, 0.72) 0%, rgba(255, 60, 172, 0.45) 48%, transparent 76%);
-    transform: translate(-50%, -50%) scale(1.25);
+    background: radial-gradient(circle, rgba(255, 248, 175, 0.85) 0%, rgba(0, 235, 255, 0.62) 48%, transparent 78%);
+    transform: translate(-50%, -50%) scale(1.32);
   }
   @keyframes rimBreathe {
-    from { opacity: 0.7; transform: translate(-50%, -50%) scale(0.95); }
-    to   { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+    from { opacity: 0.72; transform: translate(-50%, -50%) scale(0.95); }
+    to   { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
   }
 
   .princess-magic-ring {
     position: absolute;
-    width: min(310px, 41vh);
-    height: min(310px, 41vh);
-    top: 41%; left: 38%;
+    width: min(315px, 42vh);
+    height: min(315px, 42vh);
+    top: 42%; left: 42%;
     transform: translate(-50%, -50%);
     border-radius: 50%;
-    border: 1.5px dashed rgba(255, 215, 0, 0.48);
-    box-shadow: 0 0 46px rgba(255, 60, 172, 0.38), inset 0 0 38px rgba(255, 215, 0, 0.24);
-    animation: magicRingSpin 16s linear infinite;
+    border: 2px dashed rgba(0, 229, 255, 0.55);
+    box-shadow: 0 0 48px rgba(0, 210, 255, 0.48), inset 0 0 42px rgba(255, 215, 0, 0.28);
+    animation: magicRingSpin 14s linear infinite;
     pointer-events: none;
   }
   .character-stage.casting .princess-magic-ring,
   .character-stage.excited .princess-magic-ring {
-    border-color: rgba(255, 238, 130, 0.98);
-    box-shadow: 0 0 68px rgba(255, 215, 0, 0.85), inset 0 0 50px rgba(255, 60, 172, 0.6);
-    animation-duration: 3s;
+    border-color: rgba(255, 240, 140, 1);
+    box-shadow: 0 0 78px rgba(0, 240, 255, 0.92), inset 0 0 58px rgba(255, 215, 0, 0.68);
+    animation-duration: 2.2s;
   }
   @keyframes magicRingSpin {
     from { transform: translate(-50%, -50%) rotate(0deg) scale(0.96); }
@@ -945,27 +948,39 @@
   }
   .princess-img {
     width: 100%; height: 100%; object-fit: contain;
-    filter: drop-shadow(-8px 14px 24px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 22px rgba(255, 110, 210, 0.48));
-    transition: filter 0.22s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    filter: drop-shadow(-8px 14px 26px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 24px rgba(0, 225, 255, 0.52));
+    transition: filter 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     pointer-events: none;
   }
+  /* Zeus Thunderbolt Striking Tip Flare (Top-Left pointing directly into Reels!) */
   .wand-tip-flare {
-    position: absolute; top: 8%; right: 11%; width: 78px; height: 78px;
+    position: absolute; top: 20%; left: 4%; width: 84px; height: 84px;
     border-radius: 50%;
-    background: radial-gradient(circle, #ffffff 0%, rgba(255, 238, 120, 0.95) 24%, rgba(255, 60, 172, 0.5) 55%, transparent 74%);
+    background: radial-gradient(circle, #ffffff 0%, rgba(160, 248, 255, 0.95) 24%, rgba(255, 215, 0, 0.58) 52%, transparent 74%);
     mix-blend-mode: screen; pointer-events: none;
-    animation: wandPulseIdle 2s ease-in-out infinite alternate;
+    animation: wandPulseIdle 1.6s ease-in-out infinite alternate;
   }
-  @keyframes wandPulseIdle { from { transform: scale(0.78); opacity: 0.7; } to { transform: scale(1.22); opacity: 1; } }
+  /* Zeus Glowing Electric-Cyan Eyes Flare */
+  .zeus-eye-flare {
+    position: absolute; top: 21%; left: 41%; width: 58px; height: 24px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, #ffffff 0%, rgba(0, 235, 255, 0.92) 40%, transparent 76%);
+    mix-blend-mode: screen; pointer-events: none;
+    opacity: 0.68;
+    transition: transform 0.16s ease, opacity 0.16s ease;
+  }
+  @keyframes wandPulseIdle { from { transform: scale(0.78); opacity: 0.72; } to { transform: scale(1.26); opacity: 1; } }
   .character-stage.casting .princess-img {
-    transform: scale(1.09) rotate(-5deg) translate(-8px, -8px);
-    filter: drop-shadow(0 0 32px rgba(255, 215, 0, 1)) drop-shadow(-8px 14px 24px rgba(0,0,0,0.8)) brightness(1.18);
+    transform: scale(1.1) rotate(-5deg) translate(-10px, -8px);
+    filter: drop-shadow(0 0 38px rgba(0, 238, 255, 1)) drop-shadow(0 0 24px rgba(255, 215, 0, 0.95)) brightness(1.22);
   }
-  .character-stage.casting .wand-tip-flare { transform: scale(2.45) !important; opacity: 1 !important; }
+  .character-stage.casting .wand-tip-flare { transform: scale(2.65) !important; opacity: 1 !important; }
+  .character-stage.casting .zeus-eye-flare { transform: scale(2.1); opacity: 1; }
   .character-stage.excited .princess-img {
-    animation: princessCelebrate 0.46s ease-in-out infinite alternate;
-    filter: drop-shadow(0 0 36px rgba(255, 215, 0, 1)) drop-shadow(0 0 22px rgba(255, 60, 172, 0.95)) brightness(1.2);
+    animation: princessCelebrate 0.42s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 42px rgba(0, 240, 255, 1)) drop-shadow(0 0 26px rgba(255, 215, 0, 0.98)) brightness(1.24);
   }
+  .character-stage.excited .zeus-eye-flare { transform: scale(2.2); opacity: 1; }
   @keyframes princessCelebrate { from { transform: scale(1.05) rotate(-3.5deg); } to { transform: scale(1.12) rotate(3.5deg) translateY(-12px); } }
 
   .mult-collector {
@@ -1324,12 +1339,12 @@
   <!-- Top Navigation Header (Zero Stake Engine Branding) -->
   <header class="topbar">
     <div class="brand">
-      <div class="brand-badge" aria-hidden="true">
-        <svg class="icon-svg" viewBox="0 0 24 24" style="color:#fff;"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8-5.1-4.7 6.9-.8z"/></svg>
+      <div class="brand-badge" aria-hidden="true" style="background: linear-gradient(135deg, #00d9ff 0%, #1464f4 50%, #ffd700 100%); box-shadow: 0 0 16px rgba(0, 217, 255, 0.6);">
+        <svg class="icon-svg" viewBox="0 0 24 24" style="color:#fff;"><path d="M13 2L4 14h7l-1 8 10-12h-7z"/></svg>
       </div>
       <div class="brand-title">
-        STARLIGHT PRINCESS
-        <span>Celestial Reels</span>
+        OLYMPUS THUNDER
+        <span>God of Sky • WebGL</span>
       </div>
     </div>
 
@@ -1450,6 +1465,7 @@
       <div class="game-stage" id="gameStage">
         <div class="stage-bg-art"></div>
         <div class="stage-bg-vignette"></div>
+        <canvas id="glShaderCanvas"></canvas>
         <canvas id="bgCanvas"></canvas>
         <canvas id="fxCanvas"></canvas>
         <div class="impact-flash" id="impactFlash"></div>
@@ -1492,15 +1508,16 @@
             </div>
           </div>
 
-          <!-- Starlight Princess Character Integrated Over Frame Edge -->
+          <!-- Zeus, God of Thunder Integrated Over Frame Edge -->
           <div class="character-stage" id="characterStage">
             <div class="princess-rim-glow"></div>
             <div class="princess-magic-ring"></div>
-            <div class="princess-callout" id="princessCallout">STARLIGHT!</div>
+            <div class="princess-callout" id="princessCallout">THUNDER!</div>
 
-            <div class="princess-wrap" aria-label="Starlight Princess">
-              <img class="princess-img" src="assets/princess.png" alt="Starlight Princess" />
+            <div class="princess-wrap" aria-label="Zeus God of Thunder">
+              <img class="princess-img" src="assets/zeus.png" alt="Zeus God of Thunder" />
               <div class="wand-tip-flare" id="wandTipFlare"></div>
+              <div class="zeus-eye-flare" id="zeusEyeFlare"></div>
             </div>
 
             <div class="mult-collector" id="multCollector">
@@ -1775,7 +1792,7 @@
     fsReturnBtn: 'CONTINUE',
     retriggerMsg: 'RETRIGGER! +5 FREE SPINS ADDED!',
     bigWinSub: 'Click or press Space to continue',
-    rulesTitle: 'Starlight Princess — Game Rules & RTP',
+    rulesTitle: 'Olympus Thunder — Game Rules & RTP',
     tumbleCombo: 'TUMBLE x{n}',
     winExcl: 'WIN!',
     errMissingRgs: 'Missing or invalid rgs_url query parameter. Unable to connect to the Remote Game Server.',
@@ -1806,7 +1823,7 @@
     confirmModeTitle: 'Confirm BONUS Feature',
     confirmModeBody: 'Get BONUS feature for {cost} ({mult}x play amount) to enter 15 Free Spins?',
     fsWinDesc: '{scatters} Scatters landed! Every multiplier orb adds to the Global Multiplier pool and wins appear in player\'s accounts.',
-    rulesTitle: 'Starlight Princess — Game Rules & Info'
+    rulesTitle: 'Olympus Thunder — Game Rules & Info'
   };
 
   // Strict Sweeps compliance sanitizer applied on ALL dynamic strings in social=true
@@ -1876,7 +1893,7 @@
       fsWinTitle: '15 FREE SPINS KAZANDIN!', fsWinDesc: '{scatters} Scatter geldi! Tüm çarpan küreleri Global Çarpan havuzunda birikir.',
       fsStartBtn: 'BAŞLAT', fsEndTitle: 'FREE SPINS TAMAMLANDI', fsEndDesc: 'Global Çarpan: {mult}x • Toplam Kazanç: {win}',
       fsReturnBtn: 'DEVAM ET', retriggerMsg: 'RETRIGGER! +5 FREE SPINS!', bigWinSub: 'Devam etmek için tıkla veya Space tuşuna bas',
-      rulesTitle: 'Starlight Princess — Oyun Kuralları & RTP', tumbleCombo: 'TUMBLE x{n}', winExcl: 'KAZANÇ!',
+      rulesTitle: 'Olympus Thunder — Oyun Kuralları & RTP', tumbleCombo: 'TUMBLE x{n}', winExcl: 'KAZANÇ!',
       errMissingRgs: 'rgs_url parametresi eksik veya geçersiz. Remote Game Server bağlantısı kurulamadı.',
       errReplayParams: 'Zorunlu replay parametreleri eksik (game, version, mode, event, rgs_url).',
       errReplay404: 'Replay kaydı sunucuda bulunamadı (HTTP 404).',
@@ -1926,10 +1943,10 @@
   const REGULAR_IDS = ['SUN','HEART','MOON','STAR','RUBY','SAPPHIRE','EMERALD','TEAL','AMBER'];
 
   const SYMBOLS = {
-    SUN:      { id:'SUN',      name:'Sun Crest',      color:'#ffae00', pays:{8:10,  10:25,  12:50}, img:'assets/sym-sun.png',     premium:true },
-    HEART:    { id:'HEART',    name:'Heart Ruby',     color:'#ff2f92', pays:{8:2.5, 10:10,  12:25}, img:'assets/sym-heart.png',   premium:true },
-    MOON:     { id:'MOON',     name:'Crescent Moon',  color:'#b46cff', pays:{8:2,   10:5,   12:15}, img:'assets/sym-moon.png',    premium:true },
-    STAR:     { id:'STAR',     name:'Star Sapphire',  color:'#00d9ff', pays:{8:1.5, 10:2,   12:12}, img:'assets/sym-star.png',    premium:true },
+    SUN:      { id:'SUN',      name:'Zeus Crown',          color:'#ffd000', pays:{8:10,  10:25,  12:50}, img:'assets/sym-crown.png',        premium:true },
+    HEART:    { id:'HEART',    name:'Olympian Hourglass',  color:'#00e5ff', pays:{8:2.5, 10:10,  12:25}, img:'assets/sym-hourglass.png',    premium:true },
+    MOON:     { id:'MOON',     name:'Imperial Ring',       color:'#ff3b5c', pays:{8:2,   10:5,   12:15}, img:'assets/sym-ring.png',         premium:true },
+    STAR:     { id:'STAR',     name:'Divine Chalice',      color:'#9b51e0', pays:{8:1.5, 10:2,   12:12}, img:'assets/sym-chalice.png',      premium:true },
     RUBY:     { id:'RUBY',     name:'Crimson Gem',    color:'#ff2e55', pays:{8:1,   10:1.5, 12:10},
       svg:`<svg viewBox="0 0 100 100"><defs>
         <radialGradient id="gR1" cx="38%" cy="32%" r="68%"><stop offset="0%" stop-color="#ffd6e0"/><stop offset="28%" stop-color="#ff1e56"/><stop offset="72%" stop-color="#a8002e"/><stop offset="100%" stop-color="#450012"/></radialGradient>
@@ -1993,7 +2010,7 @@
       <polygon points="50,9 29,70 10,82" fill="#ffeb80" opacity="0.32"/>
       <polygon points="90,82 10,82 29,70 71,70" fill="#6e2e00" opacity="0.45"/>
       <path d="M48 31 L50 38 L57 40 L50 42 L48 49 L46 42 L39 40 L46 38 Z" fill="#fff" opacity="0.95"/></svg>` },
-    SCATTER:  { id:'SCATTER',  name:'Scatter Crown',  color:'#ff3cac', pays:{4:3,   5:5,    6:100}, img:'assets/sym-scatter.png', premium:true }
+    SCATTER:  { id:'SCATTER',  name:'Zeus Thunder Crest',  color:'#00e5ff', pays:{4:3,   5:5,    6:100}, img:'assets/sym-scatter-zeus.png', premium:true }
   };
 
   function createMultiplierSVG(value) {
@@ -2319,36 +2336,76 @@
 
     startMusicLoop() {
       if (this.musicTimer || !this.ctx) return;
-      const stepMs = this.highEnergy ? 225 : 270;
-      const baseScale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
-      const fsScale   = [293.66, 329.63, 369.99, 440.00, 493.88, 587.33, 659.25, 739.99];
-      const pattern   = [0, 2, 4, 5, 7, 5, 4, 3, 1, 3, 5, 6, 7, 6, 4, 2];
+      const stepMs = this.highEnergy ? 215 : 265;
+      // Heroic Olympian D-Dorian / D-Minor mythical arpeggio scale
+      const baseScale = [293.66, 329.63, 349.23, 440.00, 493.88, 523.25, 587.33, 659.25];
+      const fsScale   = [293.66, 349.23, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00];
+      const pattern   = [0, 2, 3, 6, 7, 6, 3, 2, 1, 3, 5, 6, 7, 5, 3, 1];
       this.musicTimer = setInterval(() => {
         if (!this.ctx || this.ctx.state !== 'running' || this.musicMuted) return;
         const now = this.ctx.currentTime;
         const scale = this.highEnergy ? fsScale : baseScale;
         const freq = scale[pattern[this.musicStep % pattern.length]];
         const osc = this.ctx.createOscillator(), flt = this.ctx.createBiquadFilter(), g = this.ctx.createGain();
-        osc.type = this.highEnergy ? 'triangle' : 'sine';
-        osc.frequency.setValueAtTime(freq * (this.highEnergy ? 1.5 : 1), now);
-        flt.type = 'lowpass'; flt.frequency.setValueAtTime(this.highEnergy ? 2400 : 1400, now);
-        g.gain.setValueAtTime(0.22, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        osc.type = this.highEnergy ? 'sawtooth' : 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        flt.type = 'lowpass'; flt.frequency.setValueAtTime(this.highEnergy ? 2200 : 1250, now);
+        g.gain.setValueAtTime(this.highEnergy ? 0.16 : 0.19, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
         osc.connect(flt); flt.connect(g); g.connect(this.musicGain);
         osc.start(now); osc.stop(now + 0.36);
 
         if (this.musicStep % 4 === 0) {
           const bass = this.ctx.createOscillator(), bg = this.ctx.createGain(), bf = this.ctx.createBiquadFilter();
-          bass.type = this.highEnergy ? 'sawtooth' : 'sine';
-          bf.type = 'lowpass'; bf.frequency.value = this.highEnergy ? 360 : 220;
-          const roots = this.highEnergy ? [146.83, 123.47, 110.0, 130.81] : [130.81, 110.0, 87.31, 98.0];
+          bass.type = 'sawtooth';
+          bf.type = 'lowpass'; bf.frequency.value = this.highEnergy ? 340 : 190;
+          const roots = this.highEnergy ? [146.83, 116.54, 130.81, 110.0] : [146.83, 130.81, 116.54, 110.0];
           bass.frequency.setValueAtTime(roots[Math.floor(this.musicStep / 4) % roots.length], now);
-          bg.gain.setValueAtTime(this.highEnergy ? 0.25 : 0.17, now);
-          bg.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+          bg.gain.setValueAtTime(this.highEnergy ? 0.28 : 0.19, now);
+          bg.gain.exponentialRampToValueAtTime(0.001, now + 0.92);
           bass.connect(bf); bf.connect(bg); bg.connect(this.musicGain);
-          bass.start(now); bass.stop(now + 0.95);
+          bass.start(now); bass.stop(now + 0.96);
         }
         this.musicStep++;
       }, stepMs);
+    }
+
+    // Deep realistic Web Audio Thunder Clap + Seismic Sub-Bass Rumble
+    playThunderClap(intensity = 1) {
+      if (this.sfxMuted) return; this.init(); if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const dur = 0.72 + intensity * 0.35;
+      // Filtered noise crack + rolling rumble
+      const bufSize = Math.floor(this.ctx.sampleRate * dur);
+      const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+      const ch = buf.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < bufSize; i++) {
+        const w = Math.random() * 2 - 1;
+        last = (last + 0.06 * w) / 1.06; // warm brown-pink thunder noise
+        const env = i < bufSize * 0.06 ? (i / (bufSize * 0.06)) : Math.pow(1 - i / bufSize, 1.85);
+        ch[i] = (last * 2.8 + w * 0.35 * Math.exp(-i / (this.ctx.sampleRate * 0.05))) * env;
+      }
+      const noise = this.ctx.createBufferSource();
+      noise.buffer = buf;
+      const lp = this.ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(2200 * intensity, now);
+      lp.frequency.exponentialRampToValueAtTime(140, now + dur);
+      const ng = this.ctx.createGain();
+      ng.gain.setValueAtTime(Math.min(0.62, 0.38 * intensity), now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      noise.connect(lp); lp.connect(ng); ng.connect(this.sfxGain);
+      noise.start(now);
+
+      // Seismic sub-bass thunder drop
+      const sub = this.ctx.createOscillator(), sg = this.ctx.createGain();
+      sub.type = 'sine';
+      sub.frequency.setValueAtTime(98, now);
+      sub.frequency.exponentialRampToValueAtTime(26, now + 0.48);
+      sg.gain.setValueAtTime(Math.min(0.65, 0.44 * intensity), now);
+      sg.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
+      sub.connect(sg); sg.connect(this.sfxGain);
+      sub.start(now); sub.stop(now + 0.55);
     }
 
     playClick() {
@@ -2447,6 +2504,208 @@
         g.gain.setValueAtTime(0.22, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.65);
         o.connect(g); g.connect(this.sfxGain); o.start(t0); o.stop(t0 + 0.68);
       });
+    }
+  }
+
+  /* =========================================================================
+     6B. NATIVE GPU WEBGL GLSL SHADER ENGINE
+         (Zero External Dependencies — Real-time FBM Storm Plasma, Chromatic
+          Shockwave Rings & Divine Lightning Illumination at 60 FPS)
+     ========================================================================= */
+  class WebGLStormShader {
+    constructor(canvas, stageEl) {
+      this.canvas = canvas;
+      this.stageEl = stageEl;
+      this.gl = null;
+      this.prog = null;
+      this.u = {};
+      this.stormLevel = 0.28;
+      this.targetStorm = 0.28;
+      this.wrathMode = 0.0;
+      this.targetWrath = 0.0;
+      this.flash = 0.0;
+      this.shockCenter = [0.5, 0.5];
+      this.shockAge = 9.0;
+      this.shockColor = [0.2, 0.9, 1.0];
+      this.startTs = performance.now();
+      this.initGL();
+    }
+
+    initGL() {
+      const gl = this.canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: false });
+      if (!gl) return;
+      this.gl = gl;
+
+      const vsSrc = `
+        attribute vec2 a_pos;
+        varying vec2 v_uv;
+        void main() {
+          v_uv = a_pos * 0.5 + 0.5;
+          gl_Position = vec4(a_pos, 0.0, 1.0);
+        }
+      `;
+      const fsSrc = `
+        precision mediump float;
+        varying vec2 v_uv;
+        uniform vec2 u_res;
+        uniform float u_time;
+        uniform float u_storm;
+        uniform float u_wrath;
+        uniform float u_flash;
+        uniform vec2 u_shockCenter;
+        uniform float u_shockAge;
+        uniform vec3 u_shockColor;
+
+        float hash(vec2 p) {
+          return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+        }
+        float noise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+          return mix(
+            mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+            mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x),
+            f.y
+          );
+        }
+        float fbm(vec2 p) {
+          float v = 0.0, a = 0.5;
+          for (int i = 0; i < 4; i++) {
+            v += a * noise(p);
+            p = p * 2.05 + vec2(1.7, 9.2);
+            a *= 0.5;
+          }
+          return v;
+        }
+
+        void main() {
+          vec2 uv = v_uv;
+          float aspect = u_res.x / max(u_res.y, 1.0);
+          float t = u_time;
+
+          // Swirling FBM Olympus Plasma Storm Energy
+          vec2 p = vec2(uv.x * aspect, uv.y) * 2.2;
+          float n1 = fbm(p + vec2(t * 0.14, -t * 0.09));
+          float n2 = fbm(p * 1.6 - vec2(t * 0.22, t * 0.11) + n1 * 1.4);
+          float ridge = pow(max(0.0, 1.0 - abs(n2 - 0.5) * 4.2), 3.0);
+
+          vec3 baseBlue = vec3(0.05, 0.55, 1.0);
+          vec3 baseGold = vec3(1.0, 0.78, 0.18);
+          vec3 wrathRed = vec3(1.0, 0.22, 0.45);
+          vec3 stormCol = mix(mix(baseBlue, baseGold, n1), mix(wrathRed, baseGold, n1), u_wrath);
+
+          vec3 col = stormCol * (n2 * 0.22 + ridge * 0.58) * (0.35 + u_storm * 0.95);
+
+          // Chromatic Expanding GPU Shockwave Ring centered on struck Multiplier Orb / Big Win
+          if (u_shockAge < 1.2) {
+            vec2 d = (uv - u_shockCenter) * vec2(aspect, 1.0);
+            float dist = length(d);
+            float radius = u_shockAge * 1.15;
+            float fade = max(0.0, 1.0 - u_shockAge / 1.2);
+            float ringR = exp(-pow((dist - radius) * 26.0, 2.0));
+            float ringG = exp(-pow((dist - (radius - 0.014)) * 28.0, 2.0));
+            float ringB = exp(-pow((dist - (radius + 0.014)) * 28.0, 2.0));
+            vec3 chromaWave = vec3(ringR, ringG, ringB) * (u_shockColor * 0.7 + vec3(0.55));
+            col += chromaWave * fade * 1.35;
+          }
+
+          // Divine Lightning Sky Flash
+          col += vec3(0.72, 0.92, 1.0) * u_flash * (0.45 + 0.55 * n1);
+
+          // Soft vignette keep center crisp
+          float edge = smoothstep(0.0, 0.45, uv.y) * smoothstep(1.0, 0.65, uv.y);
+          float alpha = clamp(length(col) * (0.45 + 0.45 * edge + u_flash * 0.5), 0.0, 0.88);
+          gl_FragColor = vec4(col, alpha);
+        }
+      `;
+
+      const compile = (type, src) => {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+      };
+      const vs = compile(gl.VERTEX_SHADER, vsSrc);
+      const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+      if (!vs || !fs) return;
+
+      const prog = gl.createProgram();
+      gl.attachShader(prog, vs); gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+      this.prog = prog;
+      gl.useProgram(prog);
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'a_pos');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+      ['u_res','u_time','u_storm','u_wrath','u_flash','u_shockCenter','u_shockAge','u_shockColor'].forEach((n) => {
+        this.u[n] = gl.getUniformLocation(prog, n);
+      });
+
+      this.resize();
+      window.addEventListener('resize', () => this.resize());
+      if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => this.resize()).observe(this.stageEl);
+      requestAnimationFrame((t) => this.render(t));
+    }
+
+    resize() {
+      if (!this.gl) return;
+      const r = this.stageEl.getBoundingClientRect();
+      const w = Math.max(160, Math.round(r.width * 0.65)); // 0.65x scaled for ultra-smooth 60 FPS GPU fillrate
+      const h = Math.max(120, Math.round(r.height * 0.65));
+      this.canvas.width = w; this.canvas.height = h;
+      this.gl.viewport(0, 0, w, h);
+    }
+
+    setStorm(level, wrath = false) {
+      this.targetStorm = level;
+      this.targetWrath = wrath ? 1.0 : 0.0;
+    }
+
+    triggerFlash(power = 0.85) { this.flash = Math.max(this.flash, power); }
+
+    triggerShockwaveAtEl(el, hexColor = '#00e5ff') {
+      if (!this.gl || !el) return;
+      const sr = this.stageEl.getBoundingClientRect();
+      const er = el.getBoundingClientRect();
+      const nx = (er.left - sr.left + er.width / 2) / Math.max(1, sr.width);
+      const ny = 1.0 - (er.top - sr.top + er.height / 2) / Math.max(1, sr.height);
+      this.shockCenter = [nx, ny];
+      this.shockAge = 0.0;
+      const c = hexColor.replace('#', '');
+      if (c.length === 6) {
+        this.shockColor = [parseInt(c.slice(0,2),16)/255, parseInt(c.slice(2,4),16)/255, parseInt(c.slice(4,6),16)/255];
+      }
+      this.triggerFlash(0.65);
+    }
+
+    render(ts) {
+      if (!this.gl || !this.prog) return;
+      const gl = this.gl;
+      const elapsed = (ts - this.startTs) * 0.001;
+      this.stormLevel += (this.targetStorm - this.stormLevel) * 0.05;
+      this.wrathMode += (this.targetWrath - this.wrathMode) * 0.04;
+      this.flash *= 0.86;
+      if (this.shockAge < 2.0) this.shockAge += 0.022;
+
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform2f(this.u.u_res, this.canvas.width, this.canvas.height);
+      gl.uniform1f(this.u.u_time, elapsed);
+      gl.uniform1f(this.u.u_storm, this.stormLevel);
+      gl.uniform1f(this.u.u_wrath, this.wrathMode);
+      gl.uniform1f(this.u.u_flash, this.flash);
+      gl.uniform2f(this.u.u_shockCenter, this.shockCenter[0], this.shockCenter[1]);
+      gl.uniform1f(this.u.u_shockAge, this.shockAge);
+      gl.uniform3f(this.u.u_shockColor, this.shockColor[0], this.shockColor[1], this.shockColor[2]);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+      requestAnimationFrame((t) => this.render(t));
     }
   }
 
@@ -2680,6 +2939,16 @@
       const ctx = this.fxCtx;
       ctx.clearRect(0, 0, this.w, this.h);
 
+      // Ambient Storm Forked Sky Lightning during Free Spins / Tease
+      if ((this.targetGodRayIntensity >= 0.44) && Math.random() < 0.022) {
+        const sx = (0.1 + Math.random() * 0.8) * this.w;
+        const segs = [];
+        for (let k = 0; k <= 7; k++) {
+          segs.push({ x: sx + (Math.random() - 0.5) * 44, y: (k / 7) * this.h * 0.55 });
+        }
+        this.bolts.push({ segs, color: '#00e5ff', life: 0.72, width: 3.4 });
+      }
+
       // Rhythmic Corner Fireworks during Big / Mega / Super / Sensational Win
       if (this.fireworksActive && ts - this.lastFireworkTs > 420) {
         this.lastFireworkTs = ts;
@@ -2851,6 +3120,7 @@
     dcCardDesc: document.getElementById('dcCardDesc'),
     doubleChanceToggle: document.getElementById('doubleChanceToggle'),
     gameStage: document.getElementById('gameStage'),
+    glShaderCanvas: document.getElementById('glShaderCanvas'),
     bgCanvas: document.getElementById('bgCanvas'),
     fxCanvas: document.getElementById('fxCanvas'),
     impactFlash: document.getElementById('impactFlash'),
@@ -2921,6 +3191,7 @@
   };
 
   const fx = new FXEngine(dom.bgCanvas, dom.fxCanvas, dom.gameStage);
+  const glShader = new WebGLStormShader(dom.glShaderCanvas, dom.gameStage);
 
   const state = {
     rgs: null,
@@ -3137,6 +3408,7 @@
   function triggerFlash(chroma = false) {
     dom.impactFlash.classList.remove('flash-go'); void dom.impactFlash.offsetWidth;
     dom.impactFlash.classList.add('flash-go');
+    glShader.triggerFlash(chroma ? 0.95 : 0.55);
     if (chroma) {
       dom.gameStage.classList.remove('chroma-hit'); void dom.gameStage.offsetWidth;
       dom.gameStage.classList.add('chroma-hit');
@@ -3228,7 +3500,10 @@
       dom.bigWinTier.textContent = tiers[idx].label;
       dom.bigWinTier.className = `bigwin-tier ${tiers[idx].cls}`;
       triggerFlash(idx >= 1); triggerShake(idx >= 1);
+      glShader.setStorm(1.0, idx >= 1);
+      glShader.triggerShockwaveAtEl(dom.bigWinAmount, idx >= 2 ? '#00e5ff' : '#ffd700');
       fx.emitCornerFirework();
+      sound.playThunderClap(0.9 + idx * 0.25);
       sound.playFanfare(1 + idx * 0.12);
       princessReact('excited', tiers[idx].label);
     };
@@ -3249,6 +3524,7 @@
     if (!state.skipBigWin) await sleep(state.turbo ? 500 : 1150);
     fx.setGoldRain(false);
     fx.setGodRays(state.inFreeSpins ? 0.45 : 0.16);
+    glShader.setStorm(state.inFreeSpins ? 0.85 : 0.28, state.inFreeSpins);
     sound.duckMusic(false);
     dom.bigWinOverlay.classList.remove('show');
     dom.characterStage.classList.remove('excited');
@@ -3288,9 +3564,11 @@
       if (!isFree && landedScatters >= 3 && !teasing) {
         teasing = true;
         sound.startTease();
+        sound.playThunderClap(0.85);
         dom.reelGrid.classList.add('tease-active');
-        fx.setGodRays(0.75);
-        princessReact('excited', 'SCATTER!');
+        fx.setGodRays(0.78);
+        glShader.setStorm(0.95, true);
+        princessReact('excited', 'OLYMPUS!');
         setStatusMessage(t('statusTease'));
       }
       if (teasing) {
@@ -3310,10 +3588,12 @@
           fx.emitSymbolBurst(state.cellEls[c][r], '#ff3cac', 1.25);
         } else if (s.t === 'MULT') {
           sound.playMultiplierDrop(s.m);
-          // Iconic Starlight Princess Wand Lightning Strike right into the landed Multiplier Orb!
+          sound.playThunderClap(s.m >= 50 ? 1.3 : 0.72);
+          // Iconic Zeus Thunderbolt Strike + GPU WebGL Shockwave Ring!
           const beamCol = s.m >= 100 ? '#ffd700' : (s.m >= 25 ? '#ff3cac' : '#00e5ff');
           princessReact('casting', `${s.m}x!`);
-          fx.emitWandBeamTo(dom.wandTipFlare, state.cellEls[c][r], beamCol, s.m >= 50 ? 1.45 : 1.0);
+          fx.emitWandBeamTo(dom.wandTipFlare, state.cellEls[c][r], beamCol, s.m >= 50 ? 1.55 : 1.1);
+          glShader.triggerShockwaveAtEl(state.cellEls[c][r], beamCol);
           if (s.m > highMult) highMult = s.m;
         }
       }
@@ -3327,6 +3607,7 @@
       dom.reelGrid.classList.remove('tease-active');
       fx.setTeaseColumn(null);
       fx.setGodRays(isFree ? 0.45 : 0.22);
+      glShader.setStorm(isFree ? 0.85 : 0.28, isFree);
       dom.characterStage.classList.remove('excited');
     }
 
@@ -3369,8 +3650,8 @@
       sound.playTumblePop(ti + 1);
       showHudWinUnits(prevTotalUnits, isFree && state.globalMult > 0 ? state.globalMult : 0);
       showTumbleToast(stepWinUnits, ti + 1);
-      princessReact('casting', ti >= 2 ? t('tumbleCombo', { n: ti + 1 }) : 'STARLIGHT!');
-      if (tb.win >= 8) { triggerFlash(tb.win >= 20); triggerShake(tb.win >= 20); }
+      princessReact('casting', ti >= 2 ? t('tumbleCombo', { n: ti + 1 }) : 'THUNDER!');
+      if (tb.win >= 8) { triggerFlash(tb.win >= 20); triggerShake(tb.win >= 20); sound.playThunderClap(0.75); }
 
       // Incrementally animate win counter for this tumble step (readable even in Turbo!)
       await animateCounterUnits(dom.hudWinAmount, prevTotalUnits, nextTotalUnits, Math.max(260, Math.round(420 * speedScale())));
@@ -3409,11 +3690,13 @@
         await sleep(Math.max(120, Math.round(180 * speedScale())));
         for (const nm of newMultCells) {
           sound.playMultiplierDrop(nm.m);
+          sound.playThunderClap(nm.m >= 50 ? 1.25 : 0.7);
           const col = nm.m >= 100 ? '#ffd700' : (nm.m >= 25 ? '#ff3cac' : '#00e5ff');
           princessReact('casting', `${nm.m}x!`);
-          fx.emitWandBeamTo(dom.wandTipFlare, nm.el, col, nm.m >= 50 ? 1.4 : 0.95);
+          fx.emitWandBeamTo(dom.wandTipFlare, nm.el, col, nm.m >= 50 ? 1.5 : 1.05);
+          glShader.triggerShockwaveAtEl(nm.el, col);
         }
-        if (newMultMax >= 50) { triggerFlash(true); triggerShake(newMultMax >= 100); await sleep(110); }
+        if (newMultMax >= 50) { triggerFlash(true); triggerShake(newMultMax >= 100); await sleep(120); }
       }
       await sleep(Math.max(220, Math.round(330 * speedScale())));
     }
@@ -3501,7 +3784,9 @@
       state.fsRemaining = 15;
       state.globalMult = 0;
       sound.setMusicMode(true);
-      fx.setGodRays(0.45);
+      sound.playThunderClap(1.3);
+      fx.setGodRays(0.5);
+      glShader.setStorm(0.9, true);
       updateUI();
 
       for (const fsRec of fsList) {
@@ -3535,7 +3820,8 @@
       state.inFreeSpins = false;
       state.globalMult = 0;
       dom.multCollectorVal.textContent = '0x';
-      fx.setGodRays(0.16);
+      fx.setGodRays(0.22);
+      glShader.setStorm(0.28, false);
       sound.setMusicMode(false);
       updateUI();
     }
