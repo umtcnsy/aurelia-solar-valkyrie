@@ -1,0 +1,3507 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Starlight Princess — Stake Dark Edition</title>
+<style>
+  :root {
+    --bg-primary: #0f212e;
+    --bg-secondary: #1a2c38;
+    --bg-tertiary: #213743;
+    --bg-input: #0d1b26;
+    --border-color: #2f4553;
+    --text-primary: #ffffff;
+    --text-secondary: #b1bad3;
+    --text-muted: #7f94a8;
+    --stake-green: #00e701;
+    --stake-green-hover: #1fff20;
+    --stake-green-shadow: #009c01;
+    --gold: #ffd700;
+    --gold-deep: #ff9f0a;
+    --pink: #ff3cac;
+    --violet: #9b51e0;
+    --cyan: #00e5ff;
+    --danger: #ff4757;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-primary); }
+  ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 99px; }
+
+  /* Top Navigation Bar (Stake Style) */
+  .topbar {
+    height: 58px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+  }
+
+  .brand-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #ff3cac 0%, #784ba0 50%, #2b86c5 100%);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 14px rgba(255, 60, 172, 0.45);
+    font-size: 18px;
+  }
+
+  .brand-title {
+    font-size: 15px;
+    line-height: 1.1;
+  }
+  .brand-title span {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .topbar-center {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .wallet-pill {
+    display: flex;
+    align-items: center;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    height: 38px;
+  }
+
+  .wallet-balance {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px;
+    font-weight: 700;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .coin-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    color: #0f212e;
+    font-size: 11px;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+  }
+
+  .wallet-refill {
+    height: 100%;
+    border: none;
+    background: #1475e1;
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 0 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .wallet-refill:hover { background: #1d86fa; }
+
+  .lastwin-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0 12px;
+    height: 38px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .lastwin-pill strong {
+    color: var(--stake-green);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Main Stake Workspace Layout */
+  .workspace {
+    max-width: 1420px;
+    margin: 18px auto;
+    padding: 0 16px 28px;
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+
+  /* Left Control Panel */
+  .sidebar {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .mode-tabs {
+    background: var(--bg-primary);
+    border-radius: 999px;
+    padding: 4px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    border: 1px solid #1d3342;
+  }
+
+  .mode-tab {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 9px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .mode-tab.active {
+    background: var(--bg-tertiary);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .bet-input-wrap {
+    display: flex;
+    align-items: stretch;
+    background: var(--bg-input);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: border-color 0.15s;
+  }
+
+  .bet-input-wrap:focus-within {
+    border-color: #557086;
+  }
+
+  .bet-input-wrap input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 10px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bet-quick-btn {
+    background: var(--bg-tertiary);
+    border: none;
+    border-left: 1px solid var(--border-color);
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 0 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .bet-quick-btn:hover:not(:disabled) { background: #334e60; }
+  .bet-quick-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Autoplay Panel */
+  .auto-panel {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(15, 33, 46, 0.55);
+    border-radius: var(--radius-md);
+    border: 1px solid #253b4a;
+  }
+  .auto-panel.visible { display: flex; }
+
+  .auto-counts {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+  }
+
+  .auto-count-btn {
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    color: var(--text-secondary);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 7px 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .auto-count-btn.active {
+    background: var(--bg-tertiary);
+    border-color: var(--stake-green);
+    color: #fff;
+  }
+
+  .auto-check {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+  .auto-check input {
+    accent-color: var(--stake-green);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+  }
+
+  /* Primary Stake Bet Button */
+  .spin-btn {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--stake-green);
+    color: #051806;
+    font-weight: 900;
+    font-size: 16px;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--stake-green-shadow), 0 0 22px rgba(0, 231, 1, 0.28);
+    transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .spin-btn:hover:not(:disabled) {
+    background: var(--stake-green-hover);
+    box-shadow: 0 4px 0 var(--stake-green-shadow), 0 0 28px rgba(0, 231, 1, 0.45);
+  }
+  .spin-btn:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--stake-green-shadow);
+  }
+  .spin-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  .spin-btn.stop-mode {
+    background: var(--danger);
+    color: #fff;
+    box-shadow: 0 4px 0 #b82534, 0 0 20px rgba(255, 71, 87, 0.35);
+  }
+  .spin-btn.freespin-mode {
+    background: linear-gradient(135deg, #ff3cac, #ffb800);
+    color: #16091f;
+    box-shadow: 0 4px 0 #a31c6c, 0 0 24px rgba(255, 60, 172, 0.45);
+  }
+
+  /* Feature Cards: Buy Bonus & Ante Bet */
+  .feature-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 2px;
+  }
+
+  .feature-card {
+    background: linear-gradient(145deg, #1f3442 0%, #142430 100%);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+
+  .feature-card.buy-card {
+    border-color: rgba(255, 215, 0, 0.42);
+    background: linear-gradient(145deg, rgba(255, 195, 0, 0.12), rgba(26, 44, 56, 0.95));
+  }
+
+  .feature-card.ante-card.active {
+    border-color: var(--pink);
+    box-shadow: 0 0 18px rgba(255, 60, 172, 0.25);
+    background: linear-gradient(145deg, rgba(255, 60, 172, 0.18), rgba(26, 44, 56, 0.95));
+  }
+
+  .feature-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .feature-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .feature-desc {
+    font-size: 11px;
+    color: var(--text-secondary);
+    line-height: 1.35;
+  }
+
+  .buy-btn {
+    width: 100%;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    background: linear-gradient(135deg, #ffd700, #ff9900);
+    color: #1c1200;
+    font-weight: 900;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 0 #a86400;
+    transition: filter 0.15s, transform 0.08s;
+  }
+  .buy-btn:hover:not(:disabled) { filter: brightness(1.08); }
+  .buy-btn:active:not(:disabled) { transform: translateY(1px); }
+  .buy-btn:disabled { opacity: 0.4; cursor: not-allowed; filter: grayscale(0.6); }
+
+  /* Switch Toggle for Ante Bet */
+  .switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    inset: 0;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 2px;
+    top: 2px;
+    border-radius: 50%;
+    background: #8aa2b5;
+    transition: 0.2s;
+  }
+  .switch input:checked + .slider {
+    background: var(--pink);
+    border-color: #ff7ac6;
+  }
+  .switch input:checked + .slider::before {
+    transform: translateX(20px);
+    background: #fff;
+  }
+
+  .ante-badge {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(255, 60, 172, 0.2);
+    color: #ff8cd0;
+    border: 1px solid rgba(255, 60, 172, 0.45);
+  }
+
+  /* Right/Center Game Stage Container */
+  .game-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .game-stage {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background: radial-gradient(circle at 30% 20%, #2a1859 0%, #131c3c 45%, #0a1423 100%);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.3s ease;
+  }
+
+  .game-stage.freespin-theme {
+    background: radial-gradient(circle at 35% 15%, #5c136b 0%, #25104b 45%, #0e0a24 100%);
+    box-shadow: 0 0 38px rgba(255, 60, 172, 0.35), 0 18px 44px rgba(0, 0, 0, 0.6);
+    border-color: rgba(255, 110, 200, 0.55);
+  }
+
+  .game-stage.shaking {
+    animation: stageShake 0.42s cubic-bezier(.36,.07,.19,.97) both;
+  }
+  .game-stage.shaking-heavy {
+    animation: stageShakeHeavy 0.6s cubic-bezier(.36,.07,.19,.97) both;
+  }
+
+  @keyframes stageShake {
+    10%, 90% { transform: translate3d(-2px, 1px, 0); }
+    20%, 80% { transform: translate3d(3px, -2px, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 2px, 0); }
+    40%, 60% { transform: translate3d(4px, -1px, 0); }
+  }
+  @keyframes stageShakeHeavy {
+    10%, 90% { transform: translate3d(-5px, 3px, 0) rotate(-0.3deg); }
+    20%, 80% { transform: translate3d(6px, -4px, 0) rotate(0.3deg); }
+    30%, 50%, 70% { transform: translate3d(-8px, 4px, 0) rotate(-0.4deg); }
+    40%, 60% { transform: translate3d(8px, -3px, 0) rotate(0.4deg); }
+  }
+
+  #bgCanvas, #fxCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  #bgCanvas { z-index: 1; }
+  #fxCanvas { z-index: 25; }
+
+  /* Stage Header HUD */
+  .stage-hud {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px 8px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .hud-banner {
+    flex: 1;
+    min-width: 240px;
+    background: linear-gradient(90deg, rgba(15, 25, 45, 0.78), rgba(45, 22, 78, 0.85), rgba(15, 25, 45, 0.78));
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    border-radius: 999px;
+    padding: 7px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    box-shadow: inset 0 0 18px rgba(255, 215, 0, 0.08);
+    min-height: 40px;
+  }
+
+  .hud-status-text {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    color: #ffe89e;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  }
+
+  .hud-win-calc {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    font-weight: 900;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  .hud-win-calc.active { display: flex; }
+
+  .win-amount-box {
+    color: #fff;
+    text-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .win-amount-box.pulse {
+    transform: scale(1.34);
+    color: var(--gold);
+  }
+
+  .mult-pill-inline {
+    background: linear-gradient(135deg, #ff3cac, #ffb800);
+    color: #1a0721;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 900;
+    box-shadow: 0 0 12px rgba(255, 184, 0, 0.5);
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .mult-pill-inline.pulse {
+    transform: scale(1.42);
+  }
+
+  .fs-hud-pills {
+    display: none;
+    align-items: center;
+    gap: 8px;
+  }
+  .fs-hud-pills.active { display: flex; }
+
+  .fs-badge {
+    background: rgba(15, 20, 42, 0.85);
+    border: 1px solid rgba(255, 60, 172, 0.65);
+    border-radius: 10px;
+    padding: 5px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.1;
+    box-shadow: 0 0 14px rgba(255, 60, 172, 0.3);
+  }
+  .fs-badge span {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #f6b2e1;
+    font-weight: 700;
+  }
+  .fs-badge strong {
+    font-size: 16px;
+    font-weight: 900;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .fs-badge.global-mult-badge {
+    border-color: var(--gold);
+    box-shadow: 0 0 16px rgba(255, 215, 0, 0.35);
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .fs-badge.global-mult-badge strong { color: var(--gold); }
+  .fs-badge.global-mult-badge.pulse { transform: scale(1.28); }
+
+  /* Stage Body: 6x5 Reel Board + Anime Character */
+  .stage-body {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 12px;
+    padding: 6px 16px 16px;
+    align-items: center;
+  }
+
+  /* Ornate Celestial Reel Frame */
+  .board-frame {
+    position: relative;
+    padding: 10px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(255, 215, 0, 0.35), rgba(255, 60, 172, 0.25), rgba(0, 229, 255, 0.28));
+    box-shadow:
+      0 0 32px rgba(120, 75, 160, 0.45),
+      inset 0 0 14px rgba(255, 255, 255, 0.2);
+  }
+
+  .board-inner {
+    position: relative;
+    background: linear-gradient(180deg, rgba(13, 18, 40, 0.92) 0%, rgba(19, 15, 48, 0.94) 100%);
+    border-radius: 11px;
+    padding: 8px;
+    overflow: hidden;
+    box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.75);
+  }
+
+  /* 6x5 Reel Columns */
+  .reel-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    position: relative;
+  }
+
+  .reel-col {
+    display: grid;
+    grid-template-rows: repeat(5, 1fr);
+    gap: 6px;
+    position: relative;
+    border-radius: 8px;
+    padding: 2px;
+    transition: box-shadow 0.2s, background 0.2s;
+  }
+
+  .reel-col.teasing {
+    background: linear-gradient(180deg, rgba(255, 60, 172, 0.22), rgba(255, 215, 0, 0.22));
+    box-shadow: 0 0 22px rgba(255, 215, 0, 0.75), inset 0 0 18px rgba(255, 60, 172, 0.6);
+    animation: teaseGlow 0.38s infinite alternate ease-in-out;
+  }
+
+  @keyframes teaseGlow {
+    from { box-shadow: 0 0 14px rgba(255, 60, 172, 0.6), inset 0 0 12px rgba(255, 215, 0, 0.45); }
+    to   { box-shadow: 0 0 32px rgba(255, 215, 0, 0.95), inset 0 0 24px rgba(255, 60, 172, 0.85); }
+  }
+
+  .cell {
+    aspect-ratio: 1 / 0.92;
+    position: relative;
+    border-radius: 9px;
+    background: radial-gradient(circle at 50% 35%, rgba(255,255,255,0.06), rgba(8, 12, 28, 0.35));
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+  }
+
+  .symbol-node {
+    width: 88%;
+    height: 88%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    will-change: transform, opacity;
+    filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.55));
+  }
+
+  .symbol-node svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .symbol-node.dropping {
+    animation: symbolDrop var(--drop-dur, 380ms) cubic-bezier(0.22, 1.18, 0.42, 1) forwards;
+  }
+
+  @keyframes symbolDrop {
+    0% { transform: translateY(var(--drop-from, -240px)) scale(0.92); opacity: 0.6; }
+    72% { transform: translateY(5px) scale(1.03, 0.96); opacity: 1; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+  }
+
+  .symbol-node.winning {
+    z-index: 6;
+    animation: winPulse 0.45s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 14px rgba(255, 230, 100, 0.95));
+  }
+
+  @keyframes winPulse {
+    from { transform: scale(1); }
+    to   { transform: scale(1.16); }
+  }
+
+  .symbol-node.exploding {
+    animation: symExplode 0.28s ease-in forwards;
+  }
+
+  @keyframes symExplode {
+    0% { transform: scale(1.15); opacity: 1; filter: brightness(2.2); }
+    100% { transform: scale(0.15) rotate(22deg); opacity: 0; filter: brightness(3); }
+  }
+
+  .symbol-node.scatter-glow {
+    animation: scatterFloat 1.6s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 14px rgba(255, 110, 210, 0.9));
+  }
+
+  @keyframes scatterFloat {
+    from { transform: translateY(0) scale(1); }
+    to   { transform: translateY(-3px) scale(1.06); }
+  }
+
+  .symbol-node.mult-orb {
+    animation: multFloat 1.3s ease-in-out infinite alternate;
+  }
+  .symbol-node.mult-orb.legendary {
+    filter: drop-shadow(0 0 18px rgba(255, 215, 0, 1));
+    animation: multLegendary 0.7s ease-in-out infinite alternate;
+  }
+
+  @keyframes multFloat {
+    from { transform: scale(1) translateY(0); }
+    to   { transform: scale(1.06) translateY(-2px); }
+  }
+  @keyframes multLegendary {
+    from { transform: scale(1) rotate(-3deg); }
+    to   { transform: scale(1.12) rotate(3deg); }
+  }
+
+  .mult-label {
+    position: absolute;
+    font-weight: 900;
+    font-size: clamp(12px, 1.35vw, 18px);
+    color: #fff;
+    text-shadow: 0 2px 4px #000, 0 0 10px rgba(0,0,0,0.9), 0 0 14px currentColor;
+    pointer-events: none;
+    letter-spacing: -0.5px;
+    bottom: 50%;
+    transform: translateY(50%);
+  }
+
+  .scatter-tag {
+    position: absolute;
+    bottom: -2px;
+    background: linear-gradient(90deg, #ff3cac, #ffb800);
+    color: #1c0524;
+    font-size: 8px;
+    font-weight: 900;
+    padding: 1px 5px;
+    border-radius: 99px;
+    letter-spacing: 0.6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.7);
+  }
+
+  /* Tumble Combo Floating Toast inside Board */
+  .tumble-toast {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+    z-index: 18;
+    pointer-events: none;
+    opacity: 0;
+    text-align: center;
+    transition: opacity 0.2s, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .tumble-toast.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .tumble-toast-main {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow: 0 4px 16px rgba(0,0,0,0.85), 0 0 20px rgba(255, 215, 0, 0.7);
+    white-space: nowrap;
+  }
+  .tumble-toast-sub {
+    font-size: 13px;
+    font-weight: 800;
+    color: #fff;
+    background: rgba(15, 21, 46, 0.85);
+    border: 1px solid rgba(255, 215, 0, 0.5);
+    padding: 2px 12px;
+    border-radius: 999px;
+    display: inline-block;
+    margin-top: 3px;
+  }
+
+  /* Right Side Anime Cosmic Princess Character Area */
+  .character-stage {
+    position: relative;
+    height: 100%;
+    min-height: 430px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 4px;
+  }
+
+  .princess-aura {
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 60, 172, 0.35) 0%, rgba(120, 75, 160, 0.16) 50%, transparent 72%);
+    filter: blur(8px);
+    animation: auraPulse 3s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  .character-stage.excited .princess-aura,
+  .character-stage.casting .princess-aura {
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.55) 0%, rgba(255, 60, 172, 0.35) 50%, transparent 74%);
+    transform: scale(1.25);
+  }
+
+  @keyframes auraPulse {
+    from { transform: scale(0.94); opacity: 0.75; }
+    to   { transform: scale(1.08); opacity: 1; }
+  }
+
+  .princess-callout {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+    background: linear-gradient(135deg, #fff, #ffe9f7);
+    color: #210935;
+    font-weight: 900;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45), 0 0 14px rgba(255, 60, 172, 0.4);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 12;
+  }
+  .princess-callout::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 7px solid #ffe9f7;
+  }
+  .princess-callout.show {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+
+  .princess-wrap {
+    width: 210px;
+    height: 310px;
+    position: relative;
+    animation: princessFloat 3.4s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  @keyframes princessFloat {
+    0%, 100% { transform: translateY(0px); }
+    50%      { transform: translateY(-10px); }
+  }
+
+  .princess-wrap svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.55));
+  }
+
+  /* Wand & Wing SVG Animations */
+  #princessWandGroup {
+    transform-origin: 142px 195px;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .character-stage.casting #princessWandGroup {
+    animation: wandSwing 0.55s ease-in-out;
+  }
+  .character-stage.excited #princessWandGroup {
+    animation: wandCelebrate 0.45s ease-in-out infinite alternate;
+  }
+  @keyframes wandSwing {
+    0%   { transform: rotate(0deg); }
+    35%  { transform: rotate(-28deg) translateY(-6px); }
+    70%  { transform: rotate(16deg); }
+    100% { transform: rotate(0deg); }
+  }
+  @keyframes wandCelebrate {
+    from { transform: rotate(-20deg) translateY(-4px); }
+    to   { transform: rotate(18deg) translateY(-10px); }
+  }
+
+  #princessWings {
+    transform-origin: 105px 175px;
+    animation: wingFlutter 2.2s ease-in-out infinite alternate;
+  }
+  .character-stage.excited #princessWings,
+  .character-stage.casting #princessWings {
+    animation: wingFlutter 0.35s ease-in-out infinite alternate;
+  }
+  @keyframes wingFlutter {
+    from { transform: scaleX(0.95) rotate(-1deg); }
+    to   { transform: scaleX(1.06) rotate(1deg); }
+  }
+
+  #wandStarGlow {
+    transform-origin: 175px 96px;
+    animation: starSpin 6s linear infinite;
+  }
+  .character-stage.casting #wandStarGlow,
+  .character-stage.excited #wandStarGlow {
+    animation: starSpin 0.8s linear infinite;
+    filter: drop-shadow(0 0 12px #ffd700);
+  }
+  @keyframes starSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  #princessEyes {
+    transform-origin: 105px 112px;
+    animation: eyeBlink 4.6s infinite;
+  }
+  @keyframes eyeBlink {
+    0%, 94%, 100% { transform: scaleY(1); }
+    97% { transform: scaleY(0.08); }
+  }
+
+  /* Multiplier Collector Pedestal under Princess */
+  .mult-collector {
+    margin-top: 8px;
+    width: 100%;
+    max-width: 196px;
+    background: rgba(12, 18, 36, 0.82);
+    border: 1px solid rgba(255, 215, 0, 0.32);
+    border-radius: 12px;
+    padding: 8px 10px;
+    text-align: center;
+    box-shadow: inset 0 0 16px rgba(255, 60, 172, 0.14);
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s;
+  }
+  .mult-collector.pulse {
+    transform: scale(1.12);
+    border-color: var(--gold);
+    box-shadow: 0 0 22px rgba(255, 215, 0, 0.55);
+  }
+  .mult-collector-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: var(--text-secondary);
+    font-weight: 700;
+  }
+  .mult-collector-val {
+    font-size: 24px;
+    font-weight: 900;
+    background: linear-gradient(180deg, #fff 0%, #ffd700 65%, #ff8c00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+  }
+
+  /* Stake Bottom Utility Bar */
+  .utility-bar {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .util-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .util-btn {
+    height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+  }
+  .util-btn:hover { color: #fff; border-color: #526e84; }
+  .util-btn.active {
+    background: rgba(0, 231, 1, 0.14);
+    border-color: var(--stake-green);
+    color: var(--stake-green);
+  }
+
+  .history-strip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 2px;
+  }
+
+  .hist-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .hist-pill.win { background: rgba(0, 231, 1, 0.16); color: var(--stake-green); }
+  .hist-pill.big { background: rgba(255, 215, 0, 0.2); color: var(--gold); border: 1px solid rgba(255, 215, 0, 0.45); }
+
+  /* Big Win / Free Spins Overlays */
+  .overlay-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    background: rgba(6, 10, 24, 0.8);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .overlay-backdrop.show {
+    display: flex;
+    animation: fadeIn 0.22s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .bigwin-tier {
+    font-size: clamp(28px, 4.5vw, 52px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, #fff 0%, #ffd700 50%, #ff7b00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 6px 18px rgba(255, 165, 0, 0.65));
+    animation: tierPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes tierPop {
+    0% { transform: scale(0.35); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .bigwin-amount {
+    font-size: clamp(34px, 5.2vw, 62px);
+    font-weight: 900;
+    color: #fff;
+    margin-top: 8px;
+    text-shadow: 0 4px 20px rgba(0, 231, 1, 0.45), 0 0 32px rgba(255, 215, 0, 0.7);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bigwin-sub {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  .fs-modal-card {
+    background: linear-gradient(160deg, #2b1354 0%, #131c36 100%);
+    border: 2px solid var(--gold);
+    border-radius: 18px;
+    padding: 26px 32px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 0 44px rgba(255, 60, 172, 0.45);
+    animation: tierPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .fs-modal-card h2 {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .fs-modal-card p {
+    font-size: 14px;
+    color: #e1d8f5;
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+  .fs-modal-btn {
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    padding: 13px;
+    background: var(--stake-green);
+    color: #051806;
+    font-weight: 900;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--stake-green-shadow);
+  }
+
+  /* Generic Modal (Paytable & Buy Confirmation) */
+  .dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(6, 13, 22, 0.8);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .dialog-backdrop.show { display: flex; }
+
+  .dialog-box {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    max-width: 680px;
+    width: 100%;
+    max-height: 86vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  }
+
+  .dialog-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .dialog-header h3 { font-size: 16px; font-weight: 800; }
+
+  .dialog-close {
+    background: var(--bg-tertiary);
+    border: none;
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .dialog-body {
+    padding: 16px 18px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .paytable-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 10px;
+  }
+
+  .pay-card {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pay-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+
+  .pay-rates {
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+  .pay-rates strong { color: #fff; }
+  .pay-rates .pay-name {
+    display: block;
+    color: var(--gold);
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+
+  .rules-box {
+    background: rgba(15, 33, 46, 0.65);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+  .rules-box li { margin-left: 16px; margin-bottom: 4px; }
+
+  .confirm-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .btn-cancel {
+    border: 1px solid var(--border-color);
+    background: var(--bg-tertiary);
+    color: #fff;
+    padding: 11px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 1120px) {
+    .stage-body {
+      grid-template-columns: 1fr 165px;
+    }
+    .princess-wrap {
+      width: 160px;
+      height: 245px;
+    }
+  }
+
+  @media (max-width: 920px) {
+    .workspace {
+      grid-template-columns: 1fr;
+    }
+    .sidebar {
+      order: 2;
+    }
+    .game-column {
+      order: 1;
+    }
+    .game-stage {
+      min-height: auto;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .topbar { padding: 0 12px; }
+    .brand-title { font-size: 13px; }
+    .lastwin-pill { display: none; }
+    .stage-body {
+      grid-template-columns: 1fr;
+      padding: 6px 10px 12px;
+    }
+    .character-stage {
+      min-height: auto;
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: rgba(12, 18, 36, 0.45);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .princess-wrap {
+      width: 92px;
+      height: 122px;
+    }
+    .princess-aura { width: 100px; height: 100px; left: 10px; }
+    .princess-callout { top: -12px; left: 70px; font-size: 10px; }
+    .mult-collector { margin-top: 0; max-width: 165px; }
+    .reel-grid { gap: 4px; }
+    .reel-col { gap: 4px; }
+    .board-frame { padding: 6px; }
+    .board-inner { padding: 5px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Stake Header -->
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-badge">★</div>
+    <div class="brand-title">
+      STARLIGHT PRINCESS
+      <span>Stake Dark Originals</span>
+    </div>
+  </div>
+
+  <div class="topbar-center">
+    <div class="wallet-pill">
+      <div class="wallet-balance">
+        <span class="coin-dot">$</span>
+        <span id="balanceDisplay">10,000.00</span>
+      </div>
+      <button class="wallet-refill" id="refillBtn" title="Demo bakiyeyi 10,000$ yap">+ Refill</button>
+    </div>
+
+    <div class="lastwin-pill">
+      <span>Son Kazanç</span>
+      <strong id="lastWinDisplay">$0.00</strong>
+    </div>
+  </div>
+</header>
+
+<!-- Main Workspace -->
+<main class="workspace">
+
+  <!-- Left Stake Control Panel -->
+  <aside class="sidebar">
+    <div class="mode-tabs" role="tablist">
+      <button class="mode-tab active" id="tabManual" role="tab">Manual</button>
+      <button class="mode-tab" id="tabAuto" role="tab">Auto</button>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">
+        <span>Bahis Miktarı (Bet)</span>
+        <span id="effectiveBetHint" style="color: var(--gold);">$2.00</span>
+      </div>
+      <div class="bet-input-wrap">
+        <input type="number" id="betInput" value="2.00" min="0.20" max="500" step="0.20" />
+        <button class="bet-quick-btn" id="betHalfBtn">½</button>
+        <button class="bet-quick-btn" id="betDoubleBtn">2×</button>
+      </div>
+    </div>
+
+    <!-- Autoplay Config -->
+    <div class="auto-panel" id="autoPanel">
+      <div class="field-label">
+        <span>Otomatik Spin Sayısı</span>
+        <span id="autoRemainingLabel" style="color: var(--stake-green);"></span>
+      </div>
+      <div class="auto-counts" id="autoCountGroup">
+        <button class="auto-count-btn active" data-count="10">10</button>
+        <button class="auto-count-btn" data-count="25">25</button>
+        <button class="auto-count-btn" data-count="50">50</button>
+        <button class="auto-count-btn" data-count="100">100</button>
+        <button class="auto-count-btn" data-count="9999">∞</button>
+      </div>
+      <label class="auto-check">
+        <span>Bonus (Free Spins) gelince dur</span>
+        <input type="checkbox" id="stopOnBonusCheck" checked />
+      </label>
+    </div>
+
+    <!-- Primary Bet / Spin CTA -->
+    <button class="spin-btn" id="spinBtn">
+      <span id="spinBtnText">BET / SPIN</span>
+    </button>
+
+    <!-- Buy Bonus & Ante Bet Cards -->
+    <div class="feature-cards">
+      <div class="feature-card buy-card">
+        <div class="feature-header">
+          <span class="feature-title">⚡ BUY BONUS</span>
+          <span style="font-size:11px; color:var(--gold); font-weight:800;">100× BET</span>
+        </div>
+        <div class="feature-desc">
+          Doğrudan 4+ Scatter ile 15 Free Spins ve biriken Global Çarpan turunu başlat!
+        </div>
+        <button class="buy-btn" id="buyBonusBtn">
+          <span>FREE SPINS SATIN AL</span>
+          <span id="buyBonusCost">$200.00</span>
+        </button>
+      </div>
+
+      <div class="feature-card ante-card" id="anteCard">
+        <div class="feature-header">
+          <div>
+            <div class="feature-title">
+              ✨ ANTE BET
+              <span class="ante-badge">2× CHANCE</span>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="anteToggle" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="feature-desc">
+          Bahsi <strong>%25</strong> artırarak Scatter düşme ihtimalini ikiye katlar. (Bonus satın alımı kapalıdır)
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right / Center Game Stage & Bottom Bar -->
+  <section class="game-column">
+    <div class="game-stage" id="gameStage">
+      <canvas id="bgCanvas"></canvas>
+      <canvas id="fxCanvas"></canvas>
+
+      <!-- Stage Top HUD -->
+      <div class="stage-hud">
+        <div class="fs-hud-pills" id="fsHudPills">
+          <div class="fs-badge">
+            <span>Free Spins</span>
+            <strong id="fsRemainingVal">15</strong>
+          </div>
+          <div class="fs-badge global-mult-badge" id="globalMultBadge">
+            <span>Global Çarpan</span>
+            <strong id="globalMultVal">0×</strong>
+          </div>
+        </div>
+
+        <div class="hud-banner">
+          <div class="hud-status-text" id="hudStatusText">
+            8+ EŞLEŞEN SEMBOL HER YERDE ÖDER • ÇARPANLAR 500×'E KADAR!
+          </div>
+          <div class="hud-win-calc" id="hudWinCalc">
+            <span class="win-amount-box" id="hudWinAmount">$0.00</span>
+            <span class="mult-pill-inline" id="hudMultInline" style="display:none;">×1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage Body: 6x5 Grid + Anime Cosmic Princess -->
+      <div class="stage-body">
+        <div class="board-frame">
+          <div class="board-inner">
+            <div class="reel-grid" id="reelGrid"></div>
+            <div class="tumble-toast" id="tumbleToast">
+              <div class="tumble-toast-main" id="tumbleToastMain">+$12.50</div>
+              <div class="tumble-toast-sub" id="tumbleToastSub">TUMBLE ×2</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Anime Cosmic Character Area -->
+        <div class="character-stage" id="characterStage">
+          <div class="princess-aura"></div>
+          <div class="princess-callout" id="princessCallout">STARLIGHT!</div>
+
+          <div class="princess-wrap" aria-label="Starlight Princess Character">
+            <svg viewBox="0 0 220 310" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ff66b8" />
+                  <stop offset="55%" stop-color="#e02e88" />
+                  <stop offset="100%" stop-color="#6b1d8c" />
+                </linearGradient>
+                <linearGradient id="dressGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#43187a" />
+                  <stop offset="50%" stop-color="#ff3cac" />
+                  <stop offset="100%" stop-color="#ffd700" />
+                </linearGradient>
+                <linearGradient id="wingGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+                  <stop offset="55%" stop-color="#c3f0ff" stop-opacity="0.72" />
+                  <stop offset="100%" stop-color="#ff85d0" stop-opacity="0.35" />
+                </linearGradient>
+                <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffe7dc" />
+                  <stop offset="100%" stop-color="#f9cbb9" />
+                </linearGradient>
+                <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fff3a1" />
+                  <stop offset="50%" stop-color="#ffd700" />
+                  <stop offset="100%" stop-color="#d47a00" />
+                </linearGradient>
+              </defs>
+
+              <!-- Angelic Cosmic Wings -->
+              <g id="princessWings">
+                <path d="M98 168 C48 128, 12 135, 16 175 C20 205, 52 212, 84 198 C64 218, 42 232, 58 242 C74 250, 92 225, 102 204 Z" fill="url(#wingGrad)" stroke="#fff" stroke-width="1.2" opacity="0.88"/>
+                <path d="M118 168 C168 128, 204 135, 200 175 C196 205, 164 212, 132 198 C152 218, 174 232, 158 242 C142 250, 124 225, 114 204 Z" fill="url(#wingGrad)" stroke="#fff" stroke-width="1.2" opacity="0.88"/>
+              </g>
+
+              <!-- Flowing Back Hair -->
+              <path d="M62 112 C42 155, 36 225, 48 278 C75 262, 135 262, 164 276 C174 222, 168 155, 150 112 Z" fill="url(#hairGrad)" />
+              <!-- Starlight sparkles in hair -->
+              <circle cx="56" cy="218" r="2.2" fill="#fff5b8" />
+              <circle cx="152" cy="230" r="2" fill="#9ef6ff" />
+              <circle cx="65" cy="252" r="1.6" fill="#fff" />
+
+              <!-- Cosmic Princess Dress & Cape -->
+              <path d="M84 166 L128 166 L152 268 C124 282, 88 282, 60 268 Z" fill="url(#dressGrad)" stroke="#ffe588" stroke-width="1.5"/>
+              <path d="M84 166 Q106 184 128 166 L134 206 Q106 218 78 206 Z" fill="#fff4fc" opacity="0.92"/>
+              <!-- Golden Ribbon Belt & Star Crest -->
+              <path d="M80 202 Q106 214 132 202" fill="none" stroke="url(#goldGrad)" stroke-width="5" stroke-linecap="round"/>
+              <polygon points="106,192 110,201 120,202 112,208 115,217 106,212 97,217 100,208 92,202 102,201" fill="url(#goldGrad)" stroke="#fff" stroke-width="0.8"/>
+
+              <!-- Neck & Shoulders -->
+              <rect x="98" y="146" width="16" height="22" rx="6" fill="url(#skinGrad)"/>
+              <path d="M74 168 Q106 152 138 168" fill="none" stroke="#ffd700" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- Left Arm -->
+              <path d="M84 172 C68 188, 66 206, 76 218" fill="none" stroke="url(#skinGrad)" stroke-width="10" stroke-linecap="round"/>
+
+              <!-- Head & Anime Face -->
+              <ellipse cx="106" cy="112" rx="34" ry="37" fill="url(#skinGrad)"/>
+              <!-- Blush -->
+              <ellipse cx="86" cy="123" rx="6.5" ry="3.2" fill="#ff73a8" opacity="0.45"/>
+              <ellipse cx="126" cy="123" rx="6.5" ry="3.2" fill="#ff73a8" opacity="0.45"/>
+
+              <!-- Expressive Anime Eyes -->
+              <g id="princessEyes">
+                <!-- Left Eye -->
+                <ellipse cx="92" cy="113" rx="7.5" ry="9.5" fill="#1c1138"/>
+                <ellipse cx="92" cy="115" rx="6" ry="6.5" fill="#00d2ff"/>
+                <circle cx="92" cy="114" r="3.4" fill="#170b33"/>
+                <circle cx="89" cy="109" r="2.5" fill="#fff"/>
+                <circle cx="95" cy="118" r="1.3" fill="#fff"/>
+                <!-- Right Eye -->
+                <ellipse cx="120" cy="113" rx="7.5" ry="9.5" fill="#1c1138"/>
+                <ellipse cx="120" cy="115" rx="6" ry="6.5" fill="#00d2ff"/>
+                <circle cx="120" cy="114" r="3.4" fill="#170b33"/>
+                <circle cx="117" cy="109" r="2.5" fill="#fff"/>
+                <circle cx="123" cy="118" r="1.3" fill="#fff"/>
+                <!-- Lashes -->
+                <path d="M83 107 Q92 100 100 106" fill="none" stroke="#220b38" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M112 106 Q120 100 129 107" fill="none" stroke="#220b38" stroke-width="2.4" stroke-linecap="round"/>
+              </g>
+
+              <!-- Smile -->
+              <path d="M100 130 Q106 136 112 130" fill="none" stroke="#c94b72" stroke-width="2.2" stroke-linecap="round"/>
+
+              <!-- Front Hair Bangs -->
+              <path d="M68 110 C68 74, 144 74, 144 110 C138 92, 128 96, 122 104 C118 89, 108 88, 104 103 C98 88, 86 92, 82 104 C78 96, 72 96, 68 110 Z" fill="url(#hairGrad)"/>
+              <path d="M70 102 C62 128, 62 152, 74 166 C74 146, 76 124, 80 108 Z" fill="url(#hairGrad)"/>
+              <path d="M142 102 C150 128, 150 152, 138 166 C138 146, 136 124, 132 108 Z" fill="url(#hairGrad)"/>
+
+              <!-- Golden Celestial Crown / Tiara -->
+              <path d="M80 82 L88 64 L100 76 L106 54 L112 76 L124 64 L132 82 Z" fill="url(#goldGrad)" stroke="#fff6cc" stroke-width="1.2"/>
+              <circle cx="106" cy="72" r="4.5" fill="#ff3cac" stroke="#fff" stroke-width="1"/>
+
+              <!-- Right Arm + Magical Starlight Staff (Animated) -->
+              <g id="princessWandGroup">
+                <path d="M128 172 C142 184, 152 178, 156 164" fill="none" stroke="url(#skinGrad)" stroke-width="10" stroke-linecap="round"/>
+                <!-- Staff Shaft -->
+                <line x1="138" y1="226" x2="174" y2="100" stroke="url(#goldGrad)" stroke-width="5.5" stroke-linecap="round"/>
+                <!-- Staff Wings -->
+                <path d="M169 114 C150 104, 146 92, 158 92 C164 92, 170 98, 172 104 Z" fill="#fff" opacity="0.9"/>
+                <path d="M174 114 C194 110, 200 98, 189 96 C183 95, 177 100, 174 105 Z" fill="#fff" opacity="0.9"/>
+                <!-- Staff Glowing Star Tip -->
+                <g id="wandStarGlow">
+                  <circle cx="175" cy="96" r="16" fill="#ffd700" opacity="0.28"/>
+                  <polygon points="175,78 180,90 193,92 183,100 186,113 175,106 164,113 167,100 157,92 170,90" fill="url(#goldGrad)" stroke="#fff" stroke-width="1.2"/>
+                  <circle cx="175" cy="96" r="5" fill="#ff3cac"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="mult-collector" id="multCollector">
+            <div class="mult-collector-label" id="multCollectorLabel">SPİN ÇARPANI</div>
+            <div class="mult-collector-val" id="multCollectorVal">0×</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Big Win / Mega Win / Sensational Win Overlay -->
+      <div class="overlay-backdrop" id="bigWinOverlay" title="Geçmek için tıkla">
+        <div class="bigwin-tier" id="bigWinTier">BIG WIN</div>
+        <div class="bigwin-amount" id="bigWinAmount">$0.00</div>
+        <div class="bigwin-sub">Devam etmek için tıkla</div>
+      </div>
+
+      <!-- Free Spins Intro / Outro Overlay -->
+      <div class="overlay-backdrop" id="fsOverlay">
+        <div class="fs-modal-card">
+          <h2 id="fsModalTitle">✨ FREE SPINS!</h2>
+          <p id="fsModalDesc">15 Free Spins kazandın! Tüm çarpan küreleri Global Çarpan havuzunda toplanır ve her kazançta katlanarak uygulanır.</p>
+          <button class="fs-modal-btn" id="fsModalBtn">BAŞLAT</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Stake Utility Bar -->
+    <div class="utility-bar">
+      <div class="util-buttons">
+        <button class="util-btn" id="turboBtn" title="Turbo Spin (Hızlı Mod)">
+          ⚡ Turbo
+        </button>
+        <button class="util-btn active" id="soundBtn" title="Sesi Aç / Kapat">
+          🔊 Ses Açık
+        </button>
+        <button class="util-btn" id="paytableBtn" title="Ödeme Tablosu & Kurallar">
+          ⓘ Bilgi / Paytable
+        </button>
+      </div>
+
+      <div class="history-strip" id="historyStrip">
+        <span style="font-size:11px; color:var(--text-muted);">Son Spinler:</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Paytable & Rules Modal -->
+<div class="dialog-backdrop" id="paytableModal">
+  <div class="dialog-box">
+    <div class="dialog-header">
+      <h3>★ Starlight Princess — Paytable & Kurallar</h3>
+      <button class="dialog-close" id="closePaytableBtn">✕</button>
+    </div>
+    <div class="dialog-body">
+      <div class="rules-box">
+        <strong>Oyun Kuralları (6×5 Pay Anywhere):</strong>
+        <ul>
+          <li>Ödeme çizgisi yoktur; ekranda herhangi bir yerde <strong>8 veya daha fazla</strong> aynı sembol kazanç sağlar.</li>
+          <li><strong>Tumble (Kaskad):</strong> Kazanan semboller patlar, üsttekiler düşer ve yeni semboller gelir. Kazanç bitene kadar devam eder.</li>
+          <li><strong>Çarpan Küreleri:</strong> 2× ile 500× arası rastgele düşer. Tumble sonunda toplanıp spin kazancıyla çarpılır.</li>
+          <li><strong>Free Spins:</strong> 4+ Scatter <strong>15 Free Spin</strong> verir (Free Spin içinde 3+ Scatter: +5 Spin). Gelen her çarpan küresi Global Çarpan havuzuna eklenir ve sonraki kazançlara uygulanır.</li>
+          <li><strong>Ante Bet (+25%):</strong> Scatter şansını ikiye katlar. <strong>Buy Bonus (100×):</strong> Doğrudan Free Spins başlatır.</li>
+        </ul>
+      </div>
+      <div class="paytable-grid" id="paytableGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Buy Bonus Confirmation Modal -->
+<div class="dialog-backdrop" id="buyModal">
+  <div class="dialog-box" style="max-width: 400px;">
+    <div class="dialog-header">
+      <h3>⚡ Free Spins Satın Al</h3>
+      <button class="dialog-close" id="closeBuyModalBtn">✕</button>
+    </div>
+    <div class="dialog-body">
+      <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5;">
+        <strong id="buyModalCostText" style="color: var(--gold);">$200.00</strong> (100× Bahis) karşılığında garantili 4+ Scatter ile <strong>15 Free Spins</strong> başlatmak istiyor musun?
+      </p>
+      <div class="confirm-actions">
+        <button class="btn-cancel" id="cancelBuyBtn">İptal</button>
+        <button class="fs-modal-btn" id="confirmBuyBtn" style="padding:11px;">Satın Al & Oyna</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================================
+     1. SYMBOL DEFINITIONS & CRISP SVG ARTWORK (Starlight Princess Inspired)
+     ========================================================================= */
+  const SYMBOLS = {
+    SUN: {
+      id: 'SUN', name: 'Güneş Mührü', color: '#ffae00', weight: 4.4,
+      pays: { 8: 10, 10: 25, 12: 50 },
+      svg: `<svg viewBox="0 0 100 100">
+        <defs>
+          <radialGradient id="gSun" cx="45%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#fff8b0"/><stop offset="45%" stop-color="#ffbb00"/><stop offset="100%" stop-color="#d94400"/>
+          </radialGradient>
+        </defs>
+        <g stroke="#fff2a6" stroke-width="2.2">
+          <polygon points="50,4 58,24 79,14 72,35 94,40 77,54 90,74 68,72 64,94 50,78 36,94 32,72 10,74 23,54 6,40 28,35 21,14 42,24" fill="url(#gSun)"/>
+        </g>
+        <circle cx="50" cy="50" r="24" fill="#ff2e55" stroke="#ffe785" stroke-width="4"/>
+        <circle cx="44" cy="43" r="8" fill="#ff9eb5" opacity="0.55"/>
+        <polygon points="50,32 54,45 67,46 57,54 60,67 50,59 40,67 43,54 33,46 46,45" fill="#fff5b8"/>
+      </svg>`
+    },
+    HEART: {
+      id: 'HEART', name: 'Kalp Yakut', color: '#ff2f92', weight: 5.8,
+      pays: { 8: 2.5, 10: 10, 12: 25 },
+      svg: `<svg viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="gHeart" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff99d6"/><stop offset="45%" stop-color="#ff1a75"/><stop offset="100%" stop-color="#8a0047"/>
+          </linearGradient>
+        </defs>
+        <path d="M50 88 C20 68, 8 48, 12 31 C16 14, 34 10, 50 26 C66 10, 84 14, 88 31 C92 48, 80 68, 50 88 Z" fill="url(#gHeart)" stroke="#ffd700" stroke-width="4"/>
+        <path d="M50 75 C30 60, 22 46, 24 34 C26 24, 38 22, 50 35 C62 22, 74 24, 76 34 C78 46, 70 60, 50 75 Z" fill="#ff4da6" opacity="0.5"/>
+        <ellipse cx="33" cy="33" rx="8" ry="5" transform="rotate(-28 33 33)" fill="#fff" opacity="0.65"/>
+      </svg>`
+    },
+    MOON: {
+      id: 'MOON', name: 'Kozmik Hilal', color: '#b46cff', weight: 6.8,
+      pays: { 8: 2, 10: 5, 12: 15 },
+      svg: `<svg viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="gMoon" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e8ccff"/><stop offset="50%" stop-color="#9b4dff"/><stop offset="100%" stop-color="#3c0e85"/>
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="38" fill="#1e0c42" stroke="#ffd700" stroke-width="4"/>
+        <path d="M58 20 A29 29 0 1 0 76 68 A22 22 0 1 1 58 20 Z" fill="url(#gMoon)" stroke="#fff" stroke-width="1.8"/>
+        <polygon points="68,30 71,38 79,39 73,44 75,52 68,47 61,52 63,44 57,39 65,38" fill="#ffd700"/>
+      </svg>`
+    },
+    STAR: {
+      id: 'STAR', name: 'Yıldız Safir', color: '#00d9ff', weight: 7.6,
+      pays: { 8: 1.5, 10: 2, 12: 12 },
+      svg: `<svg viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="gStar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b8f7ff"/><stop offset="50%" stop-color="#00b4ff"/><stop offset="100%" stop-color="#0044aa"/>
+          </linearGradient>
+        </defs>
+        <polygon points="50,8 62,35 92,38 69,57 76,87 50,71 24,87 31,57 8,38 38,35" fill="url(#gStar)" stroke="#ffd700" stroke-width="4" stroke-linejoin="round"/>
+        <polygon points="50,22 57,40 76,42 61,54 66,73 50,62 34,73 39,54 24,42 43,40" fill="#8ceeff" opacity="0.45"/>
+        <circle cx="50" cy="48" r="7" fill="#fff" opacity="0.8"/>
+      </svg>`
+    },
+    RUBY: {
+      id: 'RUBY', name: 'Kırmızı Mücevher', color: '#ff3b5c', weight: 9.5,
+      pays: { 8: 1, 10: 1.5, 12: 10 },
+      svg: `<svg viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="gRuby" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff8da1"/><stop offset="50%" stop-color="#e60039"/><stop offset="100%" stop-color="#6e001b"/>
+          </linearGradient>
+        </defs>
+        <polygon points="50,10 84,32 76,78 50,92 24,78 16,32" fill="url(#gRuby)" stroke="#ffc4cf" stroke-width="2.5"/>
+        <polygon points="50,24 70,38 64,70 50,79 36,70 30,38" fill="#ff5c7c" opacity="0.55"/>
+        <polygon points="50,10 84,32 70,38 50,24" fill="#fff" opacity="0.38"/>
+      </svg>`
+    },
+    SAPPHIRE: {
+      id: 'SAPPHIRE', name: 'Mavi Safir', color: '#2979ff', weight: 10.6,
+      pays: { 8: 0.8, 10: 1.2, 12: 8 },
+      svg: `<svg viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="gSaph" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#8cc8ff"/><stop offset="50%" stop-color="#1c64ff"/><stop offset="100%" stop-color="#072275"/>
+          </linearGradient>
+        </defs>
+        <polygon points="30,14 70,14 88,36 88,66 70,88 30,88 12,66 12,36" fill="url(#gSaph)" stroke="#b8dcff" stroke-width="2.5"/>
+        <polygon points="36,28 64,28 74,42 74,60 64,74 36,74 26,60 26,42" fill="#63a4ff" opacity="0.5"/>
+        <polygon points="30,14 70,14 64,28 36,28" fill="#fff" opacity="0.45"/>
+      </svg>`
+    },
+    EMERALD: {
+      id: 'EMERALD', name: 'Zümrüt', color: '#00e676', weight: 11.4,
+      pays: { 8: 0.5, 10: 1, 12: 5 },
+      svg: `<svg viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="gEmer" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#a8ffcf"/><stop offset="50%" stop-color="#00c853"/><stop offset="100%" stop-color="#004d25"/>
+          </linearGradient>
+        </defs>
+        <polygon points="50,10 86,50 50,90 14,50" fill="url(#gEmer)" stroke="#c7ffe0" stroke-width="2.5"/>
+        <polygon points="50,26 70,50 50,74 30,50" fill="#69f0ae" opacity="0.5"/>
+        <polygon points="50,10 86,50 70,50 50,26" fill="#fff" opacity="0.35"/>
+      </svg>`
+    },
+    TEAL: {
+      id: 'TEAL', name: 'Turkuaz', color: '#18ffff', weight: 12.2,
+      pays: { 8: 0.4, 10: 0.9, 12: 4 },
+      svg: `<svg viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="gTeal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#c2ffff"/><stop offset="50%" stop-color="#00bcd4"/><stop offset="100%" stop-color="#004f5c"/>
+          </linearGradient>
+        </defs>
+        <polygon points="50,12 86,36 74,84 26,84 14,36" fill="url(#gTeal)" stroke="#b3f7ff" stroke-width="2.5"/>
+        <polygon points="50,27 72,42 64,72 36,72 28,42" fill="#84ffff" opacity="0.45"/>
+        <polygon points="50,12 86,36 72,42 50,27" fill="#fff" opacity="0.4"/>
+      </svg>`
+    },
+    AMBER: {
+      id: 'AMBER', name: 'Kehribar', color: '#ffd600', weight: 13.0,
+      pays: { 8: 0.25, 10: 0.75, 12: 2 },
+      svg: `<svg viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="gAmb" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff9b0"/><stop offset="50%" stop-color="#ffc400"/><stop offset="100%" stop-color="#9e5a00"/>
+          </linearGradient>
+        </defs>
+        <polygon points="50,12 85,78 15,78" fill="url(#gAmb)" stroke="#fff3b0" stroke-width="2.5" stroke-linejoin="round"/>
+        <polygon points="50,32 70,68 30,68" fill="#ffe57f" opacity="0.5"/>
+        <polygon points="50,12 68,45 50,32" fill="#fff" opacity="0.45"/>
+      </svg>`
+    },
+    SCATTER: {
+      id: 'SCATTER', name: 'SCATTER (Prenses)', color: '#ff3cac', weight: 0,
+      pays: { 4: 3, 5: 5, 6: 100 },
+      svg: `<svg viewBox="0 0 100 100">
+        <defs>
+          <radialGradient id="gScat" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#fff"/><stop offset="35%" stop-color="#ff5ec4"/><stop offset="80%" stop-color="#7c1ce0"/><stop offset="100%" stop-color="#2a0859"/>
+          </radialGradient>
+        </defs>
+        <!-- Winged Golden Emblem -->
+        <path d="M18 52 C4 38, 6 22, 24 28 C14 36, 20 44, 28 48 Z" fill="#fff5cc"/>
+        <path d="M82 52 C96 38, 94 22, 76 28 C86 36, 80 44, 72 48 Z" fill="#fff5cc"/>
+        <circle cx="50" cy="48" r="34" fill="url(#gScat)" stroke="#ffd700" stroke-width="4.5"/>
+        <polygon points="50,18 57,37 77,39 62,52 66,72 50,61 34,72 38,52 23,39 43,37" fill="#ffd700" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="50" cy="48" r="8" fill="#fff"/>
+      </svg>`
+    }
+  };
+
+  const REGULAR_IDS = ['SUN','HEART','MOON','STAR','RUBY','SAPPHIRE','EMERALD','TEAL','AMBER'];
+  const MULT_TABLE = [
+    { val: 2,   w: 28 }, { val: 3,   w: 22 }, { val: 4,   w: 16 }, { val: 5,   w: 14 },
+    { val: 6,   w: 10 }, { val: 8,   w: 8  }, { val: 10,  w: 6.5 },{ val: 12,  w: 5  },
+    { val: 15,  w: 4  }, { val: 20,  w: 3  }, { val: 25,  w: 2.2 },{ val: 50,  w: 1.5 },
+    { val: 100, w: 0.9 },{ val: 250, w: 0.45},{ val: 500, w: 0.22}
+  ];
+
+  function createMultiplierSVG(value) {
+    let c1, c2, c3, stroke;
+    if (value >= 100) {
+      c1 = '#fff7ad'; c2 = '#ff9900'; c3 = '#b30059'; stroke = '#ffd700';
+    } else if (value >= 25) {
+      c1 = '#ffb3eb'; c2 = '#ff2a9d'; c3 = '#6a0080'; stroke = '#ff9ee0';
+    } else if (value >= 10) {
+      c1 = '#b5f4ff'; c2 = '#0099ff'; c3 = '#002c85'; stroke = '#7ee8ff';
+    } else {
+      c1 = '#b9ffce'; c2 = '#00d957'; c3 = '#005c29'; stroke = '#80ffb0';
+    }
+    const gid = `mg_${value}_${Math.floor(Math.random()*9999)}`;
+    return `<svg viewBox="0 0 100 100">
+      <defs>
+        <radialGradient id="${gid}" cx="40%" cy="32%" r="65%">
+          <stop offset="0%" stop-color="${c1}"/><stop offset="55%" stop-color="${c2}"/><stop offset="100%" stop-color="${c3}"/>
+        </radialGradient>
+      </defs>
+      <!-- Angel Wings -->
+      <path d="M24 54 C4 42, 2 20, 22 24 C16 34, 22 42, 30 46 Z" fill="#fff" opacity="0.92"/>
+      <path d="M76 54 C96 42, 98 20, 78 24 C84 34, 78 42, 70 46 Z" fill="#fff" opacity="0.92"/>
+      <!-- Heart/Orb Gem -->
+      <path d="M50 86 C22 68, 12 49, 16 33 C20 18, 36 16, 50 30 C64 16, 80 18, 84 33 C88 49, 78 68, 50 86 Z" fill="url(#${gid})" stroke="${stroke}" stroke-width="4"/>
+      <ellipse cx="36" cy="34" rx="8" ry="4.5" transform="rotate(-25 36 34)" fill="#fff" opacity="0.55"/>
+    </svg>`;
+  }
+
+  /* =========================================================================
+     2. WEB AUDIO API SYNTHESIZED SOUND ENGINE (Zero External Audio Files)
+     ========================================================================= */
+  class SoundEngine {
+    constructor() {
+      this.ctx = null;
+      this.master = null;
+      this.muted = false;
+      this.teaseNodes = null;
+    }
+
+    init() {
+      if (!this.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        this.ctx = new AudioCtx();
+        const comp = this.ctx.createDynamicsCompressor();
+        comp.threshold.value = -16;
+        comp.ratio.value = 6;
+        this.master = this.ctx.createGain();
+        this.master.gain.value = this.muted ? 0 : 0.42;
+        this.master.connect(comp);
+        comp.connect(this.ctx.destination);
+      }
+      if (this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+    }
+
+    setMuted(m) {
+      this.muted = m;
+      if (this.master && this.ctx) {
+        this.master.gain.setTargetAtTime(m ? 0 : 0.42, this.ctx.currentTime, 0.02);
+      }
+      if (m) this.stopTease();
+    }
+
+    // Stake-style minimalist punchy button click
+    playClick() {
+      if (this.muted) return;
+      this.init();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.exponentialRampToValueAtTime(75, now + 0.045);
+      gain.gain.setValueAtTime(0.32, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.connect(gain);
+      gain.connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.055);
+    }
+
+    // Spin launch shimmer
+    playSpinStart() {
+      if (this.muted) return;
+      this.init();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(320, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      osc.connect(gain);
+      gain.connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.17);
+    }
+
+    // Soft crystal bell chime on each reel column drop
+    playReelDrop(col) {
+      if (this.muted) return;
+      this.init();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const notes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50]; // C5 pentatonic crystal
+      const freq = notes[col % notes.length];
+
+      // Crystal overtone
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.11, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      osc.connect(gain);
+      gain.connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.17);
+
+      // Soft velvet thud
+      const thud = this.ctx.createOscillator();
+      const tGain = this.ctx.createGain();
+      thud.type = 'triangle';
+      thud.frequency.setValueAtTime(140 + col * 10, now);
+      thud.frequency.exponentialRampToValueAtTime(52, now + 0.06);
+      tGain.gain.setValueAtTime(0.16, now);
+      tGain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+      thud.connect(tGain);
+      tGain.connect(this.master);
+      thud.start(now);
+      thud.stop(now + 0.07);
+    }
+
+    // Scatter landing harmonic bell
+    playScatterLand(count) {
+      if (this.muted) return;
+      this.init();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const base = 587.33 * Math.pow(1.12246, Math.min(count, 6) * 2);
+      [1, 1.5, 2].forEach((mult, idx) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = idx === 0 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(base * mult, now + idx * 0.025);
+        gain.gain.setValueAtTime(0.22 / (idx + 1), now + idx * 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+        osc.connect(gain);
+        gain.connect(this.master);
+        osc.start(now + idx * 0.025);
+        osc.stop(now + 0.58);
+      });
+    }
+
+    // Rising pitch chord on consecutive tumbles (dopamine escalation)
+    playTumblePop(comboStep) {
+      if (this.muted) return;
+      this.init();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const semitones = Math.min(comboStep - 1, 14) * 1.5;
+      const root = 392.0 * Math.pow(2, semitones / 12); // starts G4 and climbs
+      const ratios = [1, 1.25, 1.5, 1.875, 2]; // Major 9 sparkling chord
+
+      ratios.forEach((r, i) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = i % 2 === 0 ? 'triangle' : 'sine';
+        const t0 = now + i * 0.032;
+        osc.frequency.setValueAtTime(root * r, t0);
+        gain.gain.setValueAtTime(0.18 / (1 + i * 0.25), t0);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.36);
+        osc.connect(gain);
+        gain.connect(this.master);
+        osc.start(t0);
+        osc.stop(t0 + 0.38);
+      });
+    }
+
+    // Multiplier orb drop shimmer + heavy bass for 50x+
+    playMultiplierDrop(val) {
+      if (this.muted) return;
+      this.init();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const high = val >= 50;
+      const arp = high ? [523, 659, 784, 1046, 1318, 1568] : [659, 880, 1174];
+      arp.forEach((f, i) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        const t = now + i * 0.03;
+        osc.frequency.setValueAtTime(f, t);
+        gain.gain.setValueAtTime(high ? 0.2 : 0.12, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+        osc.connect(gain);
+        gain.connect(this.master);
+        osc.start(t);
+        osc.stop(t + 0.4);
+      });
+      if (high) {
+        const sub = this.ctx.createOscillator();
+        const sGain = this.ctx.createGain();
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(115, now);
+        sub.frequency.exponentialRampToValueAtTime(36, now + 0.45);
+        sGain.gain.setValueAtTime(0.5, now);
+        sGain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+        sub.connect(sGain);
+        sGain.connect(this.master);
+        sub.start(now);
+        sub.stop(now + 0.5);
+      }
+    }
+
+    // Multiplier projectile bass impact
+    playMultiplierImpact(idx = 0) {
+      if (this.muted) return;
+      this.init();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+
+      // Bass boom
+      const sub = this.ctx.createOscillator();
+      const sGain = this.ctx.createGain();
+      sub.type = 'sine';
+      sub.frequency.setValueAtTime(135, now);
+      sub.frequency.exponentialRampToValueAtTime(38, now + 0.24);
+      sGain.gain.setValueAtTime(0.45, now);
+      sGain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+      sub.connect(sGain);
+      sGain.connect(this.master);
+      sub.start(now);
+      sub.stop(now + 0.28);
+
+      // Crystal hit ding
+      const ding = this.ctx.createOscillator();
+      const dGain = this.ctx.createGain();
+      ding.type = 'triangle';
+      ding.frequency.setValueAtTime(880 * Math.pow(1.08, Math.min(idx, 8)), now);
+      dGain.gain.setValueAtTime(0.24, now);
+      dGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      ding.connect(dGain);
+      dGain.connect(this.master);
+      ding.start(now);
+      ding.stop(now + 0.32);
+    }
+
+    // Counter ticking sound
+    playTick() {
+      if (this.muted) return;
+      this.init();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(1320, now);
+      gain.gain.setValueAtTime(0.055, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.022);
+      osc.connect(gain);
+      gain.connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.025);
+    }
+
+    // Tease rising tension synth
+    startTease() {
+      if (this.muted) return;
+      this.init();
+      if (!this.ctx || this.teaseNodes) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const lfo = this.ctx.createOscillator();
+      const lfoGain = this.ctx.createGain();
+      const filter = this.ctx.createBiquadFilter();
+      const gain = this.ctx.createGain();
+
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(190, now);
+      osc.frequency.exponentialRampToValueAtTime(620, now + 2.4);
+
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(420, now);
+      filter.frequency.exponentialRampToValueAtTime(2400, now + 2.4);
+      filter.Q.value = 3.5;
+
+      lfo.type = 'sine';
+      lfo.frequency.setValueAtTime(6, now);
+      lfo.frequency.linearRampToValueAtTime(15, now + 2.4);
+      lfoGain.gain.value = 0.09;
+
+      gain.gain.setValueAtTime(0.02, now);
+      gain.gain.linearRampToValueAtTime(0.22, now + 1.8);
+
+      lfo.connect(lfoGain);
+      lfoGain.connect(gain.gain);
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.master);
+
+      osc.start(now);
+      lfo.start(now);
+      this.teaseNodes = { osc, lfo, gain };
+    }
+
+    stopTease() {
+      if (!this.teaseNodes || !this.ctx) return;
+      const { osc, lfo, gain } = this.teaseNodes;
+      const now = this.ctx.currentTime;
+      try {
+        gain.gain.cancelScheduledValues(now);
+        gain.gain.setTargetAtTime(0.0001, now, 0.04);
+        osc.stop(now + 0.12);
+        lfo.stop(now + 0.12);
+      } catch (_) {}
+      this.teaseNodes = null;
+    }
+
+    // Big Win / Free Spins Fanfare
+    playFanfare() {
+      if (this.muted) return;
+      this.init();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const seq = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
+      seq.forEach((f, i) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        const t = now + i * 0.075;
+        osc.frequency.setValueAtTime(f, t);
+        gain.gain.setValueAtTime(0.22, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.65);
+        osc.connect(gain);
+        gain.connect(this.master);
+        osc.start(t);
+        osc.stop(t + 0.68);
+      });
+    }
+  }
+
+  /* =========================================================================
+     3. CANVAS 2D PARTICLE, BEAM, PROJECTILE & GOLD COIN RAIN ENGINE
+     ========================================================================= */
+  class FXEngine {
+    constructor(bgCanvas, fxCanvas, stageEl) {
+      this.bgCanvas = bgCanvas;
+      this.fxCanvas = fxCanvas;
+      this.bgCtx = bgCanvas.getContext('2d');
+      this.fxCtx = fxCanvas.getContext('2d');
+      this.stageEl = stageEl;
+      this.stars = [];
+      this.particles = [];
+      this.beams = [];
+      this.projectiles = [];
+      this.coins = [];
+      this.goldRainActive = false;
+      this.w = 800;
+      this.h = 600;
+      this.resize();
+      this.initStars();
+      window.addEventListener('resize', () => this.resize());
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(() => this.resize()).observe(this.stageEl);
+      }
+      requestAnimationFrame((t) => this.loop(t));
+    }
+
+    resize() {
+      const rect = this.stageEl.getBoundingClientRect();
+      this.w = Math.max(300, rect.width);
+      this.h = Math.max(300, rect.height);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      [this.bgCanvas, this.fxCanvas].forEach((c) => {
+        c.width = this.w * dpr;
+        c.height = this.h * dpr;
+      });
+      this.bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this.fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    initStars() {
+      this.stars = [];
+      for (let i = 0; i < 65; i++) {
+        this.stars.push({
+          x: Math.random() * this.w,
+          y: Math.random() * this.h,
+          r: Math.random() * 1.8 + 0.5,
+          vx: (Math.random() - 0.5) * 0.14,
+          vy: -Math.random() * 0.25 - 0.05,
+          phase: Math.random() * Math.PI * 2,
+          color: Math.random() > 0.7 ? '#ffd700' : (Math.random() > 0.5 ? '#ff9ee6' : '#b3f0ff')
+        });
+      }
+    }
+
+    getStagePoint(el) {
+      const sr = this.stageEl.getBoundingClientRect();
+      const er = el.getBoundingClientRect();
+      return {
+        x: er.left - sr.left + er.width / 2,
+        y: er.top - sr.top + er.height / 2
+      };
+    }
+
+    // Symbol explosion: colored shards, light beams, star dust & shockwave ring
+    emitSymbolBurst(el, color = '#ffd700', intensity = 1) {
+      const pt = this.getStagePoint(el);
+      const count = Math.round(16 * intensity);
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const spd = (2.2 + Math.random() * 4.5) * intensity;
+        this.particles.push({
+          x: pt.x, y: pt.y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 1.2,
+          size: Math.random() * 4 + 2,
+          life: 1,
+          decay: 0.022 + Math.random() * 0.02,
+          color: i % 3 === 0 ? '#ffffff' : color,
+          shape: i % 2 === 0 ? 'star' : 'circle',
+          gravity: 0.11
+        });
+      }
+      // Expanding light ring + rays
+      this.beams.push({
+        x: pt.x, y: pt.y,
+        r: 8,
+        maxR: 48 * intensity,
+        life: 1,
+        color
+      });
+    }
+
+    // Wand cast burst from right princess area
+    emitWandSparkle(el) {
+      if (!el) return;
+      const pt = this.getStagePoint(el);
+      for (let i = 0; i < 24; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 1.5 + Math.random() * 4.8;
+        this.particles.push({
+          x: pt.x + 25, y: pt.y - 45,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          size: Math.random() * 4.5 + 2,
+          life: 1,
+          decay: 0.022 + Math.random() * 0.015,
+          color: i % 2 === 0 ? '#ffd700' : '#ff66c4',
+          shape: 'star',
+          gravity: 0.03
+        });
+      }
+    }
+
+    // Launch glowing multiplier projectile along curved Bezier arc to counter
+    launchMultiplierOrb(fromEl, toEl, label, color = '#ffd700', duration = 560) {
+      return new Promise((resolve) => {
+        const p0 = this.getStagePoint(fromEl);
+        const p2 = this.getStagePoint(toEl);
+        const p1 = {
+          x: (p0.x + p2.x) / 2 + (Math.random() - 0.5) * 140,
+          y: Math.min(p0.y, p2.y) - 90 - Math.random() * 60
+        };
+        this.projectiles.push({
+          p0, p1, p2,
+          t: 0,
+          dur: duration,
+          label,
+          color,
+          onArrive: () => {
+            this.emitSymbolBurst(toEl, color, 1.35);
+            resolve();
+          }
+        });
+      });
+    }
+
+    setGoldRain(active) {
+      this.goldRainActive = active;
+    }
+
+    drawStar(ctx, x, y, r, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      for (let i = 0; i < 4; i++) {
+        const a = (i * Math.PI) / 2;
+        ctx.lineTo(x + Math.cos(a) * r * 1.5, y + Math.sin(a) * r * 1.5);
+        ctx.lineTo(x + Math.cos(a + Math.PI / 4) * r * 0.45, y + Math.sin(a + Math.PI / 4) * r * 0.45);
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    loop(ts) {
+      // 1. Background Ambient Starfield
+      const bctx = this.bgCtx;
+      bctx.clearRect(0, 0, this.w, this.h);
+      for (const s of this.stars) {
+        s.x += s.vx;
+        s.y += s.vy;
+        if (s.y < -5) { s.y = this.h + 5; s.x = Math.random() * this.w; }
+        if (s.x < -5) s.x = this.w + 5;
+        if (s.x > this.w + 5) s.x = -5;
+        const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(ts * 0.002 + s.phase));
+        bctx.globalAlpha = alpha;
+        this.drawStar(bctx, s.x, s.y, s.r, s.color);
+      }
+      bctx.globalAlpha = 1;
+
+      // 2. Foreground FX Layer
+      const ctx = this.fxCtx;
+      ctx.clearRect(0, 0, this.w, this.h);
+
+      // Light shockwave beams
+      for (let i = this.beams.length - 1; i >= 0; i--) {
+        const b = this.beams[i];
+        b.r += (b.maxR - b.r) * 0.22;
+        b.life -= 0.055;
+        if (b.life <= 0) { this.beams.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = b.life * 0.75;
+        ctx.strokeStyle = b.color;
+        ctx.lineWidth = 3 * b.life;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.stroke();
+        // Light rays
+        for (let k = 0; k < 6; k++) {
+          const a = (k * Math.PI) / 3 + b.life;
+          ctx.beginPath();
+          ctx.moveTo(b.x + Math.cos(a) * b.r * 0.4, b.y + Math.sin(a) * b.r * 0.4);
+          ctx.lineTo(b.x + Math.cos(a) * b.r * 1.25, b.y + Math.sin(a) * b.r * 1.25);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Particles
+      for (let i = this.particles.length - 1; i >= 0; i--) {
+        const p = this.particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.985;
+        p.life -= p.decay;
+        if (p.life <= 0) { this.particles.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        if (p.shape === 'star') {
+          this.drawStar(ctx, p.x, p.y, p.size, p.color);
+        } else {
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Flying Multiplier Projectiles
+      for (let i = this.projectiles.length - 1; i >= 0; i--) {
+        const pr = this.projectiles[i];
+        pr.t += 16.6 / pr.dur;
+        const t = Math.min(1, pr.t);
+        const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const u = 1 - ease;
+        const x = u * u * pr.p0.x + 2 * u * ease * pr.p1.x + ease * ease * pr.p2.x;
+        const y = u * u * pr.p0.y + 2 * u * ease * pr.p1.y + ease * ease * pr.p2.y;
+
+        // Spawn glowing comet trail
+        this.particles.push({
+          x, y,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: (Math.random() - 0.5) * 1.4,
+          size: 3.5 + Math.random() * 2.5,
+          life: 0.9,
+          decay: 0.06,
+          color: pr.color,
+          shape: 'star',
+          gravity: 0
+        });
+
+        ctx.save();
+        ctx.shadowColor = pr.color;
+        ctx.shadowBlur = 18;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(x, y, 13, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = pr.color;
+        ctx.beginPath();
+        ctx.arc(x, y, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = '900 13px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(pr.label, x, y - 20);
+        ctx.restore();
+
+        if (t >= 1) {
+          this.projectiles.splice(i, 1);
+          pr.onArrive();
+        }
+      }
+
+      // Gold Coin Rain (Big / Mega / Sensational Win)
+      if (this.goldRainActive && this.coins.length < 75) {
+        for (let k = 0; k < 2; k++) {
+          this.coins.push({
+            x: Math.random() * this.w,
+            y: -20,
+            vx: (Math.random() - 0.5) * 3.5,
+            vy: 3.5 + Math.random() * 4.5,
+            r: 9 + Math.random() * 6,
+            spin: Math.random() * Math.PI * 2,
+            spinSpeed: 0.12 + Math.random() * 0.14
+          });
+        }
+      }
+
+      for (let i = this.coins.length - 1; i >= 0; i--) {
+        const c = this.coins[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += 0.12;
+        c.spin += c.spinSpeed;
+        if (c.y > this.h + 30) { this.coins.splice(i, 1); continue; }
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        const sx = Math.cos(c.spin);
+        ctx.scale(sx, 1);
+        ctx.fillStyle = '#ffd700';
+        ctx.strokeStyle = '#ff9100';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, c.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fff5b8';
+        ctx.font = `900 ${Math.round(c.r)}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('$', 0, 1);
+        ctx.restore();
+      }
+
+      requestAnimationFrame((t) => this.loop(t));
+    }
+  }
+
+  /* =========================================================================
+     4. MAIN SLOT GAME CONTROLLER
+     ========================================================================= */
+  const COLS = 6;
+  const ROWS = 5;
+  const sound = new SoundEngine();
+
+  const dom = {
+    balance: document.getElementById('balanceDisplay'),
+    lastWin: document.getElementById('lastWinDisplay'),
+    refillBtn: document.getElementById('refillBtn'),
+    tabManual: document.getElementById('tabManual'),
+    tabAuto: document.getElementById('tabAuto'),
+    autoPanel: document.getElementById('autoPanel'),
+    autoCountGroup: document.getElementById('autoCountGroup'),
+    autoRemainingLabel: document.getElementById('autoRemainingLabel'),
+    stopOnBonusCheck: document.getElementById('stopOnBonusCheck'),
+    betInput: document.getElementById('betInput'),
+    betHalfBtn: document.getElementById('betHalfBtn'),
+    betDoubleBtn: document.getElementById('betDoubleBtn'),
+    effectiveBetHint: document.getElementById('effectiveBetHint'),
+    spinBtn: document.getElementById('spinBtn'),
+    spinBtnText: document.getElementById('spinBtnText'),
+    buyBonusBtn: document.getElementById('buyBonusBtn'),
+    buyBonusCost: document.getElementById('buyBonusCost'),
+    anteCard: document.getElementById('anteCard'),
+    anteToggle: document.getElementById('anteToggle'),
+    gameStage: document.getElementById('gameStage'),
+    bgCanvas: document.getElementById('bgCanvas'),
+    fxCanvas: document.getElementById('fxCanvas'),
+    reelGrid: document.getElementById('reelGrid'),
+    hudStatusText: document.getElementById('hudStatusText'),
+    hudWinCalc: document.getElementById('hudWinCalc'),
+    hudWinAmount: document.getElementById('hudWinAmount'),
+    hudMultInline: document.getElementById('hudMultInline'),
+    fsHudPills: document.getElementById('fsHudPills'),
+    fsRemainingVal: document.getElementById('fsRemainingVal'),
+    globalMultBadge: document.getElementById('globalMultBadge'),
+    globalMultVal: document.getElementById('globalMultVal'),
+    tumbleToast: document.getElementById('tumbleToast'),
+    tumbleToastMain: document.getElementById('tumbleToastMain'),
+    tumbleToastSub: document.getElementById('tumbleToastSub'),
+    characterStage: document.getElementById('characterStage'),
+    princessCallout: document.getElementById('princessCallout'),
+    multCollector: document.getElementById('multCollector'),
+    multCollectorLabel: document.getElementById('multCollectorLabel'),
+    multCollectorVal: document.getElementById('multCollectorVal'),
+    bigWinOverlay: document.getElementById('bigWinOverlay'),
+    bigWinTier: document.getElementById('bigWinTier'),
+    bigWinAmount: document.getElementById('bigWinAmount'),
+    fsOverlay: document.getElementById('fsOverlay'),
+    fsModalTitle: document.getElementById('fsModalTitle'),
+    fsModalDesc: document.getElementById('fsModalDesc'),
+    fsModalBtn: document.getElementById('fsModalBtn'),
+    turboBtn: document.getElementById('turboBtn'),
+    soundBtn: document.getElementById('soundBtn'),
+    paytableBtn: document.getElementById('paytableBtn'),
+    historyStrip: document.getElementById('historyStrip'),
+    paytableModal: document.getElementById('paytableModal'),
+    paytableGrid: document.getElementById('paytableGrid'),
+    closePaytableBtn: document.getElementById('closePaytableBtn'),
+    buyModal: document.getElementById('buyModal'),
+    buyModalCostText: document.getElementById('buyModalCostText'),
+    closeBuyModalBtn: document.getElementById('closeBuyModalBtn'),
+    cancelBuyBtn: document.getElementById('cancelBuyBtn'),
+    confirmBuyBtn: document.getElementById('confirmBuyBtn')
+  };
+
+  const fx = new FXEngine(dom.bgCanvas, dom.fxCanvas, dom.gameStage);
+
+  const state = {
+    balance: 10000.00,
+    baseBet: 2.00,
+    anteBet: false,
+    turbo: false,
+    mode: 'manual', // 'manual' | 'auto'
+    autoSelected: 10,
+    autoRemaining: 0,
+    autoRunning: false,
+    spinning: false,
+    inFreeSpins: false,
+    fsRemaining: 0,
+    fsTotalWin: 0,
+    globalMult: 0,
+    grid: [], // grid[col][row] = { type, mult? }
+    cellEls: [], // cellEls[col][row]
+    colEls: [],
+    skipBigWin: false,
+    history: []
+  };
+
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const fmtMoney = (n) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const getEffectiveBet = () => +(state.baseBet * (state.anteBet ? 1.25 : 1)).toFixed(2);
+  const speedScale = () => (state.turbo ? 0.48 : 1);
+
+  /* --- Weighted RNG Helpers --- */
+  const TOTAL_REG_WEIGHT = REGULAR_IDS.reduce((a, id) => a + SYMBOLS[id].weight, 0);
+  const TOTAL_MULT_WEIGHT = MULT_TABLE.reduce((a, m) => a + m.w, 0);
+
+  function pickRegularSymbol() {
+    let r = Math.random() * TOTAL_REG_WEIGHT;
+    for (const id of REGULAR_IDS) {
+      r -= SYMBOLS[id].weight;
+      if (r <= 0) return { type: id };
+    }
+    return { type: 'AMBER' };
+  }
+
+  function pickMultiplierValue() {
+    let r = Math.random() * TOTAL_MULT_WEIGHT;
+    for (const m of MULT_TABLE) {
+      r -= m.w;
+      if (r <= 0) return m.val;
+    }
+    return 2;
+  }
+
+  function generateCellSymbol(allowScatter = true, allowMult = true) {
+    // Scatter chance (doubled with Ante Bet)
+    if (allowScatter) {
+      const scatterChance = state.inFreeSpins ? 0.017 : (state.anteBet ? 0.044 : 0.022);
+      if (Math.random() < scatterChance) return { type: 'SCATTER' };
+    }
+    // Multiplier orb chance (richer in Free Spins)
+    if (allowMult) {
+      const multChance = state.inFreeSpins ? 0.045 : 0.024;
+      if (Math.random() < multChance) {
+        return { type: 'MULT', mult: pickMultiplierValue() };
+      }
+    }
+    return pickRegularSymbol();
+  }
+
+  /* --- Build 6x5 Grid DOM --- */
+  function buildBoardDOM() {
+    dom.reelGrid.innerHTML = '';
+    state.colEls = [];
+    state.cellEls = [];
+    state.grid = [];
+
+    for (let c = 0; c < COLS; c++) {
+      const colEl = document.createElement('div');
+      colEl.className = 'reel-col';
+      dom.reelGrid.appendChild(colEl);
+      state.colEls.push(colEl);
+      state.cellEls[c] = [];
+      state.grid[c] = [];
+
+      for (let r = 0; r < ROWS; r++) {
+        const cellEl = document.createElement('div');
+        cellEl.className = 'cell';
+        colEl.appendChild(cellEl);
+        state.cellEls[c][r] = cellEl;
+        const sym = pickRegularSymbol();
+        state.grid[c][r] = sym;
+        renderCell(c, r, sym, false);
+      }
+    }
+  }
+
+  function createSymbolElement(sym, dropFromPx = 0, dropDurMs = 360) {
+    const node = document.createElement('div');
+    node.className = 'symbol-node';
+
+    if (sym.type === 'MULT') {
+      node.classList.add('mult-orb');
+      if (sym.mult >= 50) node.classList.add('legendary');
+      node.innerHTML = createMultiplierSVG(sym.mult) + `<span class="mult-label">${sym.mult}×</span>`;
+    } else if (sym.type === 'SCATTER') {
+      node.classList.add('scatter-glow');
+      node.innerHTML = SYMBOLS.SCATTER.svg + `<span class="scatter-tag">SCATTER</span>`;
+    } else {
+      node.innerHTML = SYMBOLS[sym.type].svg;
+    }
+
+    if (dropFromPx !== 0) {
+      node.style.setProperty('--drop-from', `${dropFromPx}px`);
+      node.style.setProperty('--drop-dur', `${dropDurMs}ms`);
+      node.classList.add('dropping');
+    }
+    return node;
+  }
+
+  function renderCell(c, r, sym, animate = false, dropFrom = -260, dropDur = 360) {
+    const cellEl = state.cellEls[c][r];
+    cellEl.innerHTML = '';
+    if (!sym) return;
+    cellEl.appendChild(createSymbolElement(sym, animate ? dropFrom : 0, dropDur));
+  }
+
+  /* --- UI & HUD Helpers --- */
+  function updateUI() {
+    dom.balance.textContent = fmtMoney(state.balance);
+    const eff = getEffectiveBet();
+    dom.effectiveBetHint.textContent = state.anteBet ? `$${fmtMoney(eff)} (+25%)` : `$${fmtMoney(eff)}`;
+    dom.buyBonusCost.textContent = `$${fmtMoney(state.baseBet * 100)}`;
+
+    const locked = state.spinning || state.inFreeSpins || state.autoRunning;
+    dom.betInput.disabled = locked;
+    dom.betHalfBtn.disabled = locked;
+    dom.betDoubleBtn.disabled = locked;
+    dom.anteToggle.disabled = locked;
+    dom.buyBonusBtn.disabled = locked || state.anteBet || state.balance < state.baseBet * 100;
+
+    dom.anteCard.classList.toggle('active', state.anteBet);
+
+    if (state.autoRunning) {
+      dom.spinBtn.className = 'spin-btn stop-mode';
+      dom.spinBtnText.textContent = `DURDUR (${state.autoRemaining > 999 ? '∞' : state.autoRemaining})`;
+      dom.spinBtn.disabled = false;
+      dom.autoRemainingLabel.textContent = state.autoRemaining > 999 ? 'Sonsuz Mod' : `Kalan: ${state.autoRemaining}`;
+    } else if (state.inFreeSpins) {
+      dom.spinBtn.className = 'spin-btn freespin-mode';
+      dom.spinBtnText.textContent = `FREE SPINS (${state.fsRemaining})`;
+      dom.spinBtn.disabled = state.spinning;
+      dom.autoRemainingLabel.textContent = '';
+    } else {
+      dom.spinBtn.className = 'spin-btn';
+      dom.spinBtnText.textContent = state.mode === 'auto' ? 'OTOMATİK BAŞLAT' : 'BET / SPIN';
+      dom.spinBtn.disabled = state.spinning;
+      dom.autoRemainingLabel.textContent = '';
+    }
+
+    dom.fsHudPills.classList.toggle('active', state.inFreeSpins);
+    dom.gameStage.classList.toggle('freespin-theme', state.inFreeSpins);
+    dom.fsRemainingVal.textContent = state.fsRemaining;
+    dom.globalMultVal.textContent = `${state.globalMult}×`;
+    dom.multCollectorLabel.textContent = state.inFreeSpins ? 'GLOBAL ÇARPAN' : 'SPİN ÇARPANI';
+    if (state.inFreeSpins) {
+      dom.multCollectorVal.textContent = `${state.globalMult}×`;
+    }
+  }
+
+  function setStatusMessage(msg) {
+    dom.hudWinCalc.classList.remove('active');
+    dom.hudStatusText.style.display = 'block';
+    dom.hudStatusText.textContent = msg;
+  }
+
+  function showHudWin(amount, mult = 0) {
+    dom.hudStatusText.style.display = 'none';
+    dom.hudWinCalc.classList.add('active');
+    dom.hudWinAmount.textContent = `$${fmtMoney(amount)}`;
+    if (mult > 0) {
+      dom.hudMultInline.style.display = 'inline-block';
+      dom.hudMultInline.textContent = `×${mult}`;
+    } else {
+      dom.hudMultInline.style.display = 'none';
+    }
+  }
+
+  function pulseElement(el) {
+    el.classList.remove('pulse');
+    void el.offsetWidth;
+    el.classList.add('pulse');
+    setTimeout(() => el.classList.remove('pulse'), 240);
+  }
+
+  function triggerShake(heavy = false) {
+    const cls = heavy ? 'shaking-heavy' : 'shaking';
+    dom.gameStage.classList.remove('shaking', 'shaking-heavy');
+    void dom.gameStage.offsetWidth;
+    dom.gameStage.classList.add(cls);
+    setTimeout(() => dom.gameStage.classList.remove(cls), 650);
+  }
+
+  let calloutTimer = null;
+  function princessReact(mood, text = '') {
+    dom.characterStage.classList.remove('casting', 'excited');
+    void dom.characterStage.offsetWidth;
+    if (mood) dom.characterStage.classList.add(mood);
+    if (mood === 'casting' || mood === 'excited') {
+      fx.emitWandSparkle(dom.characterStage);
+    }
+    if (text) {
+      dom.princessCallout.textContent = text;
+      dom.princessCallout.classList.add('show');
+      clearTimeout(calloutTimer);
+      calloutTimer = setTimeout(() => dom.princessCallout.classList.remove('show'), 1400);
+    }
+    if (mood === 'casting') {
+      setTimeout(() => dom.characterStage.classList.remove('casting'), 700);
+    }
+  }
+
+  function showTumbleToast(amount, combo) {
+    dom.tumbleToastMain.textContent = `+$${fmtMoney(amount)}`;
+    dom.tumbleToastSub.textContent = combo > 1 ? `TUMBLE KOMBO ×${combo}` : 'KAZANÇ!';
+    dom.tumbleToast.classList.add('show');
+    setTimeout(() => dom.tumbleToast.classList.remove('show'), Math.round(780 * speedScale()));
+  }
+
+  function addHistory(winAmount, multUsed) {
+    state.history.unshift({ win: winAmount, mult: multUsed });
+    if (state.history.length > 10) state.history.pop();
+    const label = '<span style="font-size:11px; color:var(--text-muted);">Son Spinler:</span>';
+    dom.historyStrip.innerHTML = label + state.history.map((h) => {
+      const cls = h.win >= state.baseBet * 15 ? 'big' : (h.win > 0 ? 'win' : '');
+      const m = h.mult > 1 ? ` (${h.mult}×)` : '';
+      return `<span class="hist-pill ${cls}">$${fmtMoney(h.win)}${m}</span>`;
+    }).join('');
+  }
+
+  /* --- Count-up Number Animation with Ticking Sound --- */
+  async function animateCounter(el, fromVal, toVal, durationMs, checkSkip = false) {
+    const start = performance.now();
+    let lastTick = 0;
+    return new Promise((resolve) => {
+      function step(now) {
+        if (checkSkip && state.skipBigWin) {
+          el.textContent = `$${fmtMoney(toVal)}`;
+          resolve();
+          return;
+        }
+        const p = Math.min(1, (now - start) / durationMs);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const cur = fromVal + (toVal - fromVal) * eased;
+        el.textContent = `$${fmtMoney(cur)}`;
+        if (now - lastTick > 65 && p < 0.98) {
+          sound.playTick();
+          lastTick = now;
+        }
+        if (p < 1) requestAnimationFrame(step);
+        else resolve();
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* --- Big / Mega / Sensational Win Celebration --- */
+  async function showBigWinCelebration(amount) {
+    const ratio = amount / state.baseBet;
+    let tier = 'BIG WIN';
+    let heavy = false;
+    if (ratio >= 75) { tier = 'SENSATIONAL WIN!'; heavy = true; }
+    else if (ratio >= 35) { tier = 'MEGA WIN!'; heavy = true; }
+
+    state.skipBigWin = false;
+    dom.bigWinTier.textContent = tier;
+    dom.bigWinAmount.textContent = '$0.00';
+    dom.bigWinOverlay.classList.add('show');
+    princessReact('excited', tier);
+    triggerShake(heavy);
+    fx.setGoldRain(true);
+    sound.playFanfare();
+
+    const dur = Math.min(3400, 1400 + ratio * 18) * (state.turbo ? 0.6 : 1);
+    await animateCounter(dom.bigWinAmount, 0, amount, dur, true);
+
+    if (!state.skipBigWin) await sleep(state.turbo ? 550 : 1200);
+    fx.setGoldRain(false);
+    dom.bigWinOverlay.classList.remove('show');
+    dom.characterStage.classList.remove('excited');
+  }
+
+  /* --- Free Spins Modal Prompt --- */
+  function showFSModal(title, desc, btnText) {
+    return new Promise((resolve) => {
+      dom.fsModalTitle.textContent = title;
+      dom.fsModalDesc.textContent = desc;
+      dom.fsModalBtn.textContent = btnText;
+      dom.fsOverlay.classList.add('show');
+      const onClick = () => {
+        sound.playClick();
+        dom.fsOverlay.classList.remove('show');
+        dom.fsModalBtn.removeEventListener('click', onClick);
+        resolve();
+      };
+      dom.fsModalBtn.addEventListener('click', onClick);
+    });
+  }
+
+  /* =========================================================================
+     5. CORE SPIN, TEASE, TUMBLE & MULTIPLIER RESOLUTION LOOP
+     ========================================================================= */
+  async function executeSpin(forceBuyBonus = false) {
+    if (state.spinning) return;
+    const isFree = state.inFreeSpins;
+    const spinCost = forceBuyBonus ? +(state.baseBet * 100).toFixed(2) : (isFree ? 0 : getEffectiveBet());
+
+    if (state.balance < spinCost) {
+      setStatusMessage('YETERSİZ BAKİYE! ÜSTTEN "+ REFILL" İLE BAKİYE YÜKLE.');
+      stopAutoplay();
+      return;
+    }
+
+    state.spinning = true;
+    sound.init();
+    sound.playSpinStart();
+
+    if (spinCost > 0) {
+      state.balance = +(state.balance - spinCost).toFixed(2);
+    }
+    if (isFree) {
+      state.fsRemaining = Math.max(0, state.fsRemaining - 1);
+    } else {
+      dom.multCollectorVal.textContent = '0×';
+    }
+    updateUI();
+    setStatusMessage(isFree ? `FREE SPIN OYNANIYOR... (${state.fsRemaining} KALDI)` : 'BOL ŞANS!');
+
+    // Pre-generate 6x5 outcome grid
+    const nextGrid = Array.from({ length: COLS }, () => Array(ROWS));
+    for (let c = 0; c < COLS; c++) {
+      let colHasScatter = false;
+      for (let r = 0; r < ROWS; r++) {
+        const sym = generateCellSymbol(!colHasScatter, true);
+        if (sym.type === 'SCATTER') colHasScatter = true;
+        nextGrid[c][r] = sym;
+      }
+    }
+
+    // Buy Bonus guarantees 4 (or occasionally 5) Scatters across distinct columns
+    if (forceBuyBonus) {
+      const targetScatters = Math.random() < 0.14 ? 5 : 4;
+      const cols = [0, 1, 2, 3, 4, 5].sort(() => Math.random() - 0.5).slice(0, targetScatters);
+      for (const c of cols) {
+        for (let r = 0; r < ROWS; r++) {
+          if (nextGrid[c][r].type === 'SCATTER') nextGrid[c][r] = pickRegularSymbol();
+        }
+        const rr = Math.floor(Math.random() * ROWS);
+        nextGrid[c][rr] = { type: 'SCATTER' };
+      }
+    }
+
+    // Clear current board slightly before drop
+    for (let c = 0; c < COLS; c++) {
+      for (let r = 0; r < ROWS; r++) {
+        state.cellEls[c][r].innerHTML = '';
+      }
+    }
+
+    // Drop Column by Column with Tease Detection
+    let landedScatters = 0;
+    let teasing = false;
+    let highMultLanded = 0;
+
+    for (let c = 0; c < COLS; c++) {
+      // If 3 scatters already landed before last columns -> activate Tease Mode!
+      if (!isFree && landedScatters >= 3 && !teasing) {
+        teasing = true;
+        sound.startTease();
+        princessReact('excited', 'BİR SCATTER DAHA!');
+        setStatusMessage('✨ GERİLİM! 4. SCATTER ARANIYOR...');
+      }
+
+      if (teasing) {
+        state.colEls[c].classList.add('teasing');
+        await sleep(Math.round(620 * (state.turbo ? 0.65 : 1)));
+      }
+
+      const dropDur = teasing ? 560 : Math.round(330 * speedScale());
+      for (let r = 0; r < ROWS; r++) {
+        state.grid[c][r] = nextGrid[c][r];
+        renderCell(c, r, nextGrid[c][r], true, -310 - r * 35, dropDur);
+      }
+
+      sound.playReelDrop(c);
+
+      // Check special symbols in this column
+      let colScat = false;
+      for (let r = 0; r < ROWS; r++) {
+        const s = nextGrid[c][r];
+        if (s.type === 'SCATTER') {
+          landedScatters++;
+          colScat = true;
+        } else if (s.type === 'MULT') {
+          sound.playMultiplierDrop(s.mult);
+          if (s.mult > highMultLanded) highMultLanded = s.mult;
+        }
+      }
+      if (colScat) sound.playScatterLand(landedScatters);
+
+      await sleep(teasing ? Math.round(480 * (state.turbo ? 0.65 : 1)) : Math.round(92 * speedScale()));
+      if (teasing) state.colEls[c].classList.remove('teasing');
+    }
+
+    if (teasing) {
+      sound.stopTease();
+      dom.characterStage.classList.remove('excited');
+    }
+
+    // Hit-stop & Shake if a massive multiplier (50x+) dropped!
+    if (highMultLanded >= 50) {
+      triggerShake(highMultLanded >= 100);
+      princessReact('casting', `${highMultLanded}× ÇARPAN!!`);
+      await sleep(110); // crisp hit-stop feel
+    }
+
+    await sleep(Math.round(180 * speedScale()));
+
+    // === TUMBLE (CASCADE) LOOP ===
+    let tumbleBaseWin = 0;
+    let comboStep = 0;
+
+    while (true) {
+      const counts = {};
+      for (let c = 0; c < COLS; c++) {
+        for (let r = 0; r < ROWS; r++) {
+          const s = state.grid[c][r];
+          if (s && REGULAR_IDS.includes(s.type)) {
+            counts[s.type] = (counts[s.type] || 0) + 1;
+          }
+        }
+      }
+
+      const winners = Object.keys(counts).filter((id) => counts[id] >= 8);
+      if (winners.length === 0) break;
+
+      comboStep++;
+      let stepWin = 0;
+      const winPositions = [];
+
+      for (const id of winners) {
+        const cnt = counts[id];
+        const pays = SYMBOLS[id].pays;
+        const mult = cnt >= 12 ? pays[12] : (cnt >= 10 ? pays[10] : pays[8]);
+        stepWin += state.baseBet * mult;
+      }
+
+      for (let c = 0; c < COLS; c++) {
+        for (let r = 0; r < ROWS; r++) {
+          if (state.grid[c][r] && winners.includes(state.grid[c][r].type)) {
+            winPositions.push({ c, r, color: SYMBOLS[state.grid[c][r].type].color });
+            const node = state.cellEls[c][r].querySelector('.symbol-node');
+            if (node) node.classList.add('winning');
+          }
+        }
+      }
+
+      tumbleBaseWin = +(tumbleBaseWin + stepWin).toFixed(2);
+      sound.playTumblePop(comboStep);
+      showHudWin(tumbleBaseWin, isFree && state.globalMult > 0 ? state.globalMult : 0);
+      showTumbleToast(stepWin, comboStep);
+      princessReact('casting', comboStep >= 3 ? `KOMBO ×${comboStep}!` : 'STARLIGHT!');
+
+      if (stepWin >= state.baseBet * 8) triggerShake(false);
+
+      await sleep(Math.round(480 * speedScale()));
+
+      // Explode winning symbols & spawn Canvas particles
+      for (const pos of winPositions) {
+        const cellEl = state.cellEls[pos.c][pos.r];
+        const node = cellEl.querySelector('.symbol-node');
+        if (node) {
+          node.classList.remove('winning');
+          node.classList.add('exploding');
+        }
+        fx.emitSymbolBurst(cellEl, pos.color, comboStep >= 3 ? 1.25 : 1);
+      }
+
+      await sleep(Math.round(250 * speedScale()));
+
+      // Collapse columns downward and drop new symbols from top
+      let newHighMult = 0;
+      for (let c = 0; c < COLS; c++) {
+        const survivors = [];
+        for (let r = ROWS - 1; r >= 0; r--) {
+          const isWin = winPositions.some((p) => p.c === c && p.r === r);
+          if (!isWin) survivors.push({ sym: state.grid[c][r], oldRow: r });
+        }
+
+        const missing = ROWS - survivors.length;
+        if (missing === 0) continue;
+
+        let colHasScat = survivors.some((x) => x.sym.type === 'SCATTER');
+        const newCol = [];
+        for (let i = 0; i < survivors.length; i++) {
+          newCol.unshift(survivors[i]);
+        }
+        for (let m = 0; m < missing; m++) {
+          const fresh = generateCellSymbol(!colHasScat, true);
+          if (fresh.type === 'SCATTER') colHasScat = true;
+          if (fresh.type === 'MULT') {
+            sound.playMultiplierDrop(fresh.mult);
+            if (fresh.mult > newHighMult) newHighMult = fresh.mult;
+          }
+          newCol.unshift({ sym: fresh, oldRow: -(m + 1) });
+        }
+
+        for (let r = 0; r < ROWS; r++) {
+          const item = newCol[r];
+          state.grid[c][r] = item.sym;
+          const distRows = r - item.oldRow;
+          if (distRows > 0) {
+            renderCell(c, r, item.sym, true, -distRows * 74, Math.round(320 * speedScale()));
+          }
+        }
+      }
+
+      if (newHighMult >= 50) {
+        triggerShake(newHighMult >= 100);
+        princessReact('casting', `${newHighMult}× GELDİ!`);
+        await sleep(95);
+      }
+
+      await sleep(Math.round(370 * speedScale()));
+    }
+
+    // === MULTIPLIER ORB COLLECTION & FLYING PROJECTILES ===
+    const multOrbs = [];
+    for (let c = 0; c < COLS; c++) {
+      for (let r = 0; r < ROWS; r++) {
+        if (state.grid[c][r]?.type === 'MULT') {
+          multOrbs.push({ c, r, val: state.grid[c][r].mult, el: state.cellEls[c][r] });
+        }
+      }
+    }
+
+    let finalSpinWin = tumbleBaseWin;
+    let appliedMult = 1;
+
+    if (isFree) {
+      // In Free Spins: every multiplier orb flies into Global Multiplier pool!
+      if (multOrbs.length > 0) {
+        princessReact('casting', 'ÇARPAN HAVUZU!');
+        for (let i = 0; i < multOrbs.length; i++) {
+          const orb = multOrbs[i];
+          const color = orb.val >= 100 ? '#ffd700' : (orb.val >= 25 ? '#ff3cac' : '#00e5ff');
+          await fx.launchMultiplierOrb(orb.el, dom.multCollector, `+${orb.val}×`, color, Math.round(480 * speedScale()));
+          state.globalMult += orb.val;
+          sound.playMultiplierImpact(i);
+          dom.globalMultVal.textContent = `${state.globalMult}×`;
+          dom.multCollectorVal.textContent = `${state.globalMult}×`;
+          pulseElement(dom.globalMultBadge);
+          pulseElement(dom.multCollector);
+          if (orb.val >= 50) triggerShake(false);
+        }
+      }
+      // Apply Global Multiplier to any win in Free Spins
+      if (tumbleBaseWin > 0 && state.globalMult > 0) {
+        appliedMult = state.globalMult;
+        showHudWin(tumbleBaseWin, appliedMult);
+        await fx.launchMultiplierOrb(dom.multCollector, dom.hudWinAmount, `×${appliedMult}`, '#ffd700', Math.round(460 * speedScale()));
+        sound.playMultiplierImpact(3);
+        finalSpinWin = +(tumbleBaseWin * appliedMult).toFixed(2);
+        pulseElement(dom.hudWinAmount);
+        pulseElement(dom.hudMultInline);
+        await animateCounter(dom.hudWinAmount, tumbleBaseWin, finalSpinWin, Math.round(520 * speedScale()));
+      }
+    } else {
+      // Base Game: sum multipliers on screen if there was a win
+      if (tumbleBaseWin > 0 && multOrbs.length > 0) {
+        let spinMultSum = 0;
+        princessReact('casting', 'ÇARPAN ZAMANI!');
+        for (let i = 0; i < multOrbs.length; i++) {
+          const orb = multOrbs[i];
+          const color = orb.val >= 100 ? '#ffd700' : (orb.val >= 25 ? '#ff3cac' : '#00e701');
+          await fx.launchMultiplierOrb(orb.el, dom.multCollector, `+${orb.val}×`, color, Math.round(460 * speedScale()));
+          spinMultSum += orb.val;
+          sound.playMultiplierImpact(i);
+          dom.multCollectorVal.textContent = `${spinMultSum}×`;
+          pulseElement(dom.multCollector);
+          showHudWin(tumbleBaseWin, spinMultSum);
+          pulseElement(dom.hudMultInline);
+        }
+        appliedMult = spinMultSum;
+        await fx.launchMultiplierOrb(dom.multCollector, dom.hudWinAmount, `×${spinMultSum}`, '#ffd700', Math.round(460 * speedScale()));
+        sound.playMultiplierImpact(4);
+        finalSpinWin = +(tumbleBaseWin * spinMultSum).toFixed(2);
+        pulseElement(dom.hudWinAmount);
+        triggerShake(spinMultSum >= 25);
+        await animateCounter(dom.hudWinAmount, tumbleBaseWin, finalSpinWin, Math.round(560 * speedScale()));
+      }
+    }
+
+    // === CHECK SCATTERS (TRIGGER OR RETRIGGER FREE SPINS) ===
+    let finalScatters = 0;
+    for (let c = 0; c < COLS; c++) {
+      for (let r = 0; r < ROWS; r++) {
+        if (state.grid[c][r]?.type === 'SCATTER') finalScatters++;
+      }
+    }
+
+    let scatterWin = 0;
+    if (!isFree && finalScatters >= 4) {
+      const sMult = finalScatters >= 6 ? 100 : (finalScatters === 5 ? 5 : 3);
+      scatterWin = +(state.baseBet * sMult).toFixed(2);
+      finalSpinWin = +(finalSpinWin + scatterWin).toFixed(2);
+    }
+
+    // Credit Balance
+    if (finalSpinWin > 0) {
+      state.balance = +(state.balance + finalSpinWin).toFixed(2);
+      dom.lastWin.textContent = `$${fmtMoney(finalSpinWin)}`;
+      if (isFree) state.fsTotalWin = +(state.fsTotalWin + finalSpinWin).toFixed(2);
+    }
+    updateUI();
+    addHistory(finalSpinWin, appliedMult);
+
+    // Big Win Celebration (15x+ baseBet)
+    if (finalSpinWin >= state.baseBet * 15) {
+      await showBigWinCelebration(finalSpinWin);
+    }
+
+    // Free Spins Trigger / Retrigger Handling
+    if (!isFree && finalScatters >= 4) {
+      sound.playFanfare();
+      princessReact('excited', '15 FREE SPINS!!');
+      if (state.autoRunning && dom.stopOnBonusCheck.checked) {
+        stopAutoplay();
+      }
+      await showFSModal(
+        '✨ 15 FREE SPINS KAZANDIN!',
+        `${finalScatters} Scatter (+$${fmtMoney(scatterWin)}) ile kozmik Free Spins turu açıldı! Düşen tüm çarpan küreleri Global Çarpan havuzuna eklenecek.`,
+        'FREE SPINS BAŞLAT'
+      );
+      state.inFreeSpins = true;
+      state.fsRemaining = 15;
+      state.fsTotalWin = scatterWin;
+      state.globalMult = 0;
+      state.spinning = false;
+      updateUI();
+      runFreeSpinsLoop();
+      return;
+    }
+
+    if (isFree && finalScatters >= 3) {
+      sound.playFanfare();
+      state.fsRemaining += 5;
+      princessReact('excited', '+5 EXTRA SPIN!');
+      setStatusMessage('✨ RETRIGGER! +5 FREE SPINS EKLENDİ!');
+      updateUI();
+      await sleep(900);
+    }
+
+    state.spinning = false;
+    updateUI();
+
+    // Free Spins Outro Check
+    if (isFree && state.fsRemaining <= 0) {
+      sound.playFanfare();
+      fx.setGoldRain(true);
+      await showFSModal(
+        '🏆 FREE SPINS TAMAMLANDI!',
+        `Toplam Global Çarpan: ${state.globalMult}× • Bonus Turu Toplam Kazancı: $${fmtMoney(state.fsTotalWin)}`,
+        'ANA OYUNA DÖN'
+      );
+      fx.setGoldRain(false);
+      state.inFreeSpins = false;
+      state.globalMult = 0;
+      dom.multCollectorVal.textContent = '0×';
+      setStatusMessage(`BONUS TAMAMLANDI! TOPLAM KAZANÇ: $${fmtMoney(state.fsTotalWin)}`);
+      updateUI();
+      return;
+    }
+
+    // Continue Free Spins or Autoplay
+    if (state.inFreeSpins && state.fsRemaining > 0) {
+      await sleep(Math.round(520 * speedScale()));
+      executeSpin(false);
+    } else if (state.autoRunning) {
+      state.autoRemaining--;
+      if (state.autoRemaining <= 0) {
+        stopAutoplay();
+      } else {
+        updateUI();
+        await sleep(Math.round(500 * speedScale()));
+        if (state.autoRunning && !state.spinning) executeSpin(false);
+      }
+    }
+  }
+
+  function runFreeSpinsLoop() {
+    if (state.inFreeSpins && state.fsRemaining > 0 && !state.spinning) {
+      executeSpin(false);
+    }
+  }
+
+  function stopAutoplay() {
+    state.autoRunning = false;
+    state.autoRemaining = 0;
+    updateUI();
+  }
+
+  /* =========================================================================
+     6. PAYTABLE RENDERING & EVENT BINDINGS
+     ========================================================================= */
+  function populatePaytable() {
+    dom.paytableGrid.innerHTML = '';
+    const allIds = [...REGULAR_IDS, 'SCATTER'];
+    for (const id of allIds) {
+      const sym = SYMBOLS[id];
+      const card = document.createElement('div');
+      card.className = 'pay-card';
+      let ratesHtml = '';
+      if (id === 'SCATTER') {
+        ratesHtml = `
+          <div>4× Scatter: <strong>$${fmtMoney(state.baseBet * 3)} + 15 FS</strong></div>
+          <div>5× Scatter: <strong>$${fmtMoney(state.baseBet * 5)} + 15 FS</strong></div>
+          <div>6× Scatter: <strong>$${fmtMoney(state.baseBet * 100)} + 15 FS</strong></div>`;
+      } else {
+        ratesHtml = `
+          <div>8-9 Adet: <strong>$${fmtMoney(state.baseBet * sym.pays[8])}</strong></div>
+          <div>10-11 Adet: <strong>$${fmtMoney(state.baseBet * sym.pays[10])}</strong></div>
+          <div>12+ Adet: <strong>$${fmtMoney(state.baseBet * sym.pays[12])}</strong></div>`;
+      }
+      card.innerHTML = `
+        <div class="pay-icon">${sym.svg}</div>
+        <div class="pay-rates">
+          <span class="pay-name">${sym.name}</span>
+          ${ratesHtml}
+        </div>`;
+      dom.paytableGrid.appendChild(card);
+    }
+  }
+
+  function setBet(val) {
+    const clamped = Math.max(0.20, Math.min(500, Math.round(val * 100) / 100));
+    state.baseBet = clamped;
+    dom.betInput.value = clamped.toFixed(2);
+    updateUI();
+  }
+
+  // Tabs
+  dom.tabManual.addEventListener('click', () => {
+    sound.playClick();
+    if (state.autoRunning) stopAutoplay();
+    state.mode = 'manual';
+    dom.tabManual.classList.add('active');
+    dom.tabAuto.classList.remove('active');
+    dom.autoPanel.classList.remove('visible');
+    updateUI();
+  });
+
+  dom.tabAuto.addEventListener('click', () => {
+    sound.playClick();
+    state.mode = 'auto';
+    dom.tabAuto.classList.add('active');
+    dom.tabManual.classList.remove('active');
+    dom.autoPanel.classList.add('visible');
+    updateUI();
+  });
+
+  // Autoplay Spin Count Selector
+  dom.autoCountGroup.addEventListener('click', (e) => {
+    const btn = e.target.closest('.auto-count-btn');
+    if (!btn) return;
+    sound.playClick();
+    dom.autoCountGroup.querySelectorAll('.auto-count-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.autoSelected = parseInt(btn.dataset.count, 10);
+  });
+
+  // Bet Input & Quick Buttons
+  dom.betInput.addEventListener('change', () => {
+    const v = parseFloat(dom.betInput.value);
+    setBet(isNaN(v) ? 2 : v);
+  });
+  dom.betHalfBtn.addEventListener('click', () => { sound.playClick(); setBet(state.baseBet / 2); });
+  dom.betDoubleBtn.addEventListener('click', () => { sound.playClick(); setBet(state.baseBet * 2); });
+
+  // Ante Bet Toggle
+  dom.anteToggle.addEventListener('change', () => {
+    sound.playClick();
+    state.anteBet = dom.anteToggle.checked;
+    updateUI();
+    if (state.anteBet) princessReact('casting', '2× SCATTER ŞANSI!');
+  });
+
+  // Primary Spin / Auto Start / Stop Button
+  dom.spinBtn.addEventListener('click', () => {
+    sound.playClick();
+    if (state.autoRunning) {
+      stopAutoplay();
+      return;
+    }
+    if (state.inFreeSpins) return;
+    if (state.mode === 'auto') {
+      state.autoRunning = true;
+      state.autoRemaining = state.autoSelected;
+      updateUI();
+      executeSpin(false);
+    } else {
+      executeSpin(false);
+    }
+  });
+
+  // Buy Bonus Modal
+  dom.buyBonusBtn.addEventListener('click', () => {
+    sound.playClick();
+    if (state.spinning || state.inFreeSpins || state.anteBet) return;
+    dom.buyModalCostText.textContent = `$${fmtMoney(state.baseBet * 100)}`;
+    dom.buyModal.classList.add('show');
+  });
+  dom.closeBuyModalBtn.addEventListener('click', () => { sound.playClick(); dom.buyModal.classList.remove('show'); });
+  dom.cancelBuyBtn.addEventListener('click', () => { sound.playClick(); dom.buyModal.classList.remove('show'); });
+  dom.confirmBuyBtn.addEventListener('click', () => {
+    sound.playClick();
+    dom.buyModal.classList.remove('show');
+    executeSpin(true);
+  });
+
+  // Utility Buttons
+  dom.turboBtn.addEventListener('click', () => {
+    sound.playClick();
+    state.turbo = !state.turbo;
+    dom.turboBtn.classList.toggle('active', state.turbo);
+  });
+
+  dom.soundBtn.addEventListener('click', () => {
+    const nextMuted = !sound.muted;
+    sound.setMuted(nextMuted);
+    dom.soundBtn.classList.toggle('active', !nextMuted);
+    dom.soundBtn.textContent = nextMuted ? '🔇 Sessiz' : '🔊 Ses Açık';
+    if (!nextMuted) sound.playClick();
+  });
+
+  dom.paytableBtn.addEventListener('click', () => {
+    sound.playClick();
+    populatePaytable();
+    dom.paytableModal.classList.add('show');
+  });
+  dom.closePaytableBtn.addEventListener('click', () => { sound.playClick(); dom.paytableModal.classList.remove('show'); });
+
+  // Refill Demo Balance
+  dom.refillBtn.addEventListener('click', () => {
+    sound.playClick();
+    state.balance = 10000.00;
+    updateUI();
+    setStatusMessage('DEMO BAKİYE $10,000.00 OLARAK YENİLENDİ!');
+  });
+
+  // Click Big Win overlay to fast-skip countup
+  dom.bigWinOverlay.addEventListener('click', () => {
+    state.skipBigWin = true;
+  });
+
+  // Close modals on backdrop click
+  [dom.paytableModal, dom.buyModal].forEach((m) => {
+    m.addEventListener('click', (e) => {
+      if (e.target === m) m.classList.remove('show');
+    });
+  });
+
+  // Spacebar shortcut for fast Stake-style desktop play
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && document.activeElement !== dom.betInput) {
+      e.preventDefault();
+      if (dom.bigWinOverlay.classList.contains('show')) {
+        state.skipBigWin = true;
+      } else if (!state.spinning && !state.inFreeSpins && !dom.buyModal.classList.contains('show') && !dom.paytableModal.classList.contains('show')) {
+        dom.spinBtn.click();
+      }
+    }
+  });
+
+  // Initialize Game
+  buildBoardDOM();
+  updateUI();
+})();
+</script>
+</body>
+</html>
