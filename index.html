@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Starlight Princess — Stake Dark Edition</title>
+<title>Starlight Princess AAA — Stake Dark Edition</title>
 <style>
   :root {
     --bg-primary: #0f212e;
@@ -46,12 +46,11 @@
     overflow-x: hidden;
   }
 
-  /* Custom Scrollbar */
   ::-webkit-scrollbar { width: 6px; height: 6px; }
   ::-webkit-scrollbar-track { background: var(--bg-primary); }
   ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 99px; }
 
-  /* Top Navigation Bar (Stake Style) */
+  /* Top Stake Header */
   .topbar {
     height: 58px;
     background: var(--bg-secondary);
@@ -63,7 +62,7 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+    box-shadow: 0 4px 18px rgba(0,0,0,0.42);
   }
 
   .brand {
@@ -78,10 +77,10 @@
     width: 34px;
     height: 34px;
     border-radius: 9px;
-    background: linear-gradient(135deg, #ff3cac 0%, #784ba0 50%, #2b86c5 100%);
+    background: linear-gradient(135deg, #ff3cac 0%, #784ba0 50%, #ffd700 100%);
     display: grid;
     place-items: center;
-    box-shadow: 0 0 14px rgba(255, 60, 172, 0.45);
+    box-shadow: 0 0 16px rgba(255, 60, 172, 0.55);
     font-size: 18px;
   }
 
@@ -91,10 +90,10 @@
   }
   .brand-title span {
     display: block;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--text-muted);
-    letter-spacing: 1px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1.2px;
     text-transform: uppercase;
   }
 
@@ -119,7 +118,7 @@
     align-items: center;
     gap: 8px;
     padding: 0 14px;
-    font-weight: 700;
+    font-weight: 800;
     font-size: 14px;
     font-variant-numeric: tabular-nums;
   }
@@ -128,13 +127,13 @@
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    background: linear-gradient(135deg, #fff199, #ffd700, #ff8c00);
     color: #0f212e;
     font-size: 11px;
     font-weight: 900;
     display: grid;
     place-items: center;
-    box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.55);
   }
 
   .wallet-refill {
@@ -170,8 +169,8 @@
 
   /* Main Stake Workspace Layout */
   .workspace {
-    max-width: 1420px;
-    margin: 18px auto;
+    max-width: 1440px;
+    margin: 16px auto;
     padding: 0 16px 28px;
     display: grid;
     grid-template-columns: 310px 1fr;
@@ -188,7 +187,7 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
   }
 
   .mode-tabs {
@@ -212,19 +211,13 @@
     cursor: pointer;
     transition: all 0.18s ease;
   }
-
   .mode-tab.active {
     background: var(--bg-tertiary);
     color: #fff;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.35);
   }
 
-  .field-group {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
+  .field-group { display: flex; flex-direction: column; gap: 6px; }
   .field-label {
     display: flex;
     justify-content: space-between;
@@ -243,11 +236,7 @@
     overflow: hidden;
     transition: border-color 0.15s;
   }
-
-  .bet-input-wrap:focus-within {
-    border-color: #557086;
-  }
-
+  .bet-input-wrap:focus-within { border-color: #557086; }
   .bet-input-wrap input {
     flex: 1;
     min-width: 0;
@@ -257,7 +246,7 @@
     color: #fff;
     font-size: 14px;
     font-weight: 700;
-    padding: 10px 10px;
+    padding: 10px;
     font-variant-numeric: tabular-nums;
   }
 
@@ -275,7 +264,6 @@
   .bet-quick-btn:hover:not(:disabled) { background: #334e60; }
   .bet-quick-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-  /* Autoplay Panel */
   .auto-panel {
     display: none;
     flex-direction: column;
@@ -292,7 +280,6 @@
     grid-template-columns: repeat(5, 1fr);
     gap: 5px;
   }
-
   .auto-count-btn {
     border: 1px solid var(--border-color);
     background: var(--bg-input);
@@ -318,26 +305,21 @@
     color: var(--text-secondary);
     cursor: pointer;
   }
-  .auto-check input {
-    accent-color: var(--stake-green);
-    width: 15px;
-    height: 15px;
-    cursor: pointer;
-  }
+  .auto-check input { accent-color: var(--stake-green); width: 15px; height: 15px; cursor: pointer; }
 
   /* Primary Stake Bet Button */
   .spin-btn {
     width: 100%;
-    height: 52px;
+    height: 54px;
     border: none;
     border-radius: var(--radius-sm);
     background: var(--stake-green);
     color: #051806;
     font-weight: 900;
     font-size: 16px;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.7px;
     cursor: pointer;
-    box-shadow: 0 4px 0 var(--stake-green-shadow), 0 0 22px rgba(0, 231, 1, 0.28);
+    box-shadow: 0 4px 0 var(--stake-green-shadow), 0 0 24px rgba(0, 231, 1, 0.32);
     transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease;
     display: flex;
     align-items: center;
@@ -346,39 +328,37 @@
     position: relative;
     overflow: hidden;
   }
-
+  .spin-btn::after {
+    content: "";
+    position: absolute;
+    top: -40%; left: -60%;
+    width: 45%; height: 180%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+    transform: rotate(24deg);
+    transition: left 0.45s ease;
+  }
+  .spin-btn:hover:not(:disabled)::after { left: 125%; }
   .spin-btn:hover:not(:disabled) {
     background: var(--stake-green-hover);
-    box-shadow: 0 4px 0 var(--stake-green-shadow), 0 0 28px rgba(0, 231, 1, 0.45);
+    box-shadow: 0 4px 0 var(--stake-green-shadow), 0 0 32px rgba(0, 231, 1, 0.5);
   }
   .spin-btn:active:not(:disabled) {
     transform: translateY(2px);
     box-shadow: 0 2px 0 var(--stake-green-shadow);
   }
-  .spin-btn:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-    box-shadow: none;
-  }
+  .spin-btn:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
   .spin-btn.stop-mode {
     background: var(--danger);
     color: #fff;
-    box-shadow: 0 4px 0 #b82534, 0 0 20px rgba(255, 71, 87, 0.35);
+    box-shadow: 0 4px 0 #b82534, 0 0 22px rgba(255, 71, 87, 0.4);
   }
   .spin-btn.freespin-mode {
     background: linear-gradient(135deg, #ff3cac, #ffb800);
     color: #16091f;
-    box-shadow: 0 4px 0 #a31c6c, 0 0 24px rgba(255, 60, 172, 0.45);
+    box-shadow: 0 4px 0 #a31c6c, 0 0 28px rgba(255, 60, 172, 0.55);
   }
 
-  /* Feature Cards: Buy Bonus & Ante Bet */
-  .feature-cards {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 2px;
-  }
-
+  .feature-cards { display: flex; flex-direction: column; gap: 10px; margin-top: 2px; }
   .feature-card {
     background: linear-gradient(145deg, #1f3442 0%, #142430 100%);
     border: 1px solid var(--border-color);
@@ -387,75 +367,46 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.2s, transform 0.15s;
+    transition: border-color 0.2s, box-shadow 0.2s;
   }
-
   .feature-card.buy-card {
-    border-color: rgba(255, 215, 0, 0.42);
-    background: linear-gradient(145deg, rgba(255, 195, 0, 0.12), rgba(26, 44, 56, 0.95));
+    border-color: rgba(255, 215, 0, 0.48);
+    background: linear-gradient(145deg, rgba(255, 195, 0, 0.14), rgba(26, 44, 56, 0.95));
   }
-
   .feature-card.ante-card.active {
     border-color: var(--pink);
-    box-shadow: 0 0 18px rgba(255, 60, 172, 0.25);
-    background: linear-gradient(145deg, rgba(255, 60, 172, 0.18), rgba(26, 44, 56, 0.95));
+    box-shadow: 0 0 20px rgba(255, 60, 172, 0.28);
+    background: linear-gradient(145deg, rgba(255, 60, 172, 0.2), rgba(26, 44, 56, 0.95));
   }
 
-  .feature-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .feature-title {
-    font-size: 13px;
-    font-weight: 800;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .feature-desc {
-    font-size: 11px;
-    color: var(--text-secondary);
-    line-height: 1.35;
-  }
+  .feature-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .feature-title { font-size: 13px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 6px; }
+  .feature-desc { font-size: 11px; color: var(--text-secondary); line-height: 1.38; }
 
   .buy-btn {
     width: 100%;
     border: none;
     border-radius: var(--radius-sm);
-    padding: 9px 12px;
-    background: linear-gradient(135deg, #ffd700, #ff9900);
-    color: #1c1200;
+    padding: 10px 12px;
+    background: linear-gradient(135deg, #ffe259, #ffa751);
+    color: #1c1000;
     font-weight: 900;
     font-size: 13px;
     cursor: pointer;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 3px 0 #a86400;
+    box-shadow: 0 3px 0 #a86400, 0 0 16px rgba(255, 200, 0, 0.28);
     transition: filter 0.15s, transform 0.08s;
   }
-  .buy-btn:hover:not(:disabled) { filter: brightness(1.08); }
+  .buy-btn:hover:not(:disabled) { filter: brightness(1.1); }
   .buy-btn:active:not(:disabled) { transform: translateY(1px); }
   .buy-btn:disabled { opacity: 0.4; cursor: not-allowed; filter: grayscale(0.6); }
 
-  /* Switch Toggle for Ante Bet */
-  .switch {
-    position: relative;
-    width: 44px;
-    height: 24px;
-    flex-shrink: 0;
-  }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
   .switch input { opacity: 0; width: 0; height: 0; }
   .slider {
-    position: absolute;
-    inset: 0;
+    position: absolute; inset: 0;
     background: var(--bg-input);
     border: 1px solid var(--border-color);
     border-radius: 999px;
@@ -465,78 +416,128 @@
   .slider::before {
     content: "";
     position: absolute;
-    width: 18px;
-    height: 18px;
-    left: 2px;
-    top: 2px;
+    width: 18px; height: 18px;
+    left: 2px; top: 2px;
     border-radius: 50%;
     background: #8aa2b5;
     transition: 0.2s;
   }
-  .switch input:checked + .slider {
-    background: var(--pink);
-    border-color: #ff7ac6;
-  }
-  .switch input:checked + .slider::before {
-    transform: translateX(20px);
-    background: #fff;
-  }
+  .switch input:checked + .slider { background: var(--pink); border-color: #ff7ac6; }
+  .switch input:checked + .slider::before { transform: translateX(20px); background: #fff; }
 
   .ante-badge {
     font-size: 10px;
     font-weight: 800;
     padding: 2px 7px;
     border-radius: 999px;
-    background: rgba(255, 60, 172, 0.2);
+    background: rgba(255, 60, 172, 0.22);
     color: #ff8cd0;
-    border: 1px solid rgba(255, 60, 172, 0.45);
+    border: 1px solid rgba(255, 60, 172, 0.5);
   }
 
-  /* Right/Center Game Stage Container */
-  .game-column {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    min-width: 0;
-  }
+  /* =========================================================================
+     AAA GAME STAGE WITH COSMIC PALACE BACKDROP, CAMERA PUNCH & ADDITIVE VFX
+     ========================================================================= */
+  .game-column { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 
   .game-stage {
     position: relative;
     border-radius: var(--radius-lg);
     overflow: hidden;
-    border: 1px solid var(--border-color);
-    background: radial-gradient(circle at 30% 20%, #2a1859 0%, #131c3c 45%, #0a1423 100%);
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
-    min-height: 600px;
+    border: 1px solid rgba(255, 215, 0, 0.28);
+    background: #090d24;
+    box-shadow: 0 20px 52px rgba(0, 0, 0, 0.65);
+    min-height: 660px;
     display: flex;
     flex-direction: column;
-    transition: box-shadow 0.3s ease;
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    transform-origin: center center;
   }
 
+  /* Layered AAA Palace Art Background */
+  .stage-bg-art {
+    position: absolute;
+    inset: -14px;
+    z-index: 0;
+    background: url('assets/bg-palace.jpg') center center / cover no-repeat;
+    filter: brightness(0.76) saturate(1.15);
+    animation: palaceDrift 24s ease-in-out infinite alternate;
+    transition: filter 0.7s ease;
+  }
+  .stage-bg-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(ellipse at 42% 48%, rgba(16, 12, 42, 0.28) 0%, rgba(7, 10, 26, 0.72) 85%),
+      linear-gradient(180deg, rgba(12, 16, 40, 0.55) 0%, transparent 25%, rgba(8, 12, 28, 0.65) 100%);
+    pointer-events: none;
+    transition: background 0.6s ease;
+  }
+
+  @keyframes palaceDrift {
+    0%   { transform: scale(1.02) translate3d(0, 0, 0); }
+    100% { transform: scale(1.08) translate3d(-10px, -6px, 0); }
+  }
+
+  .game-stage.freespin-theme .stage-bg-art {
+    filter: brightness(0.82) saturate(1.55) hue-rotate(38deg);
+  }
+  .game-stage.freespin-theme .stage-bg-vignette {
+    background:
+      radial-gradient(ellipse at 42% 48%, rgba(160, 20, 110, 0.25) 0%, rgba(18, 6, 36, 0.72) 85%),
+      linear-gradient(180deg, rgba(60, 8, 68, 0.5) 0%, transparent 30%, rgba(15, 6, 34, 0.7) 100%);
+  }
   .game-stage.freespin-theme {
-    background: radial-gradient(circle at 35% 15%, #5c136b 0%, #25104b 45%, #0e0a24 100%);
-    box-shadow: 0 0 38px rgba(255, 60, 172, 0.35), 0 18px 44px rgba(0, 0, 0, 0.6);
-    border-color: rgba(255, 110, 200, 0.55);
+    box-shadow: 0 0 45px rgba(255, 60, 172, 0.45), 0 20px 52px rgba(0, 0, 0, 0.7);
+    border-color: rgba(255, 110, 210, 0.75);
   }
 
+  /* Camera Punch & Screen Shake */
+  .game-stage.camera-punch {
+    animation: cameraPunch 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
   .game-stage.shaking {
-    animation: stageShake 0.42s cubic-bezier(.36,.07,.19,.97) both;
+    animation: stageShake 0.44s cubic-bezier(.36,.07,.19,.97) both;
   }
   .game-stage.shaking-heavy {
-    animation: stageShakeHeavy 0.6s cubic-bezier(.36,.07,.19,.97) both;
+    animation: stageShakeHeavy 0.62s cubic-bezier(.36,.07,.19,.97) both;
   }
 
+  @keyframes cameraPunch {
+    0%   { transform: scale(1); }
+    35%  { transform: scale(1.028); }
+    100% { transform: scale(1); }
+  }
   @keyframes stageShake {
     10%, 90% { transform: translate3d(-2px, 1px, 0); }
-    20%, 80% { transform: translate3d(3px, -2px, 0); }
-    30%, 50%, 70% { transform: translate3d(-4px, 2px, 0); }
-    40%, 60% { transform: translate3d(4px, -1px, 0); }
+    20%, 80% { transform: translate3d(4px, -2px, 0); }
+    30%, 50%, 70% { transform: translate3d(-5px, 2px, 0); }
+    40%, 60% { transform: translate3d(5px, -2px, 0); }
   }
   @keyframes stageShakeHeavy {
-    10%, 90% { transform: translate3d(-5px, 3px, 0) rotate(-0.3deg); }
-    20%, 80% { transform: translate3d(6px, -4px, 0) rotate(0.3deg); }
-    30%, 50%, 70% { transform: translate3d(-8px, 4px, 0) rotate(-0.4deg); }
-    40%, 60% { transform: translate3d(8px, -3px, 0) rotate(0.4deg); }
+    10%, 90% { transform: translate3d(-6px, 3px, 0) scale(1.02) rotate(-0.35deg); }
+    20%, 80% { transform: translate3d(7px, -5px, 0) scale(1.025) rotate(0.35deg); }
+    30%, 50%, 70% { transform: translate3d(-9px, 4px, 0) scale(1.018) rotate(-0.45deg); }
+    40%, 60% { transform: translate3d(9px, -4px, 0) scale(1.015) rotate(0.45deg); }
+  }
+
+  /* Chromatic Impact Flash Layer */
+  .impact-flash {
+    position: absolute;
+    inset: 0;
+    z-index: 28;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 250, 210, 0.85) 0%, rgba(255, 60, 172, 0.38) 45%, transparent 80%);
+    mix-blend-mode: screen;
+  }
+  .impact-flash.flash-go {
+    animation: impactFlashAnim 0.42s ease-out forwards;
+  }
+  @keyframes impactFlashAnim {
+    0%   { opacity: 0.95; transform: scale(0.92); }
+    100% { opacity: 0; transform: scale(1.18); }
   }
 
   #bgCanvas, #fxCanvas {
@@ -546,17 +547,17 @@
     height: 100%;
     pointer-events: none;
   }
-  #bgCanvas { z-index: 1; }
-  #fxCanvas { z-index: 25; }
+  #bgCanvas { z-index: 2; }
+  #fxCanvas { z-index: 26; }
 
   /* Stage Header HUD */
   .stage-hud {
     position: relative;
-    z-index: 10;
+    z-index: 12;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 18px 8px;
+    padding: 12px 18px 6px;
     gap: 10px;
     flex-wrap: wrap;
   }
@@ -564,133 +565,125 @@
   .hud-banner {
     flex: 1;
     min-width: 240px;
-    background: linear-gradient(90deg, rgba(15, 25, 45, 0.78), rgba(45, 22, 78, 0.85), rgba(15, 25, 45, 0.78));
-    border: 1px solid rgba(255, 215, 0, 0.35);
+    background: linear-gradient(90deg, rgba(12, 18, 42, 0.86), rgba(52, 20, 92, 0.9), rgba(12, 18, 42, 0.86));
+    border: 1.5px solid rgba(255, 215, 0, 0.55);
     border-radius: 999px;
     padding: 7px 18px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 14px;
-    box-shadow: inset 0 0 18px rgba(255, 215, 0, 0.08);
-    min-height: 40px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5), inset 0 0 22px rgba(255, 215, 0, 0.14);
+    min-height: 42px;
   }
 
   .hud-status-text {
     font-size: 13px;
     font-weight: 800;
-    letter-spacing: 0.4px;
-    color: #ffe89e;
+    letter-spacing: 0.5px;
+    color: #fff0b8;
     text-align: center;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    text-shadow: 0 2px 10px rgba(0,0,0,0.85);
   }
 
   .hud-win-calc {
     display: none;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     font-weight: 900;
-    font-size: 16px;
+    font-size: 18px;
     font-variant-numeric: tabular-nums;
   }
   .hud-win-calc.active { display: flex; }
 
   .win-amount-box {
     color: #fff;
-    text-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
-    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+    text-shadow: 0 0 14px rgba(255, 215, 0, 0.85), 0 2px 6px #000;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   .win-amount-box.pulse {
-    transform: scale(1.34);
+    transform: scale(1.38);
     color: var(--gold);
   }
 
   .mult-pill-inline {
-    background: linear-gradient(135deg, #ff3cac, #ffb800);
-    color: #1a0721;
-    padding: 2px 9px;
+    background: linear-gradient(135deg, #ff3cac, #ffd700);
+    color: #180520;
+    padding: 2px 10px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 900;
-    box-shadow: 0 0 12px rgba(255, 184, 0, 0.5);
-    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 0 16px rgba(255, 195, 0, 0.7);
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  .mult-pill-inline.pulse {
-    transform: scale(1.42);
-  }
+  .mult-pill-inline.pulse { transform: scale(1.45); }
 
-  .fs-hud-pills {
-    display: none;
-    align-items: center;
-    gap: 8px;
-  }
+  .fs-hud-pills { display: none; align-items: center; gap: 8px; }
   .fs-hud-pills.active { display: flex; }
 
   .fs-badge {
-    background: rgba(15, 20, 42, 0.85);
-    border: 1px solid rgba(255, 60, 172, 0.65);
+    background: rgba(15, 18, 42, 0.9);
+    border: 1.5px solid rgba(255, 60, 172, 0.78);
     border-radius: 10px;
-    padding: 5px 12px;
+    padding: 5px 13px;
     display: flex;
     flex-direction: column;
     align-items: center;
     line-height: 1.1;
-    box-shadow: 0 0 14px rgba(255, 60, 172, 0.3);
+    box-shadow: 0 0 18px rgba(255, 60, 172, 0.45);
   }
-  .fs-badge span {
-    font-size: 9px;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    color: #f6b2e1;
-    font-weight: 700;
-  }
-  .fs-badge strong {
-    font-size: 16px;
-    font-weight: 900;
-    color: #fff;
-    font-variant-numeric: tabular-nums;
-  }
+  .fs-badge span { font-size: 9px; text-transform: uppercase; letter-spacing: 0.9px; color: #f6b2e1; font-weight: 800; }
+  .fs-badge strong { font-size: 17px; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
   .fs-badge.global-mult-badge {
     border-color: var(--gold);
-    box-shadow: 0 0 16px rgba(255, 215, 0, 0.35);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
     transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   .fs-badge.global-mult-badge strong { color: var(--gold); }
-  .fs-badge.global-mult-badge.pulse { transform: scale(1.28); }
+  .fs-badge.global-mult-badge.pulse { transform: scale(1.32); }
 
-  /* Stage Body: 6x5 Reel Board + Anime Character */
+  /* Stage Body: 6x5 Reel Board + AAA Anime Starlight Princess */
   .stage-body {
     position: relative;
-    z-index: 10;
+    z-index: 12;
     flex: 1;
     display: grid;
-    grid-template-columns: 1fr 220px;
-    gap: 12px;
-    padding: 6px 16px 16px;
+    grid-template-columns: 1fr 315px;
+    gap: 8px;
+    padding: 6px 14px 16px 16px;
     align-items: center;
   }
 
-  /* Ornate Celestial Reel Frame */
+  /* Ornate Golden Celestial Reel Frame */
   .board-frame {
     position: relative;
     padding: 10px;
-    border-radius: 16px;
-    background: linear-gradient(145deg, rgba(255, 215, 0, 0.35), rgba(255, 60, 172, 0.25), rgba(0, 229, 255, 0.28));
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff3a1 0%, #d48c00 22%, #ff3cac 50%, #ffd700 78%, #00e5ff 100%);
     box-shadow:
-      0 0 32px rgba(120, 75, 160, 0.45),
-      inset 0 0 14px rgba(255, 255, 255, 0.2);
+      0 0 38px rgba(155, 81, 224, 0.55),
+      0 14px 36px rgba(0, 0, 0, 0.72),
+      inset 0 0 12px rgba(255, 255, 255, 0.55);
+  }
+  .board-frame::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    pointer-events: none;
   }
 
   .board-inner {
     position: relative;
-    background: linear-gradient(180deg, rgba(13, 18, 40, 0.92) 0%, rgba(19, 15, 48, 0.94) 100%);
-    border-radius: 11px;
+    background: linear-gradient(180deg, rgba(10, 14, 36, 0.88) 0%, rgba(19, 12, 46, 0.9) 100%);
+    backdrop-filter: blur(5px);
+    border-radius: 12px;
     padding: 8px;
     overflow: hidden;
-    box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.75);
+    box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.85), inset 0 0 12px rgba(255, 215, 0, 0.14);
   }
 
-  /* 6x5 Reel Columns */
   .reel-grid {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -703,28 +696,27 @@
     grid-template-rows: repeat(5, 1fr);
     gap: 6px;
     position: relative;
-    border-radius: 8px;
+    border-radius: 9px;
     padding: 2px;
     transition: box-shadow 0.2s, background 0.2s;
   }
 
   .reel-col.teasing {
-    background: linear-gradient(180deg, rgba(255, 60, 172, 0.22), rgba(255, 215, 0, 0.22));
-    box-shadow: 0 0 22px rgba(255, 215, 0, 0.75), inset 0 0 18px rgba(255, 60, 172, 0.6);
-    animation: teaseGlow 0.38s infinite alternate ease-in-out;
+    background: linear-gradient(180deg, rgba(255, 60, 172, 0.3), rgba(255, 215, 0, 0.3));
+    box-shadow: 0 0 28px rgba(255, 215, 0, 0.9), inset 0 0 22px rgba(255, 60, 172, 0.8);
+    animation: teaseGlow 0.32s infinite alternate ease-in-out;
   }
-
   @keyframes teaseGlow {
-    from { box-shadow: 0 0 14px rgba(255, 60, 172, 0.6), inset 0 0 12px rgba(255, 215, 0, 0.45); }
-    to   { box-shadow: 0 0 32px rgba(255, 215, 0, 0.95), inset 0 0 24px rgba(255, 60, 172, 0.85); }
+    from { box-shadow: 0 0 16px rgba(255, 60, 172, 0.7), inset 0 0 14px rgba(255, 215, 0, 0.55); }
+    to   { box-shadow: 0 0 38px rgba(255, 215, 0, 1), inset 0 0 28px rgba(255, 60, 172, 0.95); }
   }
 
   .cell {
     aspect-ratio: 1 / 0.92;
     position: relative;
     border-radius: 9px;
-    background: radial-gradient(circle at 50% 35%, rgba(255,255,255,0.06), rgba(8, 12, 28, 0.35));
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: radial-gradient(circle at 50% 35%, rgba(255,255,255,0.07), rgba(6, 9, 24, 0.42));
+    border: 1px solid rgba(255, 235, 180, 0.08);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -732,85 +724,106 @@
   }
 
   .symbol-node {
-    width: 88%;
-    height: 88%;
+    width: 92%;
+    height: 92%;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
-    will-change: transform, opacity;
-    filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.55));
+    will-change: transform, opacity, filter;
+    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.65));
   }
 
+  .symbol-node img,
   .symbol-node svg {
     width: 100%;
     height: 100%;
-    overflow: visible;
+    object-fit: contain;
+    pointer-events: none;
   }
 
+  /* Glossy Specular Glint Sweep on Premium Symbols */
+  .symbol-node.premium-art::after {
+    content: "";
+    position: absolute;
+    inset: 6%;
+    border-radius: 50%;
+    background: linear-gradient(125deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+    background-size: 250% 250%;
+    animation: sheenSweep 4.2s ease-in-out infinite;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+  @keyframes sheenSweep {
+    0%, 65% { background-position: 140% 140%; opacity: 0; }
+    80%     { opacity: 0.9; }
+    100%    { background-position: -40% -40%; opacity: 0; }
+  }
+
+  /* Motion-Blur Overshoot Drop Animation */
   .symbol-node.dropping {
-    animation: symbolDrop var(--drop-dur, 380ms) cubic-bezier(0.22, 1.18, 0.42, 1) forwards;
+    animation: symbolDrop var(--drop-dur, 360ms) cubic-bezier(0.22, 1.24, 0.36, 1) forwards;
   }
-
   @keyframes symbolDrop {
-    0% { transform: translateY(var(--drop-from, -240px)) scale(0.92); opacity: 0.6; }
-    72% { transform: translateY(5px) scale(1.03, 0.96); opacity: 1; }
-    100% { transform: translateY(0) scale(1); opacity: 1; }
+    0%   { transform: translateY(var(--drop-from, -260px)) scale(0.88, 1.18); opacity: 0.55; filter: blur(1.5px) drop-shadow(0 14px 10px rgba(0,0,0,0.5)); }
+    70%  { transform: translateY(7px) scale(1.08, 0.9); opacity: 1; filter: blur(0px) drop-shadow(0 6px 8px rgba(0,0,0,0.65)); }
+    88%  { transform: translateY(-2px) scale(0.98, 1.03); }
+    100% { transform: translateY(0) scale(1); opacity: 1; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.65)); }
   }
 
   .symbol-node.winning {
-    z-index: 6;
-    animation: winPulse 0.45s ease-in-out infinite alternate;
-    filter: drop-shadow(0 0 14px rgba(255, 230, 100, 0.95));
+    z-index: 8;
+    animation: winPulse 0.42s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 18px rgba(255, 235, 110, 1)) brightness(1.22);
   }
-
   @keyframes winPulse {
     from { transform: scale(1); }
-    to   { transform: scale(1.16); }
+    to   { transform: scale(1.2); }
   }
 
   .symbol-node.exploding {
-    animation: symExplode 0.28s ease-in forwards;
+    animation: symExplode 0.27s ease-in forwards;
   }
-
   @keyframes symExplode {
-    0% { transform: scale(1.15); opacity: 1; filter: brightness(2.2); }
-    100% { transform: scale(0.15) rotate(22deg); opacity: 0; filter: brightness(3); }
+    0%   { transform: scale(1.2); opacity: 1; filter: brightness(2.6) drop-shadow(0 0 24px #fff); }
+    100% { transform: scale(0.1) rotate(26deg); opacity: 0; filter: brightness(3.5); }
   }
 
   .symbol-node.scatter-glow {
-    animation: scatterFloat 1.6s ease-in-out infinite alternate;
-    filter: drop-shadow(0 0 14px rgba(255, 110, 210, 0.9));
+    animation: scatterFloat 1.5s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 18px rgba(255, 80, 210, 0.95));
   }
-
   @keyframes scatterFloat {
-    from { transform: translateY(0) scale(1); }
-    to   { transform: translateY(-3px) scale(1.06); }
+    from { transform: translateY(0) scale(1.02); }
+    to   { transform: translateY(-4px) scale(1.1); }
   }
 
   .symbol-node.mult-orb {
-    animation: multFloat 1.3s ease-in-out infinite alternate;
+    animation: multFloat 1.2s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 14px rgba(0, 229, 255, 0.75));
+  }
+  .symbol-node.mult-orb.epic {
+    filter: drop-shadow(0 0 18px rgba(255, 60, 172, 0.9));
   }
   .symbol-node.mult-orb.legendary {
-    filter: drop-shadow(0 0 18px rgba(255, 215, 0, 1));
-    animation: multLegendary 0.7s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 24px rgba(255, 215, 0, 1));
+    animation: multLegendary 0.65s ease-in-out infinite alternate;
   }
-
   @keyframes multFloat {
     from { transform: scale(1) translateY(0); }
-    to   { transform: scale(1.06) translateY(-2px); }
+    to   { transform: scale(1.08) translateY(-3px); }
   }
   @keyframes multLegendary {
-    from { transform: scale(1) rotate(-3deg); }
-    to   { transform: scale(1.12) rotate(3deg); }
+    from { transform: scale(1.02) rotate(-4deg); }
+    to   { transform: scale(1.16) rotate(4deg); }
   }
 
   .mult-label {
     position: absolute;
     font-weight: 900;
-    font-size: clamp(12px, 1.35vw, 18px);
+    font-size: clamp(13px, 1.45vw, 19px);
     color: #fff;
-    text-shadow: 0 2px 4px #000, 0 0 10px rgba(0,0,0,0.9), 0 0 14px currentColor;
+    text-shadow: 0 2px 3px #000, 0 0 12px #000, 0 0 16px #ffd700;
     pointer-events: none;
     letter-spacing: -0.5px;
     bottom: 50%;
@@ -819,232 +832,229 @@
 
   .scatter-tag {
     position: absolute;
-    bottom: -2px;
-    background: linear-gradient(90deg, #ff3cac, #ffb800);
+    bottom: -3px;
+    background: linear-gradient(90deg, #ff2e93, #ffd700, #ff2e93);
+    background-size: 200% auto;
     color: #1c0524;
-    font-size: 8px;
+    font-size: 8.5px;
     font-weight: 900;
-    padding: 1px 5px;
+    padding: 1.5px 6px;
     border-radius: 99px;
-    letter-spacing: 0.6px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.7);
+    letter-spacing: 0.7px;
+    box-shadow: 0 2px 10px rgba(255, 215, 0, 0.75);
   }
 
-  /* Tumble Combo Floating Toast inside Board */
+  /* Tumble Combo Floating Banner */
   .tumble-toast {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%) scale(0.7);
-    z-index: 18;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%) scale(0.65);
+    z-index: 20;
     pointer-events: none;
     opacity: 0;
     text-align: center;
-    transition: opacity 0.2s, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: opacity 0.2s, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  .tumble-toast.show {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
+  .tumble-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }
   .tumble-toast-main {
-    font-size: 32px;
+    font-size: 36px;
     font-weight: 900;
-    color: var(--gold);
-    text-shadow: 0 4px 16px rgba(0,0,0,0.85), 0 0 20px rgba(255, 215, 0, 0.7);
+    background: linear-gradient(180deg, #fff 10%, #ffd700 60%, #ff8c00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.92)) drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
     white-space: nowrap;
   }
   .tumble-toast-sub {
-    font-size: 13px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 900;
     color: #fff;
-    background: rgba(15, 21, 46, 0.85);
-    border: 1px solid rgba(255, 215, 0, 0.5);
-    padding: 2px 12px;
+    background: linear-gradient(90deg, rgba(255, 60, 172, 0.85), rgba(120, 40, 180, 0.9));
+    border: 1px solid rgba(255, 215, 0, 0.8);
+    padding: 3px 14px;
     border-radius: 999px;
     display: inline-block;
-    margin-top: 3px;
+    margin-top: 2px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.6);
   }
 
-  /* Right Side Anime Cosmic Princess Character Area */
+  /* =========================================================================
+     AAA STARLIGHT PRINCESS LIVE ILLUSTRATION STAGE (Right Panel)
+     ========================================================================= */
   .character-stage {
     position: relative;
     height: 100%;
-    min-height: 430px;
+    min-height: 520px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 8px 4px;
+    padding: 4px 0;
+    overflow: visible;
   }
 
-  .princess-aura {
+  /* Rotating Celestial Magic Halo behind Princess */
+  .princess-magic-ring {
     position: absolute;
-    width: 190px;
-    height: 190px;
+    width: 300px;
+    height: 300px;
+    top: 41%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 60, 172, 0.35) 0%, rgba(120, 75, 160, 0.16) 50%, transparent 72%);
-    filter: blur(8px);
-    animation: auraPulse 3s ease-in-out infinite alternate;
+    border: 1.5px dashed rgba(255, 215, 0, 0.45);
+    box-shadow: 0 0 45px rgba(255, 60, 172, 0.35), inset 0 0 38px rgba(255, 215, 0, 0.22);
+    animation: magicRingSpin 18s linear infinite;
     pointer-events: none;
+    transition: all 0.3s ease;
   }
-  .character-stage.excited .princess-aura,
-  .character-stage.casting .princess-aura {
-    background: radial-gradient(circle, rgba(255, 215, 0, 0.55) 0%, rgba(255, 60, 172, 0.35) 50%, transparent 74%);
-    transform: scale(1.25);
+  .character-stage.casting .princess-magic-ring,
+  .character-stage.excited .princess-magic-ring {
+    border-color: rgba(255, 235, 120, 0.95);
+    box-shadow: 0 0 65px rgba(255, 215, 0, 0.75), inset 0 0 50px rgba(255, 60, 172, 0.55);
+    animation-duration: 3.5s;
   }
-
-  @keyframes auraPulse {
-    from { transform: scale(0.94); opacity: 0.75; }
-    to   { transform: scale(1.08); opacity: 1; }
+  @keyframes magicRingSpin {
+    from { transform: translate(-50%, -50%) rotate(0deg) scale(0.96); }
+    50%  { transform: translate(-50%, -50%) rotate(180deg) scale(1.05); }
+    to   { transform: translate(-50%, -50%) rotate(360deg) scale(0.96); }
   }
 
   .princess-callout {
     position: absolute;
-    top: 10px;
+    top: 8px;
     left: 50%;
-    transform: translateX(-50%) scale(0.8);
-    background: linear-gradient(135deg, #fff, #ffe9f7);
-    color: #210935;
+    transform: translateX(-50%) scale(0.75);
+    background: linear-gradient(135deg, #fffdf0, #ffd8f0);
+    color: #210738;
     font-weight: 900;
     font-size: 12px;
-    padding: 6px 12px;
-    border-radius: 14px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.45), 0 0 14px rgba(255, 60, 172, 0.4);
+    padding: 6px 14px;
+    border-radius: 16px;
+    border: 1.5px solid #ffd700;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.55), 0 0 18px rgba(255, 60, 172, 0.55);
     white-space: nowrap;
     opacity: 0;
     pointer-events: none;
-    transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
-    z-index: 12;
+    transition: all 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 15;
   }
   .princess-callout::after {
     content: "";
     position: absolute;
-    bottom: -6px;
-    left: 50%;
+    bottom: -7px; left: 50%;
     transform: translateX(-50%);
     border-left: 6px solid transparent;
     border-right: 6px solid transparent;
-    border-top: 7px solid #ffe9f7;
+    border-top: 7px solid #ffd8f0;
   }
-  .princess-callout.show {
-    opacity: 1;
-    transform: translateX(-50%) scale(1);
-  }
+  .princess-callout.show { opacity: 1; transform: translateX(-50%) scale(1); }
 
   .princess-wrap {
-    width: 210px;
-    height: 310px;
+    width: 345px;
+    height: 455px;
+    margin-left: -18px;
+    margin-bottom: -14px;
     position: relative;
-    animation: princessFloat 3.4s ease-in-out infinite;
-    transform-origin: center;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: princessLevitate 3.4s ease-in-out infinite;
+    transform-origin: 50% 65%;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes princessLevitate {
+    0%, 100% { transform: translateY(0px) scaleY(1); }
+    50%      { transform: translateY(-12px) scaleY(1.015); }
   }
 
-  @keyframes princessFloat {
-    0%, 100% { transform: translateY(0px); }
-    50%      { transform: translateY(-10px); }
-  }
-
-  .princess-wrap svg {
+  .princess-img {
     width: 100%;
     height: 100%;
-    overflow: visible;
-    filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.55));
+    object-fit: contain;
+    filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 20px rgba(255, 110, 210, 0.42));
+    transition: filter 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
   }
 
-  /* Wand & Wing SVG Animations */
-  #princessWandGroup {
-    transform-origin: 142px 195px;
-    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Live Wand Tip Star Flare anchored onto the illustrated Starlight Staff */
+  .wand-tip-flare {
+    position: absolute;
+    top: 8%;
+    right: 9%;
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, rgba(255, 230, 110, 0.9) 24%, rgba(255, 60, 172, 0.45) 55%, transparent 72%);
+    mix-blend-mode: screen;
+    pointer-events: none;
+    animation: wandPulseIdle 2.2s ease-in-out infinite alternate;
   }
-  .character-stage.casting #princessWandGroup {
-    animation: wandSwing 0.55s ease-in-out;
-  }
-  .character-stage.excited #princessWandGroup {
-    animation: wandCelebrate 0.45s ease-in-out infinite alternate;
-  }
-  @keyframes wandSwing {
-    0%   { transform: rotate(0deg); }
-    35%  { transform: rotate(-28deg) translateY(-6px); }
-    70%  { transform: rotate(16deg); }
-    100% { transform: rotate(0deg); }
-  }
-  @keyframes wandCelebrate {
-    from { transform: rotate(-20deg) translateY(-4px); }
-    to   { transform: rotate(18deg) translateY(-10px); }
+  @keyframes wandPulseIdle {
+    from { transform: scale(0.75) rotate(0deg); opacity: 0.65; }
+    to   { transform: scale(1.15) rotate(45deg); opacity: 1; }
   }
 
-  #princessWings {
-    transform-origin: 105px 175px;
-    animation: wingFlutter 2.2s ease-in-out infinite alternate;
+  /* Casting & Excited Character Choreography */
+  .character-stage.casting .princess-img {
+    transform: scale(1.08) rotate(-4deg) translateY(-6px);
+    filter: drop-shadow(0 0 26px rgba(255, 215, 0, 0.95)) drop-shadow(0 12px 20px rgba(0,0,0,0.7)) brightness(1.14);
   }
-  .character-stage.excited #princessWings,
-  .character-stage.casting #princessWings {
-    animation: wingFlutter 0.35s ease-in-out infinite alternate;
+  .character-stage.casting .wand-tip-flare {
+    transform: scale(2.15) !important;
+    opacity: 1 !important;
   }
-  @keyframes wingFlutter {
-    from { transform: scaleX(0.95) rotate(-1deg); }
-    to   { transform: scaleX(1.06) rotate(1deg); }
+  .character-stage.excited .princess-img {
+    animation: princessCelebrate 0.5s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 32px rgba(255, 215, 0, 1)) drop-shadow(0 0 18px rgba(255, 60, 172, 0.9)) brightness(1.18);
   }
-
-  #wandStarGlow {
-    transform-origin: 175px 96px;
-    animation: starSpin 6s linear infinite;
+  .character-stage.excited .wand-tip-flare {
+    transform: scale(2.3) !important;
   }
-  .character-stage.casting #wandStarGlow,
-  .character-stage.excited #wandStarGlow {
-    animation: starSpin 0.8s linear infinite;
-    filter: drop-shadow(0 0 12px #ffd700);
-  }
-  @keyframes starSpin {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
+  @keyframes princessCelebrate {
+    from { transform: scale(1.04) rotate(-3deg) translateY(-4px); }
+    to   { transform: scale(1.11) rotate(3deg) translateY(-12px); }
   }
 
-  #princessEyes {
-    transform-origin: 105px 112px;
-    animation: eyeBlink 4.6s infinite;
-  }
-  @keyframes eyeBlink {
-    0%, 94%, 100% { transform: scaleY(1); }
-    97% { transform: scaleY(0.08); }
-  }
-
-  /* Multiplier Collector Pedestal under Princess */
   .mult-collector {
-    margin-top: 8px;
+    position: relative;
+    z-index: 6;
+    margin-top: 2px;
     width: 100%;
-    max-width: 196px;
-    background: rgba(12, 18, 36, 0.82);
-    border: 1px solid rgba(255, 215, 0, 0.32);
-    border-radius: 12px;
+    max-width: 220px;
+    background: linear-gradient(180deg, rgba(18, 16, 46, 0.92), rgba(10, 14, 30, 0.94));
+    border: 1.5px solid rgba(255, 215, 0, 0.48);
+    border-radius: 13px;
     padding: 8px 10px;
     text-align: center;
-    box-shadow: inset 0 0 16px rgba(255, 60, 172, 0.14);
-    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5), inset 0 0 18px rgba(255, 60, 172, 0.22);
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s, box-shadow 0.2s;
   }
   .mult-collector.pulse {
-    transform: scale(1.12);
-    border-color: var(--gold);
-    box-shadow: 0 0 22px rgba(255, 215, 0, 0.55);
+    transform: scale(1.16);
+    border-color: #fff2a6;
+    box-shadow: 0 0 32px rgba(255, 215, 0, 0.85), inset 0 0 24px rgba(255, 215, 0, 0.35);
   }
   .mult-collector-label {
     font-size: 10px;
     text-transform: uppercase;
-    letter-spacing: 0.9px;
-    color: var(--text-secondary);
-    font-weight: 700;
+    letter-spacing: 1px;
+    color: #e8c7ff;
+    font-weight: 800;
   }
   .mult-collector-val {
-    font-size: 24px;
+    font-size: 27px;
     font-weight: 900;
-    background: linear-gradient(180deg, #fff 0%, #ffd700 65%, #ff8c00 100%);
+    background: linear-gradient(180deg, #fff 5%, #ffd700 60%, #ff7b00 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     font-variant-numeric: tabular-nums;
-    line-height: 1.15;
+    line-height: 1.12;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6));
   }
 
-  /* Stake Bottom Utility Bar */
+  /* Bottom Stake Utility Bar */
   .utility-bar {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
@@ -1053,19 +1063,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
   }
-
-  .util-buttons {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
+  .util-buttons { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
   .util-btn {
     height: 36px;
-    padding: 0 12px;
+    padding: 0 11px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-color);
     background: var(--bg-input);
@@ -1093,7 +1097,6 @@
     max-width: 100%;
     padding-bottom: 2px;
   }
-
   .hist-pill {
     padding: 4px 10px;
     border-radius: 999px;
@@ -1105,14 +1108,14 @@
     font-variant-numeric: tabular-nums;
   }
   .hist-pill.win { background: rgba(0, 231, 1, 0.16); color: var(--stake-green); }
-  .hist-pill.big { background: rgba(255, 215, 0, 0.2); color: var(--gold); border: 1px solid rgba(255, 215, 0, 0.45); }
+  .hist-pill.big { background: rgba(255, 215, 0, 0.22); color: var(--gold); border: 1px solid rgba(255, 215, 0, 0.5); }
 
-  /* Big Win / Free Spins Overlays */
+  /* Progressive Big Win / Free Spins Overlays */
   .overlay-backdrop {
     position: absolute;
     inset: 0;
     z-index: 30;
-    background: rgba(6, 10, 24, 0.8);
+    background: radial-gradient(circle at 50% 45%, rgba(45, 12, 72, 0.72), rgba(4, 8, 22, 0.88));
     backdrop-filter: blur(5px);
     display: none;
     align-items: center;
@@ -1122,70 +1125,70 @@
     text-align: center;
     cursor: pointer;
   }
-  .overlay-backdrop.show {
-    display: flex;
-    animation: fadeIn 0.22s ease;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-  }
+  .overlay-backdrop.show { display: flex; animation: fadeIn 0.22s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
   .bigwin-tier {
-    font-size: clamp(28px, 4.5vw, 52px);
+    font-size: clamp(32px, 5vw, 60px);
     font-weight: 900;
-    letter-spacing: 2px;
+    letter-spacing: 2.5px;
     text-transform: uppercase;
-    background: linear-gradient(180deg, #fff 0%, #ffd700 50%, #ff7b00 100%);
+    background: linear-gradient(180deg, #fff 0%, #ffd700 48%, #ff6a00 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 6px 18px rgba(255, 165, 0, 0.65));
-    animation: tierPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    filter: drop-shadow(0 6px 24px rgba(255, 165, 0, 0.85));
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .bigwin-tier.tier-mega {
+    background: linear-gradient(180deg, #fff 0%, #ff73d0 45%, #ffd700 100%);
+    -webkit-background-clip: text;
+    filter: drop-shadow(0 0 32px rgba(255, 60, 172, 0.95));
+  }
+  .bigwin-tier.tier-super {
+    background: linear-gradient(180deg, #fff 0%, #00f0ff 45%, #ffd700 100%);
+    -webkit-background-clip: text;
+    filter: drop-shadow(0 0 36px rgba(0, 229, 255, 0.95));
+  }
+  .bigwin-tier.tier-sensational {
+    background: linear-gradient(90deg, #ff3cac, #ffd700, #00e5ff, #00e701, #ff3cac);
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    animation: rainbowFlow 1.6s linear infinite;
+    filter: drop-shadow(0 0 42px rgba(255, 215, 0, 1));
+  }
+  @keyframes rainbowFlow {
+    to { background-position: 250% center; }
+  }
+  .bigwin-tier.tier-pop {
+    animation: tierPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   @keyframes tierPop {
-    0% { transform: scale(0.35); opacity: 0; }
+    0%   { transform: scale(0.35); opacity: 0; }
     100% { transform: scale(1); opacity: 1; }
   }
 
   .bigwin-amount {
-    font-size: clamp(34px, 5.2vw, 62px);
+    font-size: clamp(38px, 5.6vw, 68px);
     font-weight: 900;
     color: #fff;
     margin-top: 8px;
-    text-shadow: 0 4px 20px rgba(0, 231, 1, 0.45), 0 0 32px rgba(255, 215, 0, 0.7);
+    text-shadow: 0 4px 24px rgba(0, 231, 1, 0.55), 0 0 38px rgba(255, 215, 0, 0.85);
     font-variant-numeric: tabular-nums;
   }
-
-  .bigwin-sub {
-    margin-top: 12px;
-    font-size: 13px;
-    color: var(--text-secondary);
-    font-weight: 600;
-  }
+  .bigwin-sub { margin-top: 14px; font-size: 13px; color: #d8c8f0; font-weight: 600; }
 
   .fs-modal-card {
-    background: linear-gradient(160deg, #2b1354 0%, #131c36 100%);
+    background: linear-gradient(160deg, rgba(52, 16, 98, 0.96) 0%, rgba(16, 22, 52, 0.97) 100%);
     border: 2px solid var(--gold);
     border-radius: 18px;
     padding: 26px 32px;
-    max-width: 420px;
+    max-width: 430px;
     width: 100%;
-    box-shadow: 0 0 44px rgba(255, 60, 172, 0.45);
+    box-shadow: 0 0 54px rgba(255, 60, 172, 0.55), inset 0 0 24px rgba(255, 215, 0, 0.16);
     animation: tierPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  .fs-modal-card h2 {
-    font-size: 26px;
-    font-weight: 900;
-    color: var(--gold);
-    margin-bottom: 8px;
-  }
-  .fs-modal-card p {
-    font-size: 14px;
-    color: #e1d8f5;
-    line-height: 1.5;
-    margin-bottom: 18px;
-  }
+  .fs-modal-card h2 { font-size: 26px; font-weight: 900; color: var(--gold); margin-bottom: 8px; }
+  .fs-modal-card p { font-size: 14px; color: #e8dcff; line-height: 1.55; margin-bottom: 18px; }
   .fs-modal-btn {
     width: 100%;
     border: none;
@@ -1199,13 +1202,13 @@
     box-shadow: 0 4px 0 var(--stake-green-shadow);
   }
 
-  /* Generic Modal (Paytable & Buy Confirmation) */
+  /* Dialog Modals */
   .dialog-backdrop {
     position: fixed;
     inset: 0;
     z-index: 60;
-    background: rgba(6, 13, 22, 0.8);
-    backdrop-filter: blur(4px);
+    background: rgba(6, 13, 22, 0.82);
+    backdrop-filter: blur(5px);
     display: none;
     align-items: center;
     justify-content: center;
@@ -1217,15 +1220,14 @@
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
-    max-width: 680px;
+    max-width: 700px;
     width: 100%;
     max-height: 86vh;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
   }
-
   .dialog-header {
     padding: 14px 18px;
     border-bottom: 1px solid var(--border-color);
@@ -1234,32 +1236,18 @@
     justify-content: space-between;
   }
   .dialog-header h3 { font-size: 16px; font-weight: 800; }
-
   .dialog-close {
     background: var(--bg-tertiary);
     border: none;
     color: #fff;
-    width: 30px;
-    height: 30px;
+    width: 30px; height: 30px;
     border-radius: 6px;
     font-size: 16px;
     cursor: pointer;
   }
+  .dialog-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
 
-  .dialog-body {
-    padding: 16px 18px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .paytable-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-    gap: 10px;
-  }
-
+  .paytable-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
   .pay-card {
     background: var(--bg-input);
     border: 1px solid var(--border-color);
@@ -1269,26 +1257,11 @@
     align-items: center;
     gap: 10px;
   }
-
-  .pay-icon {
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
-  }
-
-  .pay-rates {
-    font-size: 11px;
-    line-height: 1.45;
-    color: var(--text-secondary);
-    font-variant-numeric: tabular-nums;
-  }
+  .pay-icon { width: 52px; height: 52px; flex-shrink: 0; display: grid; place-items: center; }
+  .pay-icon img, .pay-icon svg { width: 100%; height: 100%; object-fit: contain; }
+  .pay-rates { font-size: 11px; line-height: 1.45; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
   .pay-rates strong { color: #fff; }
-  .pay-rates .pay-name {
-    display: block;
-    color: var(--gold);
-    font-weight: 800;
-    margin-bottom: 2px;
-  }
+  .pay-rates .pay-name { display: block; color: var(--gold); font-weight: 800; margin-bottom: 2px; }
 
   .rules-box {
     background: rgba(15, 33, 46, 0.65);
@@ -1300,13 +1273,7 @@
     line-height: 1.55;
   }
   .rules-box li { margin-left: 16px; margin-bottom: 4px; }
-
-  .confirm-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 8px;
-  }
+  .confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
   .btn-cancel {
     border: 1px solid var(--border-color);
     background: var(--bg-tertiary);
@@ -1318,54 +1285,34 @@
   }
 
   /* Responsive Design */
-  @media (max-width: 1120px) {
-    .stage-body {
-      grid-template-columns: 1fr 165px;
-    }
-    .princess-wrap {
-      width: 160px;
-      height: 245px;
-    }
+  @media (max-width: 1200px) {
+    .stage-body { grid-template-columns: 1fr 250px; }
+    .princess-wrap { width: 270px; height: 360px; margin-left: -12px; }
+    .princess-magic-ring { width: 230px; height: 230px; }
   }
-
   @media (max-width: 920px) {
-    .workspace {
-      grid-template-columns: 1fr;
-    }
-    .sidebar {
-      order: 2;
-    }
-    .game-column {
-      order: 1;
-    }
-    .game-stage {
-      min-height: auto;
-    }
+    .workspace { grid-template-columns: 1fr; }
+    .sidebar { order: 2; }
+    .game-column { order: 1; }
+    .game-stage { min-height: auto; }
   }
-
   @media (max-width: 680px) {
     .topbar { padding: 0 12px; }
     .brand-title { font-size: 13px; }
     .lastwin-pill { display: none; }
-    .stage-body {
-      grid-template-columns: 1fr;
-      padding: 6px 10px 12px;
-    }
+    .stage-body { grid-template-columns: 1fr; padding: 6px 10px 12px; }
     .character-stage {
       min-height: auto;
       flex-direction: row;
       justify-content: space-between;
-      padding: 6px 10px;
-      background: rgba(12, 18, 36, 0.45);
+      padding: 6px 12px;
+      background: rgba(12, 16, 40, 0.65);
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 215, 0, 0.2);
     }
-    .princess-wrap {
-      width: 92px;
-      height: 122px;
-    }
-    .princess-aura { width: 100px; height: 100px; left: 10px; }
-    .princess-callout { top: -12px; left: 70px; font-size: 10px; }
+    .princess-wrap { width: 150px; height: 185px; margin-left: 0; margin-bottom: 0; }
+    .princess-magic-ring { width: 145px; height: 145px; left: 82px; top: 50%; }
+    .princess-callout { top: -12px; left: 86px; font-size: 10px; }
     .mult-collector { margin-top: 0; max-width: 165px; }
     .reel-grid { gap: 4px; }
     .reel-col { gap: 4px; }
@@ -1376,13 +1323,12 @@
 </head>
 <body>
 
-<!-- Top Stake Header -->
 <header class="topbar">
   <div class="brand">
     <div class="brand-badge">★</div>
     <div class="brand-title">
       STARLIGHT PRINCESS
-      <span>Stake Dark Originals</span>
+      <span>Stake Dark • AAA Edition</span>
     </div>
   </div>
 
@@ -1402,7 +1348,6 @@
   </div>
 </header>
 
-<!-- Main Workspace -->
 <main class="workspace">
 
   <!-- Left Stake Control Panel -->
@@ -1424,7 +1369,6 @@
       </div>
     </div>
 
-    <!-- Autoplay Config -->
     <div class="auto-panel" id="autoPanel">
       <div class="field-label">
         <span>Otomatik Spin Sayısı</span>
@@ -1443,12 +1387,10 @@
       </label>
     </div>
 
-    <!-- Primary Bet / Spin CTA -->
     <button class="spin-btn" id="spinBtn">
       <span id="spinBtnText">BET / SPIN</span>
     </button>
 
-    <!-- Buy Bonus & Ante Bet Cards -->
     <div class="feature-cards">
       <div class="feature-card buy-card">
         <div class="feature-header">
@@ -1484,13 +1426,15 @@
     </div>
   </aside>
 
-  <!-- Right / Center Game Stage & Bottom Bar -->
+  <!-- Center/Right Game Stage -->
   <section class="game-column">
     <div class="game-stage" id="gameStage">
+      <div class="stage-bg-art"></div>
+      <div class="stage-bg-vignette"></div>
       <canvas id="bgCanvas"></canvas>
       <canvas id="fxCanvas"></canvas>
+      <div class="impact-flash" id="impactFlash"></div>
 
-      <!-- Stage Top HUD -->
       <div class="stage-hud">
         <div class="fs-hud-pills" id="fsHudPills">
           <div class="fs-badge">
@@ -1514,7 +1458,6 @@
         </div>
       </div>
 
-      <!-- Stage Body: 6x5 Grid + Anime Cosmic Princess -->
       <div class="stage-body">
         <div class="board-frame">
           <div class="board-inner">
@@ -1526,120 +1469,14 @@
           </div>
         </div>
 
-        <!-- Anime Cosmic Character Area -->
+        <!-- AAA Starlight Princess Character Area -->
         <div class="character-stage" id="characterStage">
-          <div class="princess-aura"></div>
+          <div class="princess-magic-ring"></div>
           <div class="princess-callout" id="princessCallout">STARLIGHT!</div>
 
-          <div class="princess-wrap" aria-label="Starlight Princess Character">
-            <svg viewBox="0 0 220 310" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#ff66b8" />
-                  <stop offset="55%" stop-color="#e02e88" />
-                  <stop offset="100%" stop-color="#6b1d8c" />
-                </linearGradient>
-                <linearGradient id="dressGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#43187a" />
-                  <stop offset="50%" stop-color="#ff3cac" />
-                  <stop offset="100%" stop-color="#ffd700" />
-                </linearGradient>
-                <linearGradient id="wingGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
-                  <stop offset="55%" stop-color="#c3f0ff" stop-opacity="0.72" />
-                  <stop offset="100%" stop-color="#ff85d0" stop-opacity="0.35" />
-                </linearGradient>
-                <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#ffe7dc" />
-                  <stop offset="100%" stop-color="#f9cbb9" />
-                </linearGradient>
-                <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#fff3a1" />
-                  <stop offset="50%" stop-color="#ffd700" />
-                  <stop offset="100%" stop-color="#d47a00" />
-                </linearGradient>
-              </defs>
-
-              <!-- Angelic Cosmic Wings -->
-              <g id="princessWings">
-                <path d="M98 168 C48 128, 12 135, 16 175 C20 205, 52 212, 84 198 C64 218, 42 232, 58 242 C74 250, 92 225, 102 204 Z" fill="url(#wingGrad)" stroke="#fff" stroke-width="1.2" opacity="0.88"/>
-                <path d="M118 168 C168 128, 204 135, 200 175 C196 205, 164 212, 132 198 C152 218, 174 232, 158 242 C142 250, 124 225, 114 204 Z" fill="url(#wingGrad)" stroke="#fff" stroke-width="1.2" opacity="0.88"/>
-              </g>
-
-              <!-- Flowing Back Hair -->
-              <path d="M62 112 C42 155, 36 225, 48 278 C75 262, 135 262, 164 276 C174 222, 168 155, 150 112 Z" fill="url(#hairGrad)" />
-              <!-- Starlight sparkles in hair -->
-              <circle cx="56" cy="218" r="2.2" fill="#fff5b8" />
-              <circle cx="152" cy="230" r="2" fill="#9ef6ff" />
-              <circle cx="65" cy="252" r="1.6" fill="#fff" />
-
-              <!-- Cosmic Princess Dress & Cape -->
-              <path d="M84 166 L128 166 L152 268 C124 282, 88 282, 60 268 Z" fill="url(#dressGrad)" stroke="#ffe588" stroke-width="1.5"/>
-              <path d="M84 166 Q106 184 128 166 L134 206 Q106 218 78 206 Z" fill="#fff4fc" opacity="0.92"/>
-              <!-- Golden Ribbon Belt & Star Crest -->
-              <path d="M80 202 Q106 214 132 202" fill="none" stroke="url(#goldGrad)" stroke-width="5" stroke-linecap="round"/>
-              <polygon points="106,192 110,201 120,202 112,208 115,217 106,212 97,217 100,208 92,202 102,201" fill="url(#goldGrad)" stroke="#fff" stroke-width="0.8"/>
-
-              <!-- Neck & Shoulders -->
-              <rect x="98" y="146" width="16" height="22" rx="6" fill="url(#skinGrad)"/>
-              <path d="M74 168 Q106 152 138 168" fill="none" stroke="#ffd700" stroke-width="3" stroke-linecap="round"/>
-
-              <!-- Left Arm -->
-              <path d="M84 172 C68 188, 66 206, 76 218" fill="none" stroke="url(#skinGrad)" stroke-width="10" stroke-linecap="round"/>
-
-              <!-- Head & Anime Face -->
-              <ellipse cx="106" cy="112" rx="34" ry="37" fill="url(#skinGrad)"/>
-              <!-- Blush -->
-              <ellipse cx="86" cy="123" rx="6.5" ry="3.2" fill="#ff73a8" opacity="0.45"/>
-              <ellipse cx="126" cy="123" rx="6.5" ry="3.2" fill="#ff73a8" opacity="0.45"/>
-
-              <!-- Expressive Anime Eyes -->
-              <g id="princessEyes">
-                <!-- Left Eye -->
-                <ellipse cx="92" cy="113" rx="7.5" ry="9.5" fill="#1c1138"/>
-                <ellipse cx="92" cy="115" rx="6" ry="6.5" fill="#00d2ff"/>
-                <circle cx="92" cy="114" r="3.4" fill="#170b33"/>
-                <circle cx="89" cy="109" r="2.5" fill="#fff"/>
-                <circle cx="95" cy="118" r="1.3" fill="#fff"/>
-                <!-- Right Eye -->
-                <ellipse cx="120" cy="113" rx="7.5" ry="9.5" fill="#1c1138"/>
-                <ellipse cx="120" cy="115" rx="6" ry="6.5" fill="#00d2ff"/>
-                <circle cx="120" cy="114" r="3.4" fill="#170b33"/>
-                <circle cx="117" cy="109" r="2.5" fill="#fff"/>
-                <circle cx="123" cy="118" r="1.3" fill="#fff"/>
-                <!-- Lashes -->
-                <path d="M83 107 Q92 100 100 106" fill="none" stroke="#220b38" stroke-width="2.4" stroke-linecap="round"/>
-                <path d="M112 106 Q120 100 129 107" fill="none" stroke="#220b38" stroke-width="2.4" stroke-linecap="round"/>
-              </g>
-
-              <!-- Smile -->
-              <path d="M100 130 Q106 136 112 130" fill="none" stroke="#c94b72" stroke-width="2.2" stroke-linecap="round"/>
-
-              <!-- Front Hair Bangs -->
-              <path d="M68 110 C68 74, 144 74, 144 110 C138 92, 128 96, 122 104 C118 89, 108 88, 104 103 C98 88, 86 92, 82 104 C78 96, 72 96, 68 110 Z" fill="url(#hairGrad)"/>
-              <path d="M70 102 C62 128, 62 152, 74 166 C74 146, 76 124, 80 108 Z" fill="url(#hairGrad)"/>
-              <path d="M142 102 C150 128, 150 152, 138 166 C138 146, 136 124, 132 108 Z" fill="url(#hairGrad)"/>
-
-              <!-- Golden Celestial Crown / Tiara -->
-              <path d="M80 82 L88 64 L100 76 L106 54 L112 76 L124 64 L132 82 Z" fill="url(#goldGrad)" stroke="#fff6cc" stroke-width="1.2"/>
-              <circle cx="106" cy="72" r="4.5" fill="#ff3cac" stroke="#fff" stroke-width="1"/>
-
-              <!-- Right Arm + Magical Starlight Staff (Animated) -->
-              <g id="princessWandGroup">
-                <path d="M128 172 C142 184, 152 178, 156 164" fill="none" stroke="url(#skinGrad)" stroke-width="10" stroke-linecap="round"/>
-                <!-- Staff Shaft -->
-                <line x1="138" y1="226" x2="174" y2="100" stroke="url(#goldGrad)" stroke-width="5.5" stroke-linecap="round"/>
-                <!-- Staff Wings -->
-                <path d="M169 114 C150 104, 146 92, 158 92 C164 92, 170 98, 172 104 Z" fill="#fff" opacity="0.9"/>
-                <path d="M174 114 C194 110, 200 98, 189 96 C183 95, 177 100, 174 105 Z" fill="#fff" opacity="0.9"/>
-                <!-- Staff Glowing Star Tip -->
-                <g id="wandStarGlow">
-                  <circle cx="175" cy="96" r="16" fill="#ffd700" opacity="0.28"/>
-                  <polygon points="175,78 180,90 193,92 183,100 186,113 175,106 164,113 167,100 157,92 170,90" fill="url(#goldGrad)" stroke="#fff" stroke-width="1.2"/>
-                  <circle cx="175" cy="96" r="5" fill="#ff3cac"/>
-                </g>
-              </g>
-            </svg>
+          <div class="princess-wrap" id="princessWrap" aria-label="Starlight Princess Character">
+            <img class="princess-img" src="assets/princess.png" alt="Starlight Princess" />
+            <div class="wand-tip-flare" id="wandTipFlare"></div>
           </div>
 
           <div class="mult-collector" id="multCollector">
@@ -1649,11 +1486,11 @@
         </div>
       </div>
 
-      <!-- Big Win / Mega Win / Sensational Win Overlay -->
+      <!-- Progressive Big / Mega / Super / Sensational Win Overlay -->
       <div class="overlay-backdrop" id="bigWinOverlay" title="Geçmek için tıkla">
         <div class="bigwin-tier" id="bigWinTier">BIG WIN</div>
         <div class="bigwin-amount" id="bigWinAmount">$0.00</div>
-        <div class="bigwin-sub">Devam etmek için tıkla</div>
+        <div class="bigwin-sub">Devam etmek için tıkla veya Space'e bas</div>
       </div>
 
       <!-- Free Spins Intro / Outro Overlay -->
@@ -1669,15 +1506,10 @@
     <!-- Bottom Stake Utility Bar -->
     <div class="utility-bar">
       <div class="util-buttons">
-        <button class="util-btn" id="turboBtn" title="Turbo Spin (Hızlı Mod)">
-          ⚡ Turbo
-        </button>
-        <button class="util-btn active" id="soundBtn" title="Sesi Aç / Kapat">
-          🔊 Ses Açık
-        </button>
-        <button class="util-btn" id="paytableBtn" title="Ödeme Tablosu & Kurallar">
-          ⓘ Bilgi / Paytable
-        </button>
+        <button class="util-btn" id="turboBtn" title="Turbo Spin (Hızlı Mod)">⚡ Turbo</button>
+        <button class="util-btn active" id="soundBtn" title="Efekt Seslerini Aç / Kapat">🔊 SFX Açık</button>
+        <button class="util-btn active" id="musicBtn" title="Dinamik Kozmik Müziği Aç / Kapat">🎵 Müzik Açık</button>
+        <button class="util-btn" id="paytableBtn" title="Ödeme Tablosu & Kurallar">ⓘ Paytable</button>
       </div>
 
       <div class="history-strip" id="historyStrip">
@@ -1691,7 +1523,7 @@
 <div class="dialog-backdrop" id="paytableModal">
   <div class="dialog-box">
     <div class="dialog-header">
-      <h3>★ Starlight Princess — Paytable & Kurallar</h3>
+      <h3>★ Starlight Princess AAA — Paytable & Kurallar</h3>
       <button class="dialog-close" id="closePaytableBtn">✕</button>
     </div>
     <div class="dialog-body">
@@ -1699,9 +1531,9 @@
         <strong>Oyun Kuralları (6×5 Pay Anywhere):</strong>
         <ul>
           <li>Ödeme çizgisi yoktur; ekranda herhangi bir yerde <strong>8 veya daha fazla</strong> aynı sembol kazanç sağlar.</li>
-          <li><strong>Tumble (Kaskad):</strong> Kazanan semboller patlar, üsttekiler düşer ve yeni semboller gelir. Kazanç bitene kadar devam eder.</li>
-          <li><strong>Çarpan Küreleri:</strong> 2× ile 500× arası rastgele düşer. Tumble sonunda toplanıp spin kazancıyla çarpılır.</li>
-          <li><strong>Free Spins:</strong> 4+ Scatter <strong>15 Free Spin</strong> verir (Free Spin içinde 3+ Scatter: +5 Spin). Gelen her çarpan küresi Global Çarpan havuzuna eklenir ve sonraki kazançlara uygulanır.</li>
+          <li><strong>Tumble (Kaskad):</strong> Kazanan semboller enerji bağlarıyla patlar, üsttekiler düşer ve yeni semboller gelir.</li>
+          <li><strong>Çarpan Küreleri:</strong> 2× ile 500× arası rastgele düşer. Tumble sonunda kuyruklu ışık topları olarak uçup kazancı çarpar.</li>
+          <li><strong>Free Spins:</strong> 4+ Scatter <strong>15 Free Spin</strong> verir (Bonus içi 3+ Scatter: +5 Spin). Gelen her çarpan küresi Global Çarpan havuzuna eklenir.</li>
           <li><strong>Ante Bet (+25%):</strong> Scatter şansını ikiye katlar. <strong>Buy Bonus (100×):</strong> Doğrudan Free Spins başlatır.</li>
         </ul>
       </div>
@@ -1734,94 +1566,54 @@
   'use strict';
 
   /* =========================================================================
-     1. SYMBOL DEFINITIONS & CRISP SVG ARTWORK (Starlight Princess Inspired)
+     1. AAA SYMBOL DEFINITIONS (Studio Transparent PNGs + Luxury Faceted Gems)
      ========================================================================= */
   const SYMBOLS = {
     SUN: {
       id: 'SUN', name: 'Güneş Mührü', color: '#ffae00', weight: 4.4,
-      pays: { 8: 10, 10: 25, 12: 50 },
-      svg: `<svg viewBox="0 0 100 100">
-        <defs>
-          <radialGradient id="gSun" cx="45%" cy="40%" r="60%">
-            <stop offset="0%" stop-color="#fff8b0"/><stop offset="45%" stop-color="#ffbb00"/><stop offset="100%" stop-color="#d94400"/>
-          </radialGradient>
-        </defs>
-        <g stroke="#fff2a6" stroke-width="2.2">
-          <polygon points="50,4 58,24 79,14 72,35 94,40 77,54 90,74 68,72 64,94 50,78 36,94 32,72 10,74 23,54 6,40 28,35 21,14 42,24" fill="url(#gSun)"/>
-        </g>
-        <circle cx="50" cy="50" r="24" fill="#ff2e55" stroke="#ffe785" stroke-width="4"/>
-        <circle cx="44" cy="43" r="8" fill="#ff9eb5" opacity="0.55"/>
-        <polygon points="50,32 54,45 67,46 57,54 60,67 50,59 40,67 43,54 33,46 46,45" fill="#fff5b8"/>
-      </svg>`
+      pays: { 8: 10, 10: 25, 12: 50 }, img: 'assets/sym-sun.png', premium: true
     },
     HEART: {
       id: 'HEART', name: 'Kalp Yakut', color: '#ff2f92', weight: 5.8,
-      pays: { 8: 2.5, 10: 10, 12: 25 },
-      svg: `<svg viewBox="0 0 100 100">
-        <defs>
-          <linearGradient id="gHeart" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ff99d6"/><stop offset="45%" stop-color="#ff1a75"/><stop offset="100%" stop-color="#8a0047"/>
-          </linearGradient>
-        </defs>
-        <path d="M50 88 C20 68, 8 48, 12 31 C16 14, 34 10, 50 26 C66 10, 84 14, 88 31 C92 48, 80 68, 50 88 Z" fill="url(#gHeart)" stroke="#ffd700" stroke-width="4"/>
-        <path d="M50 75 C30 60, 22 46, 24 34 C26 24, 38 22, 50 35 C62 22, 74 24, 76 34 C78 46, 70 60, 50 75 Z" fill="#ff4da6" opacity="0.5"/>
-        <ellipse cx="33" cy="33" rx="8" ry="5" transform="rotate(-28 33 33)" fill="#fff" opacity="0.65"/>
-      </svg>`
+      pays: { 8: 2.5, 10: 10, 12: 25 }, img: 'assets/sym-heart.png', premium: true
     },
     MOON: {
       id: 'MOON', name: 'Kozmik Hilal', color: '#b46cff', weight: 6.8,
-      pays: { 8: 2, 10: 5, 12: 15 },
-      svg: `<svg viewBox="0 0 100 100">
-        <defs>
-          <linearGradient id="gMoon" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#e8ccff"/><stop offset="50%" stop-color="#9b4dff"/><stop offset="100%" stop-color="#3c0e85"/>
-          </linearGradient>
-        </defs>
-        <circle cx="50" cy="50" r="38" fill="#1e0c42" stroke="#ffd700" stroke-width="4"/>
-        <path d="M58 20 A29 29 0 1 0 76 68 A22 22 0 1 1 58 20 Z" fill="url(#gMoon)" stroke="#fff" stroke-width="1.8"/>
-        <polygon points="68,30 71,38 79,39 73,44 75,52 68,47 61,52 63,44 57,39 65,38" fill="#ffd700"/>
-      </svg>`
+      pays: { 8: 2, 10: 5, 12: 15 }, img: 'assets/sym-moon.png', premium: true
     },
     STAR: {
       id: 'STAR', name: 'Yıldız Safir', color: '#00d9ff', weight: 7.6,
-      pays: { 8: 1.5, 10: 2, 12: 12 },
-      svg: `<svg viewBox="0 0 100 100">
-        <defs>
-          <linearGradient id="gStar" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#b8f7ff"/><stop offset="50%" stop-color="#00b4ff"/><stop offset="100%" stop-color="#0044aa"/>
-          </linearGradient>
-        </defs>
-        <polygon points="50,8 62,35 92,38 69,57 76,87 50,71 24,87 31,57 8,38 38,35" fill="url(#gStar)" stroke="#ffd700" stroke-width="4" stroke-linejoin="round"/>
-        <polygon points="50,22 57,40 76,42 61,54 66,73 50,62 34,73 39,54 24,42 43,40" fill="#8ceeff" opacity="0.45"/>
-        <circle cx="50" cy="48" r="7" fill="#fff" opacity="0.8"/>
-      </svg>`
+      pays: { 8: 1.5, 10: 2, 12: 12 }, img: 'assets/sym-star.png', premium: true
     },
     RUBY: {
-      id: 'RUBY', name: 'Kırmızı Mücevher', color: '#ff3b5c', weight: 9.5,
+      id: 'RUBY', name: 'Kırmızı Yakut', color: '#ff2e55', weight: 9.5,
       pays: { 8: 1, 10: 1.5, 12: 10 },
       svg: `<svg viewBox="0 0 100 100">
         <defs>
-          <linearGradient id="gRuby" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ff8da1"/><stop offset="50%" stop-color="#e60039"/><stop offset="100%" stop-color="#6e001b"/>
-          </linearGradient>
+          <linearGradient id="gRubyA" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffb8c8"/><stop offset="40%" stop-color="#ff0d45"/><stop offset="100%" stop-color="#5c0018"/></linearGradient>
+          <linearGradient id="gRubyB" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#850022"/><stop offset="55%" stop-color="#ff3d6e"/><stop offset="100%" stop-color="#ffdce5"/></linearGradient>
         </defs>
-        <polygon points="50,10 84,32 76,78 50,92 24,78 16,32" fill="url(#gRuby)" stroke="#ffc4cf" stroke-width="2.5"/>
-        <polygon points="50,24 70,38 64,70 50,79 36,70 30,38" fill="#ff5c7c" opacity="0.55"/>
-        <polygon points="50,10 84,32 70,38 50,24" fill="#fff" opacity="0.38"/>
+        <polygon points="50,6 88,30 80,79 50,95 20,79 12,30" fill="url(#gRubyA)" stroke="#ffd2dc" stroke-width="2.6" stroke-linejoin="round"/>
+        <polygon points="50,20 74,36 68,70 50,82 32,70 26,36" fill="url(#gRubyB)"/>
+        <polygon points="50,6 88,30 74,36 50,20" fill="#fff" opacity="0.5"/>
+        <polygon points="50,6 12,30 26,36 50,20" fill="#ff99b4" opacity="0.35"/>
+        <polygon points="36,38 50,26 64,38 50,68" fill="#fff" opacity="0.22"/>
+        <circle cx="38" cy="27" r="4" fill="#fff" opacity="0.88"/>
       </svg>`
     },
     SAPPHIRE: {
-      id: 'SAPPHIRE', name: 'Mavi Safir', color: '#2979ff', weight: 10.6,
+      id: 'SAPPHIRE', name: 'Kraliyet Safiri', color: '#2979ff', weight: 10.6,
       pays: { 8: 0.8, 10: 1.2, 12: 8 },
       svg: `<svg viewBox="0 0 100 100">
         <defs>
-          <linearGradient id="gSaph" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#8cc8ff"/><stop offset="50%" stop-color="#1c64ff"/><stop offset="100%" stop-color="#072275"/>
-          </linearGradient>
+          <linearGradient id="gSaphA" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#bfe0ff"/><stop offset="45%" stop-color="#1761ff"/><stop offset="100%" stop-color="#051b66"/></linearGradient>
+          <linearGradient id="gSaphB" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#0b319c"/><stop offset="55%" stop-color="#4d94ff"/><stop offset="100%" stop-color="#e3f1ff"/></linearGradient>
         </defs>
-        <polygon points="30,14 70,14 88,36 88,66 70,88 30,88 12,66 12,36" fill="url(#gSaph)" stroke="#b8dcff" stroke-width="2.5"/>
-        <polygon points="36,28 64,28 74,42 74,60 64,74 36,74 26,60 26,42" fill="#63a4ff" opacity="0.5"/>
-        <polygon points="30,14 70,14 64,28 36,28" fill="#fff" opacity="0.45"/>
+        <polygon points="28,10 72,10 91,34 91,66 72,90 28,90 9,66 9,34" fill="url(#gSaphA)" stroke="#cde5ff" stroke-width="2.6" stroke-linejoin="round"/>
+        <polygon points="35,24 65,24 77,40 77,60 65,76 35,76 23,60 23,40" fill="url(#gSaphB)"/>
+        <polygon points="28,10 72,10 65,24 35,24" fill="#fff" opacity="0.58"/>
+        <polygon points="9,34 28,10 35,24 23,40" fill="#8cc8ff" opacity="0.4"/>
+        <circle cx="38" cy="30" r="4" fill="#fff" opacity="0.9"/>
       </svg>`
     },
     EMERALD: {
@@ -1829,13 +1621,13 @@
       pays: { 8: 0.5, 10: 1, 12: 5 },
       svg: `<svg viewBox="0 0 100 100">
         <defs>
-          <linearGradient id="gEmer" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#a8ffcf"/><stop offset="50%" stop-color="#00c853"/><stop offset="100%" stop-color="#004d25"/>
-          </linearGradient>
+          <linearGradient id="gEmerA" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c4ffdf"/><stop offset="45%" stop-color="#00d15b"/><stop offset="100%" stop-color="#004520"/></linearGradient>
+          <linearGradient id="gEmerB" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#006b32"/><stop offset="55%" stop-color="#47ff9c"/><stop offset="100%" stop-color="#e6fff2"/></linearGradient>
         </defs>
-        <polygon points="50,10 86,50 50,90 14,50" fill="url(#gEmer)" stroke="#c7ffe0" stroke-width="2.5"/>
-        <polygon points="50,26 70,50 50,74 30,50" fill="#69f0ae" opacity="0.5"/>
-        <polygon points="50,10 86,50 70,50 50,26" fill="#fff" opacity="0.35"/>
+        <polygon points="50,7 90,50 50,93 10,50" fill="url(#gEmerA)" stroke="#d1ffe6" stroke-width="2.6" stroke-linejoin="round"/>
+        <polygon points="50,23 73,50 50,77 27,50" fill="url(#gEmerB)"/>
+        <polygon points="50,7 90,50 73,50 50,23" fill="#fff" opacity="0.48"/>
+        <circle cx="44" cy="34" r="4" fill="#fff" opacity="0.9"/>
       </svg>`
     },
     TEAL: {
@@ -1843,13 +1635,13 @@
       pays: { 8: 0.4, 10: 0.9, 12: 4 },
       svg: `<svg viewBox="0 0 100 100">
         <defs>
-          <linearGradient id="gTeal" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#c2ffff"/><stop offset="50%" stop-color="#00bcd4"/><stop offset="100%" stop-color="#004f5c"/>
-          </linearGradient>
+          <linearGradient id="gTealA" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d4ffff"/><stop offset="45%" stop-color="#00c4d9"/><stop offset="100%" stop-color="#004452"/></linearGradient>
+          <linearGradient id="gTealB" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#006b7a"/><stop offset="55%" stop-color="#5cf2ff"/><stop offset="100%" stop-color="#ebffff"/></linearGradient>
         </defs>
-        <polygon points="50,12 86,36 74,84 26,84 14,36" fill="url(#gTeal)" stroke="#b3f7ff" stroke-width="2.5"/>
-        <polygon points="50,27 72,42 64,72 36,72 28,42" fill="#84ffff" opacity="0.45"/>
-        <polygon points="50,12 86,36 72,42 50,27" fill="#fff" opacity="0.4"/>
+        <polygon points="50,9 89,35 76,87 24,87 11,35" fill="url(#gTealA)" stroke="#ccfbff" stroke-width="2.6" stroke-linejoin="round"/>
+        <polygon points="50,25 74,41 65,73 35,73 26,41" fill="url(#gTealB)"/>
+        <polygon points="50,9 89,35 74,41 50,25" fill="#fff" opacity="0.5"/>
+        <circle cx="45" cy="33" r="3.8" fill="#fff" opacity="0.9"/>
       </svg>`
     },
     AMBER: {
@@ -1857,31 +1649,18 @@
       pays: { 8: 0.25, 10: 0.75, 12: 2 },
       svg: `<svg viewBox="0 0 100 100">
         <defs>
-          <linearGradient id="gAmb" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fff9b0"/><stop offset="50%" stop-color="#ffc400"/><stop offset="100%" stop-color="#9e5a00"/>
-          </linearGradient>
+          <linearGradient id="gAmbA" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fffbd1"/><stop offset="45%" stop-color="#ffbe00"/><stop offset="100%" stop-color="#8c4700"/></linearGradient>
+          <linearGradient id="gAmbB" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#b86200"/><stop offset="55%" stop-color="#ffe14d"/><stop offset="100%" stop-color="#fffde6"/></linearGradient>
         </defs>
-        <polygon points="50,12 85,78 15,78" fill="url(#gAmb)" stroke="#fff3b0" stroke-width="2.5" stroke-linejoin="round"/>
-        <polygon points="50,32 70,68 30,68" fill="#ffe57f" opacity="0.5"/>
-        <polygon points="50,12 68,45 50,32" fill="#fff" opacity="0.45"/>
+        <polygon points="50,10 89,81 11,81" fill="url(#gAmbA)" stroke="#fff4b8" stroke-width="2.6" stroke-linejoin="round"/>
+        <polygon points="50,30 71,70 29,70" fill="url(#gAmbB)"/>
+        <polygon points="50,10 71,48 50,30" fill="#fff" opacity="0.52"/>
+        <circle cx="48" cy="38" r="3.6" fill="#fff" opacity="0.9"/>
       </svg>`
     },
     SCATTER: {
       id: 'SCATTER', name: 'SCATTER (Prenses)', color: '#ff3cac', weight: 0,
-      pays: { 4: 3, 5: 5, 6: 100 },
-      svg: `<svg viewBox="0 0 100 100">
-        <defs>
-          <radialGradient id="gScat" cx="50%" cy="45%" r="55%">
-            <stop offset="0%" stop-color="#fff"/><stop offset="35%" stop-color="#ff5ec4"/><stop offset="80%" stop-color="#7c1ce0"/><stop offset="100%" stop-color="#2a0859"/>
-          </radialGradient>
-        </defs>
-        <!-- Winged Golden Emblem -->
-        <path d="M18 52 C4 38, 6 22, 24 28 C14 36, 20 44, 28 48 Z" fill="#fff5cc"/>
-        <path d="M82 52 C96 38, 94 22, 76 28 C86 36, 80 44, 72 48 Z" fill="#fff5cc"/>
-        <circle cx="50" cy="48" r="34" fill="url(#gScat)" stroke="#ffd700" stroke-width="4.5"/>
-        <polygon points="50,18 57,37 77,39 62,52 66,72 50,61 34,72 38,52 23,39 43,37" fill="#ffd700" stroke="#fff" stroke-width="1.5"/>
-        <circle cx="50" cy="48" r="8" fill="#fff"/>
-      </svg>`
+      pays: { 4: 3, 5: 5, 6: 100 }, img: 'assets/sym-scatter.png', premium: true
     }
   };
 
@@ -1894,41 +1673,41 @@
   ];
 
   function createMultiplierSVG(value) {
-    let c1, c2, c3, stroke;
-    if (value >= 100) {
-      c1 = '#fff7ad'; c2 = '#ff9900'; c3 = '#b30059'; stroke = '#ffd700';
-    } else if (value >= 25) {
-      c1 = '#ffb3eb'; c2 = '#ff2a9d'; c3 = '#6a0080'; stroke = '#ff9ee0';
-    } else if (value >= 10) {
-      c1 = '#b5f4ff'; c2 = '#0099ff'; c3 = '#002c85'; stroke = '#7ee8ff';
-    } else {
-      c1 = '#b9ffce'; c2 = '#00d957'; c3 = '#005c29'; stroke = '#80ffb0';
-    }
-    const gid = `mg_${value}_${Math.floor(Math.random()*9999)}`;
+    let c1, c2, c3, stroke, wingTint;
+    if (value >= 100) { c1 = '#fffbd1'; c2 = '#ffaa00'; c3 = '#a80054'; stroke = '#ffe873'; wingTint = '#fff3b0'; }
+    else if (value >= 25) { c1 = '#ffc7f2'; c2 = '#ff2499'; c3 = '#5e0080'; stroke = '#ffa8e6'; wingTint = '#ffdbf5'; }
+    else if (value >= 10) { c1 = '#ccfbff'; c2 = '#009dff'; c3 = '#002680'; stroke = '#8cf0ff'; wingTint = '#dff9ff'; }
+    else { c1 = '#ccffdb'; c2 = '#00e05a'; c3 = '#005224'; stroke = '#8effb8'; wingTint = '#e6ffef'; }
+    const gid = `mg_${value}_${Math.floor(Math.random()*99999)}`;
     return `<svg viewBox="0 0 100 100">
-      <defs>
-        <radialGradient id="${gid}" cx="40%" cy="32%" r="65%">
-          <stop offset="0%" stop-color="${c1}"/><stop offset="55%" stop-color="${c2}"/><stop offset="100%" stop-color="${c3}"/>
-        </radialGradient>
-      </defs>
-      <!-- Angel Wings -->
-      <path d="M24 54 C4 42, 2 20, 22 24 C16 34, 22 42, 30 46 Z" fill="#fff" opacity="0.92"/>
-      <path d="M76 54 C96 42, 98 20, 78 24 C84 34, 78 42, 70 46 Z" fill="#fff" opacity="0.92"/>
-      <!-- Heart/Orb Gem -->
-      <path d="M50 86 C22 68, 12 49, 16 33 C20 18, 36 16, 50 30 C64 16, 80 18, 84 33 C88 49, 78 68, 50 86 Z" fill="url(#${gid})" stroke="${stroke}" stroke-width="4"/>
-      <ellipse cx="36" cy="34" rx="8" ry="4.5" transform="rotate(-25 36 34)" fill="#fff" opacity="0.55"/>
+      <defs><radialGradient id="${gid}" cx="38%" cy="30%" r="68%"><stop offset="0%" stop-color="${c1}"/><stop offset="52%" stop-color="${c2}"/><stop offset="100%" stop-color="${c3}"/></radialGradient></defs>
+      <path d="M26 56 C4 44, 1 18, 22 20 C14 31, 20 40, 30 45 C18 46, 12 52, 22 60 Z" fill="${wingTint}" stroke="#ffd700" stroke-width="1.4"/>
+      <path d="M74 56 C96 44, 99 18, 78 20 C86 31, 80 40, 70 45 C82 46, 88 52, 78 60 Z" fill="${wingTint}" stroke="#ffd700" stroke-width="1.4"/>
+      <path d="M50 88 C20 69, 10 49, 15 32 C19 16, 36 14, 50 29 C64 14, 81 16, 85 32 C90 49, 80 69, 50 88 Z" fill="url(#${gid})" stroke="${stroke}" stroke-width="4.2"/>
+      <ellipse cx="36" cy="33" rx="9" ry="5" transform="rotate(-25 36 33)" fill="#fff" opacity="0.62"/>
+      <circle cx="65" cy="32" r="3" fill="#fff" opacity="0.7"/>
     </svg>`;
   }
 
+  function renderSymbolMarkup(sym) {
+    if (sym.img) return `<img src="${sym.img}" alt="${sym.name}" draggable="false" />`;
+    return sym.svg;
+  }
+
   /* =========================================================================
-     2. WEB AUDIO API SYNTHESIZED SOUND ENGINE (Zero External Audio Files)
+     2. PROCEDURAL CASINO AUDIO + ADAPTIVE SYNTH MUSIC ENGINE (Web Audio API)
      ========================================================================= */
   class SoundEngine {
     constructor() {
       this.ctx = null;
-      this.master = null;
-      this.muted = false;
+      this.sfxGain = null;
+      this.musicGain = null;
+      this.sfxMuted = false;
+      this.musicMuted = false;
       this.teaseNodes = null;
+      this.musicTimer = null;
+      this.musicStep = 0;
+      this.highEnergy = false;
     }
 
     init() {
@@ -1937,31 +1716,105 @@
         if (!AudioCtx) return;
         this.ctx = new AudioCtx();
         const comp = this.ctx.createDynamicsCompressor();
-        comp.threshold.value = -16;
+        comp.threshold.value = -15;
         comp.ratio.value = 6;
-        this.master = this.ctx.createGain();
-        this.master.gain.value = this.muted ? 0 : 0.42;
-        this.master.connect(comp);
         comp.connect(this.ctx.destination);
+
+        this.sfxGain = this.ctx.createGain();
+        this.sfxGain.gain.value = this.sfxMuted ? 0 : 0.44;
+        this.sfxGain.connect(comp);
+
+        this.musicGain = this.ctx.createGain();
+        this.musicGain.gain.value = this.musicMuted ? 0 : 0.14;
+        this.musicGain.connect(comp);
+
+        this.startMusicLoop();
       }
       if (this.ctx && this.ctx.state === 'suspended') {
         this.ctx.resume().catch(() => {});
       }
     }
 
-    setMuted(m) {
-      this.muted = m;
-      if (this.master && this.ctx) {
-        this.master.gain.setTargetAtTime(m ? 0 : 0.42, this.ctx.currentTime, 0.02);
+    setSfxMuted(m) {
+      this.sfxMuted = m;
+      if (this.sfxGain && this.ctx) {
+        this.sfxGain.gain.setTargetAtTime(m ? 0 : 0.44, this.ctx.currentTime, 0.02);
       }
       if (m) this.stopTease();
     }
 
-    // Stake-style minimalist punchy button click
+    setMusicMuted(m) {
+      this.musicMuted = m;
+      if (this.musicGain && this.ctx) {
+        this.musicGain.gain.setTargetAtTime(m ? 0 : 0.14, this.ctx.currentTime, 0.06);
+      }
+    }
+
+    setMusicMode(isFreeSpins) {
+      this.highEnergy = isFreeSpins;
+      if (this.musicTimer) {
+        clearInterval(this.musicTimer);
+        this.musicTimer = null;
+        this.startMusicLoop();
+      }
+    }
+
+    duckMusic(duck) {
+      if (!this.musicGain || !this.ctx || this.musicMuted) return;
+      this.musicGain.gain.setTargetAtTime(duck ? 0.045 : 0.14, this.ctx.currentTime, 0.08);
+    }
+
+    startMusicLoop() {
+      if (this.musicTimer || !this.ctx) return;
+      const stepMs = this.highEnergy ? 225 : 270; // ~133 BPM FS vs ~111 BPM Base
+      const baseScale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+      const fsScale   = [293.66, 329.63, 369.99, 440.00, 493.88, 587.33, 659.25, 739.99];
+      const pattern   = [0, 2, 4, 5, 7, 5, 4, 3, 1, 3, 5, 6, 7, 6, 4, 2];
+
+      this.musicTimer = setInterval(() => {
+        if (!this.ctx || this.ctx.state !== 'running' || this.musicMuted) return;
+        const now = this.ctx.currentTime;
+        const scale = this.highEnergy ? fsScale : baseScale;
+        const idx = pattern[this.musicStep % pattern.length];
+        const freq = scale[idx];
+
+        // Dreamy celestial pluck arpeggio
+        const osc = this.ctx.createOscillator();
+        const flt = this.ctx.createBiquadFilter();
+        const g = this.ctx.createGain();
+        osc.type = this.highEnergy ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq * (this.highEnergy ? 1.5 : 1), now);
+        flt.type = 'lowpass';
+        flt.frequency.setValueAtTime(this.highEnergy ? 2400 : 1400, now);
+        g.gain.setValueAtTime(0.22, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + (this.highEnergy ? 0.22 : 0.36));
+        osc.connect(flt); flt.connect(g); g.connect(this.musicGain);
+        osc.start(now); osc.stop(now + 0.38);
+
+        // Warm cosmic pad / bass pulse on downbeats
+        if (this.musicStep % 4 === 0) {
+          const bass = this.ctx.createOscillator();
+          const bg = this.ctx.createGain();
+          bass.type = this.highEnergy ? 'sawtooth' : 'sine';
+          const bFlt = this.ctx.createBiquadFilter();
+          bFlt.type = 'lowpass';
+          bFlt.frequency.value = this.highEnergy ? 360 : 220;
+          const chordRoots = this.highEnergy ? [146.83, 123.47, 110.0, 130.81] : [130.81, 110.0, 87.31, 98.0];
+          const root = chordRoots[Math.floor(this.musicStep / 4) % chordRoots.length];
+          bass.frequency.setValueAtTime(root, now);
+          bg.gain.setValueAtTime(this.highEnergy ? 0.26 : 0.18, now);
+          bg.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+          bass.connect(bFlt); bFlt.connect(bg); bg.connect(this.musicGain);
+          bass.start(now); bass.stop(now + 1.0);
+        }
+
+        this.musicStep++;
+      }, stepMs);
+    }
+
     playClick() {
-      if (this.muted) return;
-      this.init();
-      if (!this.ctx) return;
+      if (this.sfxMuted) return;
+      this.init(); if (!this.ctx) return;
       const now = this.ctx.currentTime;
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
@@ -1970,71 +1823,53 @@
       osc.frequency.exponentialRampToValueAtTime(75, now + 0.045);
       gain.gain.setValueAtTime(0.32, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-      osc.connect(gain);
-      gain.connect(this.master);
-      osc.start(now);
-      osc.stop(now + 0.055);
+      osc.connect(gain); gain.connect(this.sfxGain);
+      osc.start(now); osc.stop(now + 0.055);
     }
 
-    // Spin launch shimmer
     playSpinStart() {
-      if (this.muted) return;
-      this.init();
-      if (!this.ctx) return;
+      if (this.sfxMuted) return;
+      this.init(); if (!this.ctx) return;
       const now = this.ctx.currentTime;
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
       osc.type = 'sine';
       osc.frequency.setValueAtTime(320, now);
-      osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
-      gain.gain.setValueAtTime(0.14, now);
+      osc.frequency.exponentialRampToValueAtTime(920, now + 0.14);
+      gain.gain.setValueAtTime(0.15, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-      osc.connect(gain);
-      gain.connect(this.master);
-      osc.start(now);
-      osc.stop(now + 0.17);
+      osc.connect(gain); gain.connect(this.sfxGain);
+      osc.start(now); osc.stop(now + 0.17);
     }
 
-    // Soft crystal bell chime on each reel column drop
     playReelDrop(col) {
-      if (this.muted) return;
-      this.init();
-      if (!this.ctx) return;
+      if (this.sfxMuted) return;
+      this.init(); if (!this.ctx) return;
       const now = this.ctx.currentTime;
-      const notes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50]; // C5 pentatonic crystal
-      const freq = notes[col % notes.length];
-
-      // Crystal overtone
+      const notes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.setValueAtTime(notes[col % notes.length], now);
       gain.gain.setValueAtTime(0.11, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-      osc.connect(gain);
-      gain.connect(this.master);
-      osc.start(now);
-      osc.stop(now + 0.17);
+      osc.connect(gain); gain.connect(this.sfxGain);
+      osc.start(now); osc.stop(now + 0.17);
 
-      // Soft velvet thud
       const thud = this.ctx.createOscillator();
       const tGain = this.ctx.createGain();
       thud.type = 'triangle';
-      thud.frequency.setValueAtTime(140 + col * 10, now);
-      thud.frequency.exponentialRampToValueAtTime(52, now + 0.06);
-      tGain.gain.setValueAtTime(0.16, now);
+      thud.frequency.setValueAtTime(145 + col * 10, now);
+      thud.frequency.exponentialRampToValueAtTime(50, now + 0.06);
+      tGain.gain.setValueAtTime(0.17, now);
       tGain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
-      thud.connect(tGain);
-      tGain.connect(this.master);
-      thud.start(now);
-      thud.stop(now + 0.07);
+      thud.connect(tGain); tGain.connect(this.sfxGain);
+      thud.start(now); thud.stop(now + 0.07);
     }
 
-    // Scatter landing harmonic bell
     playScatterLand(count) {
-      if (this.muted) return;
-      this.init();
-      if (!this.ctx) return;
+      if (this.sfxMuted) return;
+      this.init(); if (!this.ctx) return;
       const now = this.ctx.currentTime;
       const base = 587.33 * Math.pow(1.12246, Math.min(count, 6) * 2);
       [1, 1.5, 2].forEach((mult, idx) => {
@@ -2042,45 +1877,35 @@
         const gain = this.ctx.createGain();
         osc.type = idx === 0 ? 'triangle' : 'sine';
         osc.frequency.setValueAtTime(base * mult, now + idx * 0.025);
-        gain.gain.setValueAtTime(0.22 / (idx + 1), now + idx * 0.025);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
-        osc.connect(gain);
-        gain.connect(this.master);
-        osc.start(now + idx * 0.025);
-        osc.stop(now + 0.58);
+        gain.gain.setValueAtTime(0.24 / (idx + 1), now + idx * 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+        osc.connect(gain); gain.connect(this.sfxGain);
+        osc.start(now + idx * 0.025); osc.stop(now + 0.6);
       });
     }
 
-    // Rising pitch chord on consecutive tumbles (dopamine escalation)
     playTumblePop(comboStep) {
-      if (this.muted) return;
-      this.init();
-      if (!this.ctx) return;
+      if (this.sfxMuted) return;
+      this.init(); if (!this.ctx) return;
       const now = this.ctx.currentTime;
       const semitones = Math.min(comboStep - 1, 14) * 1.5;
-      const root = 392.0 * Math.pow(2, semitones / 12); // starts G4 and climbs
-      const ratios = [1, 1.25, 1.5, 1.875, 2]; // Major 9 sparkling chord
-
-      ratios.forEach((r, i) => {
+      const root = 392.0 * Math.pow(2, semitones / 12);
+      [1, 1.25, 1.5, 1.875, 2].forEach((r, i) => {
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         osc.type = i % 2 === 0 ? 'triangle' : 'sine';
-        const t0 = now + i * 0.032;
+        const t0 = now + i * 0.03;
         osc.frequency.setValueAtTime(root * r, t0);
-        gain.gain.setValueAtTime(0.18 / (1 + i * 0.25), t0);
-        gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.36);
-        osc.connect(gain);
-        gain.connect(this.master);
-        osc.start(t0);
-        osc.stop(t0 + 0.38);
+        gain.gain.setValueAtTime(0.19 / (1 + i * 0.24), t0);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.38);
+        osc.connect(gain); gain.connect(this.sfxGain);
+        osc.start(t0); osc.stop(t0 + 0.4);
       });
     }
 
-    // Multiplier orb drop shimmer + heavy bass for 50x+
     playMultiplierDrop(val) {
-      if (this.muted) return;
-      this.init();
-      if (!this.ctx) return;
+      if (this.sfxMuted) return;
+      this.init(); if (!this.ctx) return;
       const now = this.ctx.currentTime;
       const high = val >= 50;
       const arp = high ? [523, 659, 784, 1046, 1318, 1568] : [659, 880, 1174];
@@ -2088,86 +1913,68 @@
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         osc.type = 'sine';
-        const t = now + i * 0.03;
+        const t = now + i * 0.028;
         osc.frequency.setValueAtTime(f, t);
-        gain.gain.setValueAtTime(high ? 0.2 : 0.12, t);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
-        osc.connect(gain);
-        gain.connect(this.master);
-        osc.start(t);
-        osc.stop(t + 0.4);
+        gain.gain.setValueAtTime(high ? 0.22 : 0.13, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+        osc.connect(gain); gain.connect(this.sfxGain);
+        osc.start(t); osc.stop(t + 0.42);
       });
       if (high) {
         const sub = this.ctx.createOscillator();
         const sGain = this.ctx.createGain();
         sub.type = 'sine';
-        sub.frequency.setValueAtTime(115, now);
-        sub.frequency.exponentialRampToValueAtTime(36, now + 0.45);
-        sGain.gain.setValueAtTime(0.5, now);
-        sGain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
-        sub.connect(sGain);
-        sGain.connect(this.master);
-        sub.start(now);
-        sub.stop(now + 0.5);
+        sub.frequency.setValueAtTime(120, now);
+        sub.frequency.exponentialRampToValueAtTime(34, now + 0.5);
+        sGain.gain.setValueAtTime(0.55, now);
+        sGain.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
+        sub.connect(sGain); sGain.connect(this.sfxGain);
+        sub.start(now); sub.stop(now + 0.54);
       }
     }
 
-    // Multiplier projectile bass impact
     playMultiplierImpact(idx = 0) {
-      if (this.muted) return;
-      this.init();
-      if (!this.ctx) return;
+      if (this.sfxMuted) return;
+      this.init(); if (!this.ctx) return;
       const now = this.ctx.currentTime;
-
-      // Bass boom
       const sub = this.ctx.createOscillator();
       const sGain = this.ctx.createGain();
       sub.type = 'sine';
-      sub.frequency.setValueAtTime(135, now);
-      sub.frequency.exponentialRampToValueAtTime(38, now + 0.24);
-      sGain.gain.setValueAtTime(0.45, now);
-      sGain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
-      sub.connect(sGain);
-      sGain.connect(this.master);
-      sub.start(now);
-      sub.stop(now + 0.28);
+      sub.frequency.setValueAtTime(140, now);
+      sub.frequency.exponentialRampToValueAtTime(36, now + 0.26);
+      sGain.gain.setValueAtTime(0.48, now);
+      sGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      sub.connect(sGain); sGain.connect(this.sfxGain);
+      sub.start(now); sub.stop(now + 0.3);
 
-      // Crystal hit ding
       const ding = this.ctx.createOscillator();
       const dGain = this.ctx.createGain();
       ding.type = 'triangle';
-      ding.frequency.setValueAtTime(880 * Math.pow(1.08, Math.min(idx, 8)), now);
-      dGain.gain.setValueAtTime(0.24, now);
-      dGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-      ding.connect(dGain);
-      dGain.connect(this.master);
-      ding.start(now);
-      ding.stop(now + 0.32);
+      ding.frequency.setValueAtTime(880 * Math.pow(1.09, Math.min(idx, 8)), now);
+      dGain.gain.setValueAtTime(0.25, now);
+      dGain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+      ding.connect(dGain); dGain.connect(this.sfxGain);
+      ding.start(now); ding.stop(now + 0.34);
     }
 
-    // Counter ticking sound
     playTick() {
-      if (this.muted) return;
-      this.init();
-      if (!this.ctx) return;
+      if (this.sfxMuted) return;
+      this.init(); if (!this.ctx) return;
       const now = this.ctx.currentTime;
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
       osc.type = 'square';
-      osc.frequency.setValueAtTime(1320, now);
+      osc.frequency.setValueAtTime(1380, now);
       gain.gain.setValueAtTime(0.055, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.022);
-      osc.connect(gain);
-      gain.connect(this.master);
-      osc.start(now);
-      osc.stop(now + 0.025);
+      osc.connect(gain); gain.connect(this.sfxGain);
+      osc.start(now); osc.stop(now + 0.025);
     }
 
-    // Tease rising tension synth
     startTease() {
-      if (this.muted) return;
-      this.init();
-      if (!this.ctx || this.teaseNodes) return;
+      if (this.sfxMuted) return;
+      this.init(); if (!this.ctx || this.teaseNodes) return;
+      this.duckMusic(true);
       const now = this.ctx.currentTime;
       const osc = this.ctx.createOscillator();
       const lfo = this.ctx.createOscillator();
@@ -2176,34 +1983,30 @@
       const gain = this.ctx.createGain();
 
       osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(190, now);
-      osc.frequency.exponentialRampToValueAtTime(620, now + 2.4);
+      osc.frequency.setValueAtTime(185, now);
+      osc.frequency.exponentialRampToValueAtTime(660, now + 2.4);
 
       filter.type = 'bandpass';
       filter.frequency.setValueAtTime(420, now);
-      filter.frequency.exponentialRampToValueAtTime(2400, now + 2.4);
-      filter.Q.value = 3.5;
+      filter.frequency.exponentialRampToValueAtTime(2600, now + 2.4);
+      filter.Q.value = 3.8;
 
       lfo.type = 'sine';
       lfo.frequency.setValueAtTime(6, now);
-      lfo.frequency.linearRampToValueAtTime(15, now + 2.4);
+      lfo.frequency.linearRampToValueAtTime(16, now + 2.4);
       lfoGain.gain.value = 0.09;
 
       gain.gain.setValueAtTime(0.02, now);
-      gain.gain.linearRampToValueAtTime(0.22, now + 1.8);
+      gain.gain.linearRampToValueAtTime(0.24, now + 1.8);
 
-      lfo.connect(lfoGain);
-      lfoGain.connect(gain.gain);
-      osc.connect(filter);
-      filter.connect(gain);
-      gain.connect(this.master);
-
-      osc.start(now);
-      lfo.start(now);
+      lfo.connect(lfoGain); lfoGain.connect(gain.gain);
+      osc.connect(filter); filter.connect(gain); gain.connect(this.sfxGain);
+      osc.start(now); lfo.start(now);
       this.teaseNodes = { osc, lfo, gain };
     }
 
     stopTease() {
+      this.duckMusic(false);
       if (!this.teaseNodes || !this.ctx) return;
       const { osc, lfo, gain } = this.teaseNodes;
       const now = this.ctx.currentTime;
@@ -2216,31 +2019,27 @@
       this.teaseNodes = null;
     }
 
-    // Big Win / Free Spins Fanfare
-    playFanfare() {
-      if (this.muted) return;
-      this.init();
-      if (!this.ctx) return;
+    playFanfare(pitchShift = 1) {
+      if (this.sfxMuted) return;
+      this.init(); if (!this.ctx) return;
       const now = this.ctx.currentTime;
       const seq = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
       seq.forEach((f, i) => {
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         osc.type = 'triangle';
-        const t = now + i * 0.075;
-        osc.frequency.setValueAtTime(f, t);
-        gain.gain.setValueAtTime(0.22, t);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.65);
-        osc.connect(gain);
-        gain.connect(this.master);
-        osc.start(t);
-        osc.stop(t + 0.68);
+        const t = now + i * 0.07;
+        osc.frequency.setValueAtTime(f * pitchShift, t);
+        gain.gain.setValueAtTime(0.23, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.68);
+        osc.connect(gain); gain.connect(this.sfxGain);
+        osc.start(t); osc.stop(t + 0.72);
       });
     }
   }
 
   /* =========================================================================
-     3. CANVAS 2D PARTICLE, BEAM, PROJECTILE & GOLD COIN RAIN ENGINE
+     3. AAA ADDITIVE BLOOM VFX, GOD RAYS, LIGHTNING ARCS & 3D COIN FOUNTAIN
      ========================================================================= */
   class FXEngine {
     constructor(bgCanvas, fxCanvas, stageEl) {
@@ -2252,9 +2051,14 @@
       this.stars = [];
       this.particles = [];
       this.beams = [];
+      this.bolts = [];
       this.projectiles = [];
       this.coins = [];
-      this.goldRainActive = false;
+      this.godRayIntensity = 0.18;
+      this.targetGodRayIntensity = 0.18;
+      this.godRayAngle = 0;
+      this.goldFountainActive = false;
+      this.teaseColEl = null;
       this.w = 800;
       this.h = 600;
       this.resize();
@@ -2281,15 +2085,15 @@
 
     initStars() {
       this.stars = [];
-      for (let i = 0; i < 65; i++) {
+      for (let i = 0; i < 75; i++) {
         this.stars.push({
           x: Math.random() * this.w,
           y: Math.random() * this.h,
-          r: Math.random() * 1.8 + 0.5,
-          vx: (Math.random() - 0.5) * 0.14,
-          vy: -Math.random() * 0.25 - 0.05,
+          r: Math.random() * 2 + 0.6,
+          vx: (Math.random() - 0.5) * 0.18,
+          vy: -Math.random() * 0.3 - 0.06,
           phase: Math.random() * Math.PI * 2,
-          color: Math.random() > 0.7 ? '#ffd700' : (Math.random() > 0.5 ? '#ff9ee6' : '#b3f0ff')
+          color: Math.random() > 0.65 ? '#ffd700' : (Math.random() > 0.45 ? '#ff9ee6' : '#a8f4ff')
         });
       }
     }
@@ -2297,87 +2101,98 @@
     getStagePoint(el) {
       const sr = this.stageEl.getBoundingClientRect();
       const er = el.getBoundingClientRect();
-      return {
-        x: er.left - sr.left + er.width / 2,
-        y: er.top - sr.top + er.height / 2
-      };
+      return { x: er.left - sr.left + er.width / 2, y: er.top - sr.top + er.height / 2 };
     }
 
-    // Symbol explosion: colored shards, light beams, star dust & shockwave ring
+    setGodRays(intensity) { this.targetGodRayIntensity = intensity; }
+    setTeaseColumn(colEl) { this.teaseColEl = colEl; }
+    setGoldRain(active) { this.goldFountainActive = active; }
+
+    // Connect winning Pay Anywhere symbols with glowing starlight lightning arcs
+    emitClusterLightning(cellEls, color = '#ffd700') {
+      if (cellEls.length < 2) return;
+      const pts = cellEls.map((el) => this.getStagePoint(el));
+      const links = Math.min(pts.length - 1, 10);
+      for (let i = 0; i < links; i++) {
+        const a = pts[i];
+        const b = pts[(i + 1) % pts.length];
+        const segs = [];
+        const steps = 6;
+        for (let s = 0; s <= steps; s++) {
+          const t = s / steps;
+          const jitter = (s === 0 || s === steps) ? 0 : (Math.random() - 0.5) * 26;
+          segs.push({
+            x: a.x + (b.x - a.x) * t + jitter,
+            y: a.y + (b.y - a.y) * t + jitter
+          });
+        }
+        this.bolts.push({ segs, color, life: 1 });
+      }
+    }
+
+    // Additive Bloom Symbol Explosion: halo + faceted shards + starlight sparks + shockwave
     emitSymbolBurst(el, color = '#ffd700', intensity = 1) {
       const pt = this.getStagePoint(el);
-      const count = Math.round(16 * intensity);
+      const count = Math.round(20 * intensity);
       for (let i = 0; i < count; i++) {
-        const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
-        const spd = (2.2 + Math.random() * 4.5) * intensity;
+        const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const spd = (2.4 + Math.random() * 5.2) * intensity;
         this.particles.push({
           x: pt.x, y: pt.y,
           vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd - 1.2,
-          size: Math.random() * 4 + 2,
-          life: 1,
-          decay: 0.022 + Math.random() * 0.02,
-          color: i % 3 === 0 ? '#ffffff' : color,
-          shape: i % 2 === 0 ? 'star' : 'circle',
-          gravity: 0.11
-        });
-      }
-      // Expanding light ring + rays
-      this.beams.push({
-        x: pt.x, y: pt.y,
-        r: 8,
-        maxR: 48 * intensity,
-        life: 1,
-        color
-      });
-    }
-
-    // Wand cast burst from right princess area
-    emitWandSparkle(el) {
-      if (!el) return;
-      const pt = this.getStagePoint(el);
-      for (let i = 0; i < 24; i++) {
-        const ang = Math.random() * Math.PI * 2;
-        const spd = 1.5 + Math.random() * 4.8;
-        this.particles.push({
-          x: pt.x + 25, y: pt.y - 45,
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd,
+          vy: Math.sin(ang) * spd - 1.3,
           size: Math.random() * 4.5 + 2,
           life: 1,
-          decay: 0.022 + Math.random() * 0.015,
-          color: i % 2 === 0 ? '#ffd700' : '#ff66c4',
-          shape: 'star',
-          gravity: 0.03
+          decay: 0.02 + Math.random() * 0.02,
+          color: i % 3 === 0 ? '#ffffff' : color,
+          shape: i % 2 === 0 ? 'star' : 'shard',
+          rot: Math.random() * Math.PI,
+          vrot: (Math.random() - 0.5) * 0.25,
+          gravity: 0.12
         });
       }
+      this.beams.push({ x: pt.x, y: pt.y, r: 10, maxR: 58 * intensity, life: 1, color });
     }
 
-    // Launch glowing multiplier projectile along curved Bezier arc to counter
-    launchMultiplierOrb(fromEl, toEl, label, color = '#ffd700', duration = 560) {
+    // Magic Wand Sparkle Burst anchored right at the Princess's Star Wand
+    emitWandSparkle(wandEl) {
+      if (!wandEl) return;
+      const pt = this.getStagePoint(wandEl);
+      for (let i = 0; i < 32; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 1.6 + Math.random() * 5.8;
+        this.particles.push({
+          x: pt.x, y: pt.y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 0.6,
+          size: Math.random() * 5 + 2.2,
+          life: 1,
+          decay: 0.018 + Math.random() * 0.016,
+          color: i % 3 === 0 ? '#ffffff' : (i % 2 === 0 ? '#ffd700' : '#ff4ec6'),
+          shape: 'star',
+          rot: 0, vrot: 0,
+          gravity: 0.04
+        });
+      }
+      this.beams.push({ x: pt.x, y: pt.y, r: 6, maxR: 72, life: 1, color: '#ffd700' });
+    }
+
+    launchMultiplierOrb(fromEl, toEl, label, color = '#ffd700', duration = 520) {
       return new Promise((resolve) => {
         const p0 = this.getStagePoint(fromEl);
         const p2 = this.getStagePoint(toEl);
         const p1 = {
-          x: (p0.x + p2.x) / 2 + (Math.random() - 0.5) * 140,
-          y: Math.min(p0.y, p2.y) - 90 - Math.random() * 60
+          x: (p0.x + p2.x) / 2 + (Math.random() - 0.5) * 150,
+          y: Math.min(p0.y, p2.y) - 95 - Math.random() * 60
         };
         this.projectiles.push({
-          p0, p1, p2,
-          t: 0,
-          dur: duration,
-          label,
-          color,
+          p0, p1, p2, t: 0, dur: duration, label, color,
           onArrive: () => {
-            this.emitSymbolBurst(toEl, color, 1.35);
+            this.emitSymbolBurst(toEl, color, 1.55);
             resolve();
           }
         });
       });
-    }
-
-    setGoldRain(active) {
-      this.goldRainActive = active;
     }
 
     drawStar(ctx, x, y, r, color) {
@@ -2385,80 +2200,155 @@
       ctx.beginPath();
       for (let i = 0; i < 4; i++) {
         const a = (i * Math.PI) / 2;
-        ctx.lineTo(x + Math.cos(a) * r * 1.5, y + Math.sin(a) * r * 1.5);
-        ctx.lineTo(x + Math.cos(a + Math.PI / 4) * r * 0.45, y + Math.sin(a + Math.PI / 4) * r * 0.45);
+        ctx.lineTo(x + Math.cos(a) * r * 1.65, y + Math.sin(a) * r * 1.65);
+        ctx.lineTo(x + Math.cos(a + Math.PI / 4) * r * 0.42, y + Math.sin(a + Math.PI / 4) * r * 0.42);
       }
       ctx.closePath();
       ctx.fill();
     }
 
+    drawVolumetricGodRays(ctx, cx, cy, intensity) {
+      if (intensity < 0.02) return;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(this.godRayAngle);
+      ctx.globalCompositeOperation = 'lighter';
+      const rayCount = 12;
+      const radius = Math.max(this.w, this.h) * 0.95;
+      for (let i = 0; i < rayCount; i++) {
+        ctx.rotate((Math.PI * 2) / rayCount);
+        const grad = ctx.createRadialGradient(0, 0, 10, 0, 0, radius);
+        grad.addColorStop(0, `rgba(255, 232, 130, ${0.34 * intensity})`);
+        grad.addColorStop(0.45, `rgba(255, 80, 190, ${0.14 * intensity})`);
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, radius, -0.11, 0.11);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
     loop(ts) {
-      // 1. Background Ambient Starfield
+      this.godRayAngle += 0.0038;
+      this.godRayIntensity += (this.targetGodRayIntensity - this.godRayIntensity) * 0.06;
+
+      // 1. Background Atmosphere Canvas (Volumetric God Rays + Starfield)
       const bctx = this.bgCtx;
       bctx.clearRect(0, 0, this.w, this.h);
+      this.drawVolumetricGodRays(bctx, this.w * 0.48, this.h * 0.45, this.godRayIntensity);
+
       for (const s of this.stars) {
-        s.x += s.vx;
-        s.y += s.vy;
+        s.x += s.vx; s.y += s.vy;
         if (s.y < -5) { s.y = this.h + 5; s.x = Math.random() * this.w; }
         if (s.x < -5) s.x = this.w + 5;
         if (s.x > this.w + 5) s.x = -5;
-        const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(ts * 0.002 + s.phase));
-        bctx.globalAlpha = alpha;
+        bctx.globalAlpha = 0.25 + 0.6 * (0.5 + 0.5 * Math.sin(ts * 0.0024 + s.phase));
         this.drawStar(bctx, s.x, s.y, s.r, s.color);
       }
       bctx.globalAlpha = 1;
 
-      // 2. Foreground FX Layer
+      // 2. Foreground Additive VFX Canvas
       const ctx = this.fxCtx;
       ctx.clearRect(0, 0, this.w, this.h);
 
-      // Light shockwave beams
+      // Tease Column Rising Plasma Sparks
+      if (this.teaseColEl) {
+        const sr = this.stageEl.getBoundingClientRect();
+        const cr = this.teaseColEl.getBoundingClientRect();
+        for (let k = 0; k < 2; k++) {
+          const edge = Math.random() > 0.5 ? cr.left : cr.right;
+          this.particles.push({
+            x: edge - sr.left + (Math.random() - 0.5) * 8,
+            y: cr.bottom - sr.top - Math.random() * cr.height * 0.3,
+            vx: (Math.random() - 0.5) * 1.4,
+            vy: -3.2 - Math.random() * 3.8,
+            size: 2.5 + Math.random() * 2.5,
+            life: 1,
+            decay: 0.032,
+            color: Math.random() > 0.4 ? '#ffd700' : '#ff3cac',
+            shape: 'star',
+            rot: 0, vrot: 0,
+            gravity: -0.02
+          });
+        }
+      }
+
+      // Additive Blending Pass for Bloom, Shockwaves, Lightning & Comets
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+
+      // Shockwaves & Bloom Halos
       for (let i = this.beams.length - 1; i >= 0; i--) {
         const b = this.beams[i];
-        b.r += (b.maxR - b.r) * 0.22;
-        b.life -= 0.055;
+        b.r += (b.maxR - b.r) * 0.2;
+        b.life -= 0.05;
         if (b.life <= 0) { this.beams.splice(i, 1); continue; }
-        ctx.save();
-        ctx.globalAlpha = b.life * 0.75;
-        ctx.strokeStyle = b.color;
-        ctx.lineWidth = 3 * b.life;
+        const grad = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r * 1.15);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${b.life * 0.5})`);
+        grad.addColorStop(0.45, b.color);
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.globalAlpha = b.life * 0.65;
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r * 1.15, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.globalAlpha = b.life * 0.85;
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2.8 * b.life;
         ctx.beginPath();
         ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
         ctx.stroke();
-        // Light rays
-        for (let k = 0; k < 6; k++) {
-          const a = (k * Math.PI) / 3 + b.life;
-          ctx.beginPath();
-          ctx.moveTo(b.x + Math.cos(a) * b.r * 0.4, b.y + Math.sin(a) * b.r * 0.4);
-          ctx.lineTo(b.x + Math.cos(a) * b.r * 1.25, b.y + Math.sin(a) * b.r * 1.25);
-          ctx.stroke();
-        }
-        ctx.restore();
       }
 
-      // Particles
+      // Starlight Lightning Bolts connecting Winning Clusters
+      for (let i = this.bolts.length - 1; i >= 0; i--) {
+        const bl = this.bolts[i];
+        bl.life -= 0.065;
+        if (bl.life <= 0) { this.bolts.splice(i, 1); continue; }
+        ctx.globalAlpha = bl.life;
+        ctx.strokeStyle = bl.color;
+        ctx.lineWidth = 6 * bl.life;
+        ctx.beginPath();
+        bl.segs.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+        ctx.stroke();
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2.2 * bl.life;
+        ctx.stroke();
+      }
+
+      // Glowing Particles & Crystal Shards
       for (let i = this.particles.length - 1; i >= 0; i--) {
         const p = this.particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += p.gravity;
-        p.vx *= 0.985;
+        p.x += p.vx; p.y += p.vy;
+        p.vy += p.gravity; p.vx *= 0.985;
+        p.rot += p.vrot;
         p.life -= p.decay;
         if (p.life <= 0) { this.particles.splice(i, 1); continue; }
-        ctx.save();
         ctx.globalAlpha = Math.max(0, p.life);
         if (p.shape === 'star') {
           this.drawStar(ctx, p.x, p.y, p.size, p.color);
         } else {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
           ctx.fillStyle = p.color;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.moveTo(0, -p.size * 1.3);
+          ctx.lineTo(p.size * 0.9, 0);
+          ctx.lineTo(0, p.size * 1.3);
+          ctx.lineTo(-p.size * 0.9, 0);
+          ctx.closePath();
           ctx.fill();
+          ctx.restore();
         }
-        ctx.restore();
       }
 
-      // Flying Multiplier Projectiles
+      // Flying Multiplier Energy Comets
       for (let i = this.projectiles.length - 1; i >= 0; i--) {
         const pr = this.projectiles[i];
         pr.t += 16.6 / pr.dur;
@@ -2468,81 +2358,90 @@
         const x = u * u * pr.p0.x + 2 * u * ease * pr.p1.x + ease * ease * pr.p2.x;
         const y = u * u * pr.p0.y + 2 * u * ease * pr.p1.y + ease * ease * pr.p2.y;
 
-        // Spawn glowing comet trail
-        this.particles.push({
-          x, y,
-          vx: (Math.random() - 0.5) * 1.4,
-          vy: (Math.random() - 0.5) * 1.4,
-          size: 3.5 + Math.random() * 2.5,
-          life: 0.9,
-          decay: 0.06,
-          color: pr.color,
-          shape: 'star',
-          gravity: 0
-        });
+        for (let k = 0; k < 2; k++) {
+          this.particles.push({
+            x: x + (Math.random() - 0.5) * 8,
+            y: y + (Math.random() - 0.5) * 8,
+            vx: (Math.random() - 0.5) * 1.6,
+            vy: (Math.random() - 0.5) * 1.6,
+            size: 3.5 + Math.random() * 3,
+            life: 0.95,
+            decay: 0.055,
+            color: k === 0 ? pr.color : '#ffffff',
+            shape: 'star', rot: 0, vrot: 0, gravity: 0
+          });
+        }
 
-        ctx.save();
-        ctx.shadowColor = pr.color;
-        ctx.shadowBlur = 18;
-        ctx.fillStyle = '#ffffff';
+        const halo = ctx.createRadialGradient(x, y, 2, x, y, 28);
+        halo.addColorStop(0, '#ffffff');
+        halo.addColorStop(0.35, pr.color);
+        halo.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = halo;
         ctx.beginPath();
-        ctx.arc(x, y, 13, 0, Math.PI * 2);
+        ctx.arc(x, y, 28, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = pr.color;
-        ctx.beginPath();
-        ctx.arc(x, y, 10, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.font = '900 13px Inter, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
+
+        ctx.font = '900 15px Inter, sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillStyle = '#ffffff';
-        ctx.fillText(pr.label, x, y - 20);
-        ctx.restore();
+        ctx.fillText(pr.label, x, y - 24);
 
         if (t >= 1) {
           this.projectiles.splice(i, 1);
           pr.onArrive();
         }
       }
+      ctx.restore();
 
-      // Gold Coin Rain (Big / Mega / Sensational Win)
-      if (this.goldRainActive && this.coins.length < 75) {
-        for (let k = 0; k < 2; k++) {
+      // 3D Perspective Gold Coin Fountain (Normal Blend for Metallic Solidity)
+      if (this.goldFountainActive && this.coins.length < 95) {
+        for (let k = 0; k < 3; k++) {
+          const fromCenter = Math.random() > 0.35;
           this.coins.push({
-            x: Math.random() * this.w,
-            y: -20,
-            vx: (Math.random() - 0.5) * 3.5,
-            vy: 3.5 + Math.random() * 4.5,
-            r: 9 + Math.random() * 6,
+            x: fromCenter ? (this.w * 0.5 + (Math.random() - 0.5) * 160) : Math.random() * this.w,
+            y: fromCenter ? (this.h + 10) : -20,
+            vx: fromCenter ? (Math.random() - 0.5) * 11 : (Math.random() - 0.5) * 3.5,
+            vy: fromCenter ? -(11.5 + Math.random() * 7) : (3.5 + Math.random() * 4.5),
+            r: 10 + Math.random() * 7,
             spin: Math.random() * Math.PI * 2,
-            spinSpeed: 0.12 + Math.random() * 0.14
+            spinSpeed: 0.14 + Math.random() * 0.16,
+            tilt: (Math.random() - 0.5) * 0.5
           });
         }
       }
 
       for (let i = this.coins.length - 1; i >= 0; i--) {
         const c = this.coins[i];
-        c.x += c.vx;
-        c.y += c.vy;
-        c.vy += 0.12;
+        c.x += c.vx; c.y += c.vy;
+        c.vy += 0.28; // crisp gravity arc
         c.spin += c.spinSpeed;
-        if (c.y > this.h + 30) { this.coins.splice(i, 1); continue; }
+        if (c.y > this.h + 50 && c.vy > 0) { this.coins.splice(i, 1); continue; }
+        const sx = Math.cos(c.spin);
         ctx.save();
         ctx.translate(c.x, c.y);
-        const sx = Math.cos(c.spin);
+        ctx.rotate(c.tilt);
+        // Metallic edge thickness
+        ctx.fillStyle = '#b86800';
+        ctx.beginPath();
+        ctx.ellipse(2.5 * Math.sign(sx), 0, Math.max(2, Math.abs(sx) * c.r), c.r, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Coin face
         ctx.scale(sx, 1);
-        ctx.fillStyle = '#ffd700';
-        ctx.strokeStyle = '#ff9100';
-        ctx.lineWidth = 2;
+        const cg = ctx.createLinearGradient(-c.r, -c.r, c.r, c.r);
+        cg.addColorStop(0, '#fff7b0');
+        cg.addColorStop(0.5, '#ffd700');
+        cg.addColorStop(1, '#e68a00');
+        ctx.fillStyle = cg;
+        ctx.strokeStyle = '#fff0a6';
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
         ctx.arc(0, 0, c.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = '#fff5b8';
-        ctx.font = `900 ${Math.round(c.r)}px sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('$', 0, 1);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#9e5200';
+        ctx.font = `900 ${Math.round(c.r * 1.05)}px sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('★', 0, 1);
         ctx.restore();
       }
 
@@ -2580,6 +2479,7 @@
     gameStage: document.getElementById('gameStage'),
     bgCanvas: document.getElementById('bgCanvas'),
     fxCanvas: document.getElementById('fxCanvas'),
+    impactFlash: document.getElementById('impactFlash'),
     reelGrid: document.getElementById('reelGrid'),
     hudStatusText: document.getElementById('hudStatusText'),
     hudWinCalc: document.getElementById('hudWinCalc'),
@@ -2593,6 +2493,7 @@
     tumbleToastMain: document.getElementById('tumbleToastMain'),
     tumbleToastSub: document.getElementById('tumbleToastSub'),
     characterStage: document.getElementById('characterStage'),
+    wandTipFlare: document.getElementById('wandTipFlare'),
     princessCallout: document.getElementById('princessCallout'),
     multCollector: document.getElementById('multCollector'),
     multCollectorLabel: document.getElementById('multCollectorLabel'),
@@ -2606,6 +2507,7 @@
     fsModalBtn: document.getElementById('fsModalBtn'),
     turboBtn: document.getElementById('turboBtn'),
     soundBtn: document.getElementById('soundBtn'),
+    musicBtn: document.getElementById('musicBtn'),
     paytableBtn: document.getElementById('paytableBtn'),
     historyStrip: document.getElementById('historyStrip'),
     paytableModal: document.getElementById('paytableModal'),
@@ -2625,7 +2527,7 @@
     baseBet: 2.00,
     anteBet: false,
     turbo: false,
-    mode: 'manual', // 'manual' | 'auto'
+    mode: 'manual',
     autoSelected: 10,
     autoRemaining: 0,
     autoRunning: false,
@@ -2634,8 +2536,8 @@
     fsRemaining: 0,
     fsTotalWin: 0,
     globalMult: 0,
-    grid: [], // grid[col][row] = { type, mult? }
-    cellEls: [], // cellEls[col][row]
+    grid: [],
+    cellEls: [],
     colEls: [],
     skipBigWin: false,
     history: []
@@ -2646,7 +2548,6 @@
   const getEffectiveBet = () => +(state.baseBet * (state.anteBet ? 1.25 : 1)).toFixed(2);
   const speedScale = () => (state.turbo ? 0.48 : 1);
 
-  /* --- Weighted RNG Helpers --- */
   const TOTAL_REG_WEIGHT = REGULAR_IDS.reduce((a, id) => a + SYMBOLS[id].weight, 0);
   const TOTAL_MULT_WEIGHT = MULT_TABLE.reduce((a, m) => a + m.w, 0);
 
@@ -2669,22 +2570,17 @@
   }
 
   function generateCellSymbol(allowScatter = true, allowMult = true) {
-    // Scatter chance (doubled with Ante Bet)
     if (allowScatter) {
       const scatterChance = state.inFreeSpins ? 0.017 : (state.anteBet ? 0.044 : 0.022);
       if (Math.random() < scatterChance) return { type: 'SCATTER' };
     }
-    // Multiplier orb chance (richer in Free Spins)
     if (allowMult) {
-      const multChance = state.inFreeSpins ? 0.045 : 0.024;
-      if (Math.random() < multChance) {
-        return { type: 'MULT', mult: pickMultiplierValue() };
-      }
+      const multChance = state.inFreeSpins ? 0.048 : 0.025;
+      if (Math.random() < multChance) return { type: 'MULT', mult: pickMultiplierValue() };
     }
     return pickRegularSymbol();
   }
 
-  /* --- Build 6x5 Grid DOM --- */
   function buildBoardDOM() {
     dom.reelGrid.innerHTML = '';
     state.colEls = [];
@@ -2718,12 +2614,15 @@
     if (sym.type === 'MULT') {
       node.classList.add('mult-orb');
       if (sym.mult >= 50) node.classList.add('legendary');
+      else if (sym.mult >= 25) node.classList.add('epic');
       node.innerHTML = createMultiplierSVG(sym.mult) + `<span class="mult-label">${sym.mult}×</span>`;
     } else if (sym.type === 'SCATTER') {
-      node.classList.add('scatter-glow');
-      node.innerHTML = SYMBOLS.SCATTER.svg + `<span class="scatter-tag">SCATTER</span>`;
+      node.classList.add('scatter-glow', 'premium-art');
+      node.innerHTML = renderSymbolMarkup(SYMBOLS.SCATTER) + `<span class="scatter-tag">SCATTER</span>`;
     } else {
-      node.innerHTML = SYMBOLS[sym.type].svg;
+      const def = SYMBOLS[sym.type];
+      if (def.premium) node.classList.add('premium-art');
+      node.innerHTML = renderSymbolMarkup(def);
     }
 
     if (dropFromPx !== 0) {
@@ -2741,7 +2640,6 @@
     cellEl.appendChild(createSymbolElement(sym, animate ? dropFrom : 0, dropDur));
   }
 
-  /* --- UI & HUD Helpers --- */
   function updateUI() {
     dom.balance.textContent = fmtMoney(state.balance);
     const eff = getEffectiveBet();
@@ -2754,7 +2652,6 @@
     dom.betDoubleBtn.disabled = locked;
     dom.anteToggle.disabled = locked;
     dom.buyBonusBtn.disabled = locked || state.anteBet || state.balance < state.baseBet * 100;
-
     dom.anteCard.classList.toggle('active', state.anteBet);
 
     if (state.autoRunning) {
@@ -2779,9 +2676,7 @@
     dom.fsRemainingVal.textContent = state.fsRemaining;
     dom.globalMultVal.textContent = `${state.globalMult}×`;
     dom.multCollectorLabel.textContent = state.inFreeSpins ? 'GLOBAL ÇARPAN' : 'SPİN ÇARPANI';
-    if (state.inFreeSpins) {
-      dom.multCollectorVal.textContent = `${state.globalMult}×`;
-    }
+    if (state.inFreeSpins) dom.multCollectorVal.textContent = `${state.globalMult}×`;
   }
 
   function setStatusMessage(msg) {
@@ -2809,12 +2704,18 @@
     setTimeout(() => el.classList.remove('pulse'), 240);
   }
 
-  function triggerShake(heavy = false) {
-    const cls = heavy ? 'shaking-heavy' : 'shaking';
-    dom.gameStage.classList.remove('shaking', 'shaking-heavy');
+  function triggerImpactFlash() {
+    dom.impactFlash.classList.remove('flash-go');
+    void dom.impactFlash.offsetWidth;
+    dom.impactFlash.classList.add('flash-go');
+  }
+
+  function triggerShake(heavy = false, punchOnly = false) {
+    const cls = punchOnly ? 'camera-punch' : (heavy ? 'shaking-heavy' : 'shaking');
+    dom.gameStage.classList.remove('shaking', 'shaking-heavy', 'camera-punch');
     void dom.gameStage.offsetWidth;
     dom.gameStage.classList.add(cls);
-    setTimeout(() => dom.gameStage.classList.remove(cls), 650);
+    setTimeout(() => dom.gameStage.classList.remove(cls), 660);
   }
 
   let calloutTimer = null;
@@ -2822,18 +2723,14 @@
     dom.characterStage.classList.remove('casting', 'excited');
     void dom.characterStage.offsetWidth;
     if (mood) dom.characterStage.classList.add(mood);
-    if (mood === 'casting' || mood === 'excited') {
-      fx.emitWandSparkle(dom.characterStage);
-    }
+    if (mood === 'casting' || mood === 'excited') fx.emitWandSparkle(dom.wandTipFlare);
     if (text) {
       dom.princessCallout.textContent = text;
       dom.princessCallout.classList.add('show');
       clearTimeout(calloutTimer);
-      calloutTimer = setTimeout(() => dom.princessCallout.classList.remove('show'), 1400);
+      calloutTimer = setTimeout(() => dom.princessCallout.classList.remove('show'), 1450);
     }
-    if (mood === 'casting') {
-      setTimeout(() => dom.characterStage.classList.remove('casting'), 700);
-    }
+    if (mood === 'casting') setTimeout(() => dom.characterStage.classList.remove('casting'), 720);
   }
 
   function showTumbleToast(amount, combo) {
@@ -2854,14 +2751,14 @@
     }).join('');
   }
 
-  /* --- Count-up Number Animation with Ticking Sound --- */
-  async function animateCounter(el, fromVal, toVal, durationMs, checkSkip = false) {
+  async function animateCounter(el, fromVal, toVal, durationMs, checkSkip = false, onProgress = null) {
     const start = performance.now();
     let lastTick = 0;
     return new Promise((resolve) => {
       function step(now) {
         if (checkSkip && state.skipBigWin) {
           el.textContent = `$${fmtMoney(toVal)}`;
+          if (onProgress) onProgress(toVal);
           resolve();
           return;
         }
@@ -2869,7 +2766,8 @@
         const eased = 1 - Math.pow(1 - p, 3);
         const cur = fromVal + (toVal - fromVal) * eased;
         el.textContent = `$${fmtMoney(cur)}`;
-        if (now - lastTick > 65 && p < 0.98) {
+        if (onProgress) onProgress(cur);
+        if (now - lastTick > 60 && p < 0.98) {
           sound.playTick();
           lastTick = now;
         }
@@ -2880,33 +2778,55 @@
     });
   }
 
-  /* --- Big / Mega / Sensational Win Celebration --- */
+  /* --- Progressive Pragmatic-Style Big → Mega → Super → Sensational Win --- */
   async function showBigWinCelebration(amount) {
-    const ratio = amount / state.baseBet;
-    let tier = 'BIG WIN';
-    let heavy = false;
-    if (ratio >= 75) { tier = 'SENSATIONAL WIN!'; heavy = true; }
-    else if (ratio >= 35) { tier = 'MEGA WIN!'; heavy = true; }
-
     state.skipBigWin = false;
-    dom.bigWinTier.textContent = tier;
+    let currentTierIdx = -1;
+    const tiers = [
+      { min: 0,   label: 'BIG WIN',          cls: '' },
+      { min: 35,  label: 'MEGA WIN!',        cls: 'tier-mega' },
+      { min: 75,  label: 'SUPER WIN!!',      cls: 'tier-super' },
+      { min: 120, label: 'SENSATIONAL WIN!', cls: 'tier-sensational' }
+    ];
+
+    const applyTier = (idx) => {
+      if (idx === currentTierIdx) return;
+      currentTierIdx = idx;
+      const t = tiers[idx];
+      dom.bigWinTier.textContent = t.label;
+      dom.bigWinTier.className = `bigwin-tier ${t.cls} tier-pop`;
+      triggerImpactFlash();
+      triggerShake(idx >= 1);
+      sound.playFanfare(1 + idx * 0.12);
+      princessReact('excited', t.label);
+    };
+
     dom.bigWinAmount.textContent = '$0.00';
     dom.bigWinOverlay.classList.add('show');
-    princessReact('excited', tier);
-    triggerShake(heavy);
+    fx.setGodRays(1.0);
     fx.setGoldRain(true);
-    sound.playFanfare();
+    sound.duckMusic(true);
+    applyTier(0);
 
-    const dur = Math.min(3400, 1400 + ratio * 18) * (state.turbo ? 0.6 : 1);
-    await animateCounter(dom.bigWinAmount, 0, amount, dur, true);
+    const ratio = amount / state.baseBet;
+    const dur = Math.min(4200, 1600 + ratio * 20) * (state.turbo ? 0.58 : 1);
+    await animateCounter(dom.bigWinAmount, 0, amount, dur, true, (curVal) => {
+      const curRatio = curVal / state.baseBet;
+      let idx = 0;
+      if (curRatio >= 120) idx = 3;
+      else if (curRatio >= 75) idx = 2;
+      else if (curRatio >= 35) idx = 1;
+      if (idx > currentTierIdx) applyTier(idx);
+    });
 
-    if (!state.skipBigWin) await sleep(state.turbo ? 550 : 1200);
+    if (!state.skipBigWin) await sleep(state.turbo ? 550 : 1250);
     fx.setGoldRain(false);
+    fx.setGodRays(state.inFreeSpins ? 0.45 : 0.18);
+    sound.duckMusic(false);
     dom.bigWinOverlay.classList.remove('show');
     dom.characterStage.classList.remove('excited');
   }
 
-  /* --- Free Spins Modal Prompt --- */
   function showFSModal(title, desc, btnText) {
     return new Promise((resolve) => {
       dom.fsModalTitle.textContent = title;
@@ -2941,18 +2861,12 @@
     sound.init();
     sound.playSpinStart();
 
-    if (spinCost > 0) {
-      state.balance = +(state.balance - spinCost).toFixed(2);
-    }
-    if (isFree) {
-      state.fsRemaining = Math.max(0, state.fsRemaining - 1);
-    } else {
-      dom.multCollectorVal.textContent = '0×';
-    }
+    if (spinCost > 0) state.balance = +(state.balance - spinCost).toFixed(2);
+    if (isFree) state.fsRemaining = Math.max(0, state.fsRemaining - 1);
+    else dom.multCollectorVal.textContent = '0×';
     updateUI();
     setStatusMessage(isFree ? `FREE SPIN OYNANIYOR... (${state.fsRemaining} KALDI)` : 'BOL ŞANS!');
 
-    // Pre-generate 6x5 outcome grid
     const nextGrid = Array.from({ length: COLS }, () => Array(ROWS));
     for (let c = 0; c < COLS; c++) {
       let colHasScatter = false;
@@ -2963,7 +2877,6 @@
       }
     }
 
-    // Buy Bonus guarantees 4 (or occasionally 5) Scatters across distinct columns
     if (forceBuyBonus) {
       const targetScatters = Math.random() < 0.14 ? 5 : 4;
       const cols = [0, 1, 2, 3, 4, 5].sort(() => Math.random() - 0.5).slice(0, targetScatters);
@@ -2971,35 +2884,31 @@
         for (let r = 0; r < ROWS; r++) {
           if (nextGrid[c][r].type === 'SCATTER') nextGrid[c][r] = pickRegularSymbol();
         }
-        const rr = Math.floor(Math.random() * ROWS);
-        nextGrid[c][rr] = { type: 'SCATTER' };
+        nextGrid[c][Math.floor(Math.random() * ROWS)] = { type: 'SCATTER' };
       }
     }
 
-    // Clear current board slightly before drop
     for (let c = 0; c < COLS; c++) {
-      for (let r = 0; r < ROWS; r++) {
-        state.cellEls[c][r].innerHTML = '';
-      }
+      for (let r = 0; r < ROWS; r++) state.cellEls[c][r].innerHTML = '';
     }
 
-    // Drop Column by Column with Tease Detection
     let landedScatters = 0;
     let teasing = false;
     let highMultLanded = 0;
 
     for (let c = 0; c < COLS; c++) {
-      // If 3 scatters already landed before last columns -> activate Tease Mode!
       if (!isFree && landedScatters >= 3 && !teasing) {
         teasing = true;
         sound.startTease();
+        fx.setGodRays(0.65);
         princessReact('excited', 'BİR SCATTER DAHA!');
         setStatusMessage('✨ GERİLİM! 4. SCATTER ARANIYOR...');
       }
 
       if (teasing) {
         state.colEls[c].classList.add('teasing');
-        await sleep(Math.round(620 * (state.turbo ? 0.65 : 1)));
+        fx.setTeaseColumn(state.colEls[c]);
+        await sleep(Math.round(640 * (state.turbo ? 0.65 : 1)));
       }
 
       const dropDur = teasing ? 560 : Math.round(330 * speedScale());
@@ -3010,15 +2919,16 @@
 
       sound.playReelDrop(c);
 
-      // Check special symbols in this column
       let colScat = false;
       for (let r = 0; r < ROWS; r++) {
         const s = nextGrid[c][r];
         if (s.type === 'SCATTER') {
           landedScatters++;
           colScat = true;
+          fx.emitSymbolBurst(state.cellEls[c][r], '#ff3cac', 1.15);
         } else if (s.type === 'MULT') {
           sound.playMultiplierDrop(s.mult);
+          fx.emitSymbolBurst(state.cellEls[c][r], s.mult >= 50 ? '#ffd700' : '#00e5ff', s.mult >= 50 ? 1.5 : 0.9);
           if (s.mult > highMultLanded) highMultLanded = s.mult;
         }
       }
@@ -3030,17 +2940,22 @@
 
     if (teasing) {
       sound.stopTease();
+      fx.setTeaseColumn(null);
+      fx.setGodRays(isFree ? 0.45 : 0.18);
       dom.characterStage.classList.remove('excited');
     }
 
-    // Hit-stop & Shake if a massive multiplier (50x+) dropped!
+    // Hit-stop + Chromatic Flash + Heavy Shake on 50x+ Multiplier Drops
     if (highMultLanded >= 50) {
+      triggerImpactFlash();
       triggerShake(highMultLanded >= 100);
+      fx.setGodRays(0.85);
       princessReact('casting', `${highMultLanded}× ÇARPAN!!`);
-      await sleep(110); // crisp hit-stop feel
+      await sleep(120);
+      fx.setGodRays(isFree ? 0.45 : 0.18);
     }
 
-    await sleep(Math.round(180 * speedScale()));
+    await sleep(Math.round(170 * speedScale()));
 
     // === TUMBLE (CASCADE) LOOP ===
     let tumbleBaseWin = 0;
@@ -3051,9 +2966,7 @@
       for (let c = 0; c < COLS; c++) {
         for (let r = 0; r < ROWS; r++) {
           const s = state.grid[c][r];
-          if (s && REGULAR_IDS.includes(s.type)) {
-            counts[s.type] = (counts[s.type] || 0) + 1;
-          }
+          if (s && REGULAR_IDS.includes(s.type)) counts[s.type] = (counts[s.type] || 0) + 1;
         }
       }
 
@@ -3071,14 +2984,23 @@
         stepWin += state.baseBet * mult;
       }
 
+      const clusterElsByType = {};
       for (let c = 0; c < COLS; c++) {
         for (let r = 0; r < ROWS; r++) {
-          if (state.grid[c][r] && winners.includes(state.grid[c][r].type)) {
-            winPositions.push({ c, r, color: SYMBOLS[state.grid[c][r].type].color });
+          const s = state.grid[c][r];
+          if (s && winners.includes(s.type)) {
+            winPositions.push({ c, r, color: SYMBOLS[s.type].color });
+            if (!clusterElsByType[s.type]) clusterElsByType[s.type] = [];
+            clusterElsByType[s.type].push(state.cellEls[c][r]);
             const node = state.cellEls[c][r].querySelector('.symbol-node');
             if (node) node.classList.add('winning');
           }
         }
+      }
+
+      // Starlight Lightning Arcs linking winning symbols!
+      for (const id of Object.keys(clusterElsByType)) {
+        fx.emitClusterLightning(clusterElsByType[id], SYMBOLS[id].color);
       }
 
       tumbleBaseWin = +(tumbleBaseWin + stepWin).toFixed(2);
@@ -3086,41 +3008,38 @@
       showHudWin(tumbleBaseWin, isFree && state.globalMult > 0 ? state.globalMult : 0);
       showTumbleToast(stepWin, comboStep);
       princessReact('casting', comboStep >= 3 ? `KOMBO ×${comboStep}!` : 'STARLIGHT!');
+      if (stepWin >= state.baseBet * 8) {
+        triggerImpactFlash();
+        triggerShake(false);
+      } else if (comboStep >= 3) {
+        triggerShake(false, true);
+      }
 
-      if (stepWin >= state.baseBet * 8) triggerShake(false);
+      await sleep(Math.round(470 * speedScale()));
 
-      await sleep(Math.round(480 * speedScale()));
-
-      // Explode winning symbols & spawn Canvas particles
       for (const pos of winPositions) {
         const cellEl = state.cellEls[pos.c][pos.r];
         const node = cellEl.querySelector('.symbol-node');
-        if (node) {
-          node.classList.remove('winning');
-          node.classList.add('exploding');
-        }
-        fx.emitSymbolBurst(cellEl, pos.color, comboStep >= 3 ? 1.25 : 1);
+        if (node) { node.classList.remove('winning'); node.classList.add('exploding'); }
+        fx.emitSymbolBurst(cellEl, pos.color, comboStep >= 3 ? 1.35 : 1.05);
       }
 
-      await sleep(Math.round(250 * speedScale()));
+      await sleep(Math.round(240 * speedScale()));
 
-      // Collapse columns downward and drop new symbols from top
       let newHighMult = 0;
       for (let c = 0; c < COLS; c++) {
         const survivors = [];
         for (let r = ROWS - 1; r >= 0; r--) {
-          const isWin = winPositions.some((p) => p.c === c && p.r === r);
-          if (!isWin) survivors.push({ sym: state.grid[c][r], oldRow: r });
+          if (!winPositions.some((p) => p.c === c && p.r === r)) {
+            survivors.push({ sym: state.grid[c][r], oldRow: r });
+          }
         }
-
         const missing = ROWS - survivors.length;
         if (missing === 0) continue;
 
         let colHasScat = survivors.some((x) => x.sym.type === 'SCATTER');
         const newCol = [];
-        for (let i = 0; i < survivors.length; i++) {
-          newCol.unshift(survivors[i]);
-        }
+        for (let i = 0; i < survivors.length; i++) newCol.unshift(survivors[i]);
         for (let m = 0; m < missing; m++) {
           const fresh = generateCellSymbol(!colHasScat, true);
           if (fresh.type === 'SCATTER') colHasScat = true;
@@ -3135,22 +3054,21 @@
           const item = newCol[r];
           state.grid[c][r] = item.sym;
           const distRows = r - item.oldRow;
-          if (distRows > 0) {
-            renderCell(c, r, item.sym, true, -distRows * 74, Math.round(320 * speedScale()));
-          }
+          if (distRows > 0) renderCell(c, r, item.sym, true, -distRows * 76, Math.round(320 * speedScale()));
         }
       }
 
       if (newHighMult >= 50) {
+        triggerImpactFlash();
         triggerShake(newHighMult >= 100);
         princessReact('casting', `${newHighMult}× GELDİ!`);
-        await sleep(95);
+        await sleep(105);
       }
 
-      await sleep(Math.round(370 * speedScale()));
+      await sleep(Math.round(360 * speedScale()));
     }
 
-    // === MULTIPLIER ORB COLLECTION & FLYING PROJECTILES ===
+    // === MULTIPLIER ORB COMET PROJECTILES ===
     const multOrbs = [];
     for (let c = 0; c < COLS; c++) {
       for (let r = 0; r < ROWS; r++) {
@@ -3164,42 +3082,41 @@
     let appliedMult = 1;
 
     if (isFree) {
-      // In Free Spins: every multiplier orb flies into Global Multiplier pool!
       if (multOrbs.length > 0) {
         princessReact('casting', 'ÇARPAN HAVUZU!');
         for (let i = 0; i < multOrbs.length; i++) {
           const orb = multOrbs[i];
           const color = orb.val >= 100 ? '#ffd700' : (orb.val >= 25 ? '#ff3cac' : '#00e5ff');
-          await fx.launchMultiplierOrb(orb.el, dom.multCollector, `+${orb.val}×`, color, Math.round(480 * speedScale()));
+          await fx.launchMultiplierOrb(orb.el, dom.multCollector, `+${orb.val}×`, color, Math.round(460 * speedScale()));
           state.globalMult += orb.val;
           sound.playMultiplierImpact(i);
           dom.globalMultVal.textContent = `${state.globalMult}×`;
           dom.multCollectorVal.textContent = `${state.globalMult}×`;
           pulseElement(dom.globalMultBadge);
           pulseElement(dom.multCollector);
-          if (orb.val >= 50) triggerShake(false);
+          if (orb.val >= 50) { triggerImpactFlash(); triggerShake(false); }
         }
       }
-      // Apply Global Multiplier to any win in Free Spins
       if (tumbleBaseWin > 0 && state.globalMult > 0) {
         appliedMult = state.globalMult;
         showHudWin(tumbleBaseWin, appliedMult);
-        await fx.launchMultiplierOrb(dom.multCollector, dom.hudWinAmount, `×${appliedMult}`, '#ffd700', Math.round(460 * speedScale()));
+        await fx.launchMultiplierOrb(dom.multCollector, dom.hudWinAmount, `×${appliedMult}`, '#ffd700', Math.round(440 * speedScale()));
         sound.playMultiplierImpact(3);
+        triggerImpactFlash();
+        triggerShake(appliedMult >= 25, appliedMult < 25);
         finalSpinWin = +(tumbleBaseWin * appliedMult).toFixed(2);
         pulseElement(dom.hudWinAmount);
         pulseElement(dom.hudMultInline);
         await animateCounter(dom.hudWinAmount, tumbleBaseWin, finalSpinWin, Math.round(520 * speedScale()));
       }
     } else {
-      // Base Game: sum multipliers on screen if there was a win
       if (tumbleBaseWin > 0 && multOrbs.length > 0) {
         let spinMultSum = 0;
         princessReact('casting', 'ÇARPAN ZAMANI!');
         for (let i = 0; i < multOrbs.length; i++) {
           const orb = multOrbs[i];
           const color = orb.val >= 100 ? '#ffd700' : (orb.val >= 25 ? '#ff3cac' : '#00e701');
-          await fx.launchMultiplierOrb(orb.el, dom.multCollector, `+${orb.val}×`, color, Math.round(460 * speedScale()));
+          await fx.launchMultiplierOrb(orb.el, dom.multCollector, `+${orb.val}×`, color, Math.round(440 * speedScale()));
           spinMultSum += orb.val;
           sound.playMultiplierImpact(i);
           dom.multCollectorVal.textContent = `${spinMultSum}×`;
@@ -3208,8 +3125,9 @@
           pulseElement(dom.hudMultInline);
         }
         appliedMult = spinMultSum;
-        await fx.launchMultiplierOrb(dom.multCollector, dom.hudWinAmount, `×${spinMultSum}`, '#ffd700', Math.round(460 * speedScale()));
+        await fx.launchMultiplierOrb(dom.multCollector, dom.hudWinAmount, `×${spinMultSum}`, '#ffd700', Math.round(440 * speedScale()));
         sound.playMultiplierImpact(4);
+        triggerImpactFlash();
         finalSpinWin = +(tumbleBaseWin * spinMultSum).toFixed(2);
         pulseElement(dom.hudWinAmount);
         triggerShake(spinMultSum >= 25);
@@ -3217,7 +3135,7 @@
       }
     }
 
-    // === CHECK SCATTERS (TRIGGER OR RETRIGGER FREE SPINS) ===
+    // === SCATTER BONUS CHECK ===
     let finalScatters = 0;
     for (let c = 0; c < COLS; c++) {
       for (let r = 0; r < ROWS; r++) {
@@ -3232,7 +3150,6 @@
       finalSpinWin = +(finalSpinWin + scatterWin).toFixed(2);
     }
 
-    // Credit Balance
     if (finalSpinWin > 0) {
       state.balance = +(state.balance + finalSpinWin).toFixed(2);
       dom.lastWin.textContent = `$${fmtMoney(finalSpinWin)}`;
@@ -3241,18 +3158,16 @@
     updateUI();
     addHistory(finalSpinWin, appliedMult);
 
-    // Big Win Celebration (15x+ baseBet)
     if (finalSpinWin >= state.baseBet * 15) {
       await showBigWinCelebration(finalSpinWin);
     }
 
-    // Free Spins Trigger / Retrigger Handling
     if (!isFree && finalScatters >= 4) {
-      sound.playFanfare();
+      sound.playFanfare(1.1);
+      triggerImpactFlash();
+      fx.setGodRays(0.85);
       princessReact('excited', '15 FREE SPINS!!');
-      if (state.autoRunning && dom.stopOnBonusCheck.checked) {
-        stopAutoplay();
-      }
+      if (state.autoRunning && dom.stopOnBonusCheck.checked) stopAutoplay();
       await showFSModal(
         '✨ 15 FREE SPINS KAZANDIN!',
         `${finalScatters} Scatter (+$${fmtMoney(scatterWin)}) ile kozmik Free Spins turu açıldı! Düşen tüm çarpan küreleri Global Çarpan havuzuna eklenecek.`,
@@ -3263,13 +3178,16 @@
       state.fsTotalWin = scatterWin;
       state.globalMult = 0;
       state.spinning = false;
+      sound.setMusicMode(true);
+      fx.setGodRays(0.45);
       updateUI();
       runFreeSpinsLoop();
       return;
     }
 
     if (isFree && finalScatters >= 3) {
-      sound.playFanfare();
+      sound.playFanfare(1.15);
+      triggerImpactFlash();
       state.fsRemaining += 5;
       princessReact('excited', '+5 EXTRA SPIN!');
       setStatusMessage('✨ RETRIGGER! +5 FREE SPINS EKLENDİ!');
@@ -3280,9 +3198,9 @@
     state.spinning = false;
     updateUI();
 
-    // Free Spins Outro Check
     if (isFree && state.fsRemaining <= 0) {
-      sound.playFanfare();
+      sound.playFanfare(1.2);
+      fx.setGodRays(0.95);
       fx.setGoldRain(true);
       await showFSModal(
         '🏆 FREE SPINS TAMAMLANDI!',
@@ -3290,6 +3208,8 @@
         'ANA OYUNA DÖN'
       );
       fx.setGoldRain(false);
+      fx.setGodRays(0.18);
+      sound.setMusicMode(false);
       state.inFreeSpins = false;
       state.globalMult = 0;
       dom.multCollectorVal.textContent = '0×';
@@ -3298,9 +3218,8 @@
       return;
     }
 
-    // Continue Free Spins or Autoplay
     if (state.inFreeSpins && state.fsRemaining > 0) {
-      await sleep(Math.round(520 * speedScale()));
+      await sleep(Math.round(500 * speedScale()));
       executeSpin(false);
     } else if (state.autoRunning) {
       state.autoRemaining--;
@@ -3308,16 +3227,14 @@
         stopAutoplay();
       } else {
         updateUI();
-        await sleep(Math.round(500 * speedScale()));
+        await sleep(Math.round(480 * speedScale()));
         if (state.autoRunning && !state.spinning) executeSpin(false);
       }
     }
   }
 
   function runFreeSpinsLoop() {
-    if (state.inFreeSpins && state.fsRemaining > 0 && !state.spinning) {
-      executeSpin(false);
-    }
+    if (state.inFreeSpins && state.fsRemaining > 0 && !state.spinning) executeSpin(false);
   }
 
   function stopAutoplay() {
@@ -3327,33 +3244,22 @@
   }
 
   /* =========================================================================
-     6. PAYTABLE RENDERING & EVENT BINDINGS
+     6. PAYTABLE & EVENT BINDINGS
      ========================================================================= */
   function populatePaytable() {
     dom.paytableGrid.innerHTML = '';
-    const allIds = [...REGULAR_IDS, 'SCATTER'];
-    for (const id of allIds) {
+    for (const id of [...REGULAR_IDS, 'SCATTER']) {
       const sym = SYMBOLS[id];
       const card = document.createElement('div');
       card.className = 'pay-card';
-      let ratesHtml = '';
-      if (id === 'SCATTER') {
-        ratesHtml = `
-          <div>4× Scatter: <strong>$${fmtMoney(state.baseBet * 3)} + 15 FS</strong></div>
-          <div>5× Scatter: <strong>$${fmtMoney(state.baseBet * 5)} + 15 FS</strong></div>
-          <div>6× Scatter: <strong>$${fmtMoney(state.baseBet * 100)} + 15 FS</strong></div>`;
-      } else {
-        ratesHtml = `
-          <div>8-9 Adet: <strong>$${fmtMoney(state.baseBet * sym.pays[8])}</strong></div>
-          <div>10-11 Adet: <strong>$${fmtMoney(state.baseBet * sym.pays[10])}</strong></div>
-          <div>12+ Adet: <strong>$${fmtMoney(state.baseBet * sym.pays[12])}</strong></div>`;
-      }
-      card.innerHTML = `
-        <div class="pay-icon">${sym.svg}</div>
-        <div class="pay-rates">
-          <span class="pay-name">${sym.name}</span>
-          ${ratesHtml}
-        </div>`;
+      const ratesHtml = id === 'SCATTER'
+        ? `<div>4× Scatter: <strong>$${fmtMoney(state.baseBet * 3)} + 15 FS</strong></div>
+           <div>5× Scatter: <strong>$${fmtMoney(state.baseBet * 5)} + 15 FS</strong></div>
+           <div>6× Scatter: <strong>$${fmtMoney(state.baseBet * 100)} + 15 FS</strong></div>`
+        : `<div>8-9 Adet: <strong>$${fmtMoney(state.baseBet * sym.pays[8])}</strong></div>
+           <div>10-11 Adet: <strong>$${fmtMoney(state.baseBet * sym.pays[10])}</strong></div>
+           <div>12+ Adet: <strong>$${fmtMoney(state.baseBet * sym.pays[12])}</strong></div>`;
+      card.innerHTML = `<div class="pay-icon">${renderSymbolMarkup(sym)}</div><div class="pay-rates"><span class="pay-name">${sym.name}</span>${ratesHtml}</div>`;
       dom.paytableGrid.appendChild(card);
     }
   }
@@ -3365,7 +3271,6 @@
     updateUI();
   }
 
-  // Tabs
   dom.tabManual.addEventListener('click', () => {
     sound.playClick();
     if (state.autoRunning) stopAutoplay();
@@ -3385,7 +3290,6 @@
     updateUI();
   });
 
-  // Autoplay Spin Count Selector
   dom.autoCountGroup.addEventListener('click', (e) => {
     const btn = e.target.closest('.auto-count-btn');
     if (!btn) return;
@@ -3395,7 +3299,6 @@
     state.autoSelected = parseInt(btn.dataset.count, 10);
   });
 
-  // Bet Input & Quick Buttons
   dom.betInput.addEventListener('change', () => {
     const v = parseFloat(dom.betInput.value);
     setBet(isNaN(v) ? 2 : v);
@@ -3403,7 +3306,6 @@
   dom.betHalfBtn.addEventListener('click', () => { sound.playClick(); setBet(state.baseBet / 2); });
   dom.betDoubleBtn.addEventListener('click', () => { sound.playClick(); setBet(state.baseBet * 2); });
 
-  // Ante Bet Toggle
   dom.anteToggle.addEventListener('change', () => {
     sound.playClick();
     state.anteBet = dom.anteToggle.checked;
@@ -3411,13 +3313,9 @@
     if (state.anteBet) princessReact('casting', '2× SCATTER ŞANSI!');
   });
 
-  // Primary Spin / Auto Start / Stop Button
   dom.spinBtn.addEventListener('click', () => {
     sound.playClick();
-    if (state.autoRunning) {
-      stopAutoplay();
-      return;
-    }
+    if (state.autoRunning) { stopAutoplay(); return; }
     if (state.inFreeSpins) return;
     if (state.mode === 'auto') {
       state.autoRunning = true;
@@ -3429,7 +3327,6 @@
     }
   });
 
-  // Buy Bonus Modal
   dom.buyBonusBtn.addEventListener('click', () => {
     sound.playClick();
     if (state.spinning || state.inFreeSpins || state.anteBet) return;
@@ -3444,7 +3341,6 @@
     executeSpin(true);
   });
 
-  // Utility Buttons
   dom.turboBtn.addEventListener('click', () => {
     sound.playClick();
     state.turbo = !state.turbo;
@@ -3452,11 +3348,20 @@
   });
 
   dom.soundBtn.addEventListener('click', () => {
-    const nextMuted = !sound.muted;
-    sound.setMuted(nextMuted);
+    const nextMuted = !sound.sfxMuted;
+    sound.setSfxMuted(nextMuted);
     dom.soundBtn.classList.toggle('active', !nextMuted);
-    dom.soundBtn.textContent = nextMuted ? '🔇 Sessiz' : '🔊 Ses Açık';
+    dom.soundBtn.textContent = nextMuted ? '🔇 SFX Kapalı' : '🔊 SFX Açık';
     if (!nextMuted) sound.playClick();
+  });
+
+  dom.musicBtn.addEventListener('click', () => {
+    sound.init();
+    const nextMuted = !sound.musicMuted;
+    sound.setMusicMuted(nextMuted);
+    dom.musicBtn.classList.toggle('active', !nextMuted);
+    dom.musicBtn.textContent = nextMuted ? '🎵 Müzik Kapalı' : '🎵 Müzik Açık';
+    sound.playClick();
   });
 
   dom.paytableBtn.addEventListener('click', () => {
@@ -3466,7 +3371,6 @@
   });
   dom.closePaytableBtn.addEventListener('click', () => { sound.playClick(); dom.paytableModal.classList.remove('show'); });
 
-  // Refill Demo Balance
   dom.refillBtn.addEventListener('click', () => {
     sound.playClick();
     state.balance = 10000.00;
@@ -3474,31 +3378,22 @@
     setStatusMessage('DEMO BAKİYE $10,000.00 OLARAK YENİLENDİ!');
   });
 
-  // Click Big Win overlay to fast-skip countup
-  dom.bigWinOverlay.addEventListener('click', () => {
-    state.skipBigWin = true;
-  });
+  dom.bigWinOverlay.addEventListener('click', () => { state.skipBigWin = true; });
 
-  // Close modals on backdrop click
   [dom.paytableModal, dom.buyModal].forEach((m) => {
-    m.addEventListener('click', (e) => {
-      if (e.target === m) m.classList.remove('show');
-    });
+    m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('show'); });
   });
 
-  // Spacebar shortcut for fast Stake-style desktop play
   window.addEventListener('keydown', (e) => {
     if (e.code === 'Space' && document.activeElement !== dom.betInput) {
       e.preventDefault();
-      if (dom.bigWinOverlay.classList.contains('show')) {
-        state.skipBigWin = true;
-      } else if (!state.spinning && !state.inFreeSpins && !dom.buyModal.classList.contains('show') && !dom.paytableModal.classList.contains('show')) {
+      if (dom.bigWinOverlay.classList.contains('show')) state.skipBigWin = true;
+      else if (!state.spinning && !state.inFreeSpins && !dom.buyModal.classList.contains('show') && !dom.paytableModal.classList.contains('show')) {
         dom.spinBtn.click();
       }
     }
   });
 
-  // Initialize Game
   buildBoardDOM();
   updateUI();
 })();
