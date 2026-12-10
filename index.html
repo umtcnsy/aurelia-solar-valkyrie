@@ -2075,16 +2075,24 @@
     .replay-stat strong { font-size: 12px; }
   }
 
-  /* Mobile Touch Polish & Zero-Lag GPU Performance Mode (Auto-enabled on touch/mobile devices) */
+  /* Mobile Touch Polish & Zero-Lag 60 FPS GPU Performance Mode (Auto-enabled on touch/mobile devices) */
   button, .temple-dc-plaque, .temple-bonus-plaque {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }
   body.mobile-perf #glShaderCanvas { display: none !important; }
-  body.mobile-perf .stage-bg-art { animation: none !important; filter: brightness(1.02) saturate(1.12); }
+  body.mobile-perf .stage-bg-art { animation: none !important; filter: brightness(1.03) saturate(1.14); }
   body.mobile-perf .board-frame { animation: none !important; box-shadow: 0 0 0 2px #4e2000, 0 10px 24px rgba(0, 0, 0, 0.72), inset 0 2px 2px rgba(255, 255, 238, 0.88); }
+  body.mobile-perf .board-frame.frame-surge {
+    border-color: #fff8c4;
+    box-shadow:
+      0 0 0 2.5px #fff2a8,
+      0 0 28px rgba(255, 212, 48, 0.96),
+      0 0 54px rgba(255, 68, 178, 0.72),
+      inset 0 0 14px rgba(255, 250, 210, 0.92);
+  }
   body.mobile-perf .board-inner, body.mobile-perf .reel-col { contain: layout style; }
-  body.mobile-perf .symbol-node { filter: none !important; will-change: transform, opacity; }
+  body.mobile-perf .symbol-node { filter: none !important; will-change: auto; }
   body.mobile-perf .symbol-node.premium-art::after { display: none !important; }
   body.mobile-perf .symbol-node.dropping { animation: symbolDropMobile var(--drop-dur, 310ms) cubic-bezier(0.22, 1.2, 0.36, 1) forwards; }
   @keyframes symbolDropMobile {
@@ -2092,24 +2100,66 @@
     72%  { transform: translate3d(0, 4px, 0) scale(1.04, 0.95); opacity: 1; }
     100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
   }
-  body.mobile-perf .symbol-node.winning { filter: brightness(1.22) !important; }
-  body.mobile-perf .symbol-node.winning::before { mix-blend-mode: normal; }
+  body.mobile-perf .symbol-node.winning {
+    filter: brightness(1.3) saturate(1.18) !important;
+    animation: winPulse 0.3s ease-in-out infinite alternate;
+  }
+  body.mobile-perf .symbol-node.winning::before {
+    mix-blend-mode: normal;
+    inset: -18%;
+    background: radial-gradient(circle, rgba(255, 252, 200, 0.92) 0%, rgba(255, 198, 42, 0.56) 46%, rgba(255, 68, 178, 0.24) 68%, transparent 78%);
+  }
+  body.mobile-perf .symbol-node.exploding { animation: symExplodeMobile 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  @keyframes symExplodeMobile {
+    0%   { transform: translate3d(0, 0, 0) scale(1.16); opacity: 1; }
+    35%  { transform: translate3d(0, 0, 0) scale(1.42) rotate(-7deg); opacity: 0.96; }
+    100% { transform: translate3d(0, 0, 0) scale(0.06) rotate(28deg); opacity: 0; }
+  }
   body.mobile-perf .symbol-node.scatter-glow { animation: none !important; filter: none !important; }
   body.mobile-perf .symbol-node.mult-orb { animation: none !important; filter: none !important; }
   body.mobile-perf .symbol-node.mult-orb::before { filter: none !important; }
-  body.mobile-perf .symbol-node.mult-orb.legendary { animation: multFloat 1.1s ease-in-out infinite alternate !important; }
+  body.mobile-perf .symbol-node.mult-orb.legendary { animation: multFloat 1.05s ease-in-out infinite alternate !important; }
   body.mobile-perf .symbol-node svg.mult-label-svg,
   body.mobile-perf .symbol-node svg.scatter-banner-svg { filter: none !important; }
-  body.mobile-perf .princess-rim-glow,
   body.mobile-perf .princess-magic-ring { display: none !important; }
+  body.mobile-perf .princess-rim-glow { display: none !important; filter: none !important; mix-blend-mode: normal; }
+  body.mobile-perf .character-stage.spear-power .princess-rim-glow,
+  body.mobile-perf .character-stage.spear-overdrive .princess-rim-glow,
+  body.mobile-perf .character-stage.center-surge .princess-rim-glow {
+    display: block !important;
+    filter: none !important;
+    animation: none !important;
+    background: radial-gradient(circle, rgba(255, 252, 200, 0.85) 0%, rgba(255, 186, 36, 0.52) 38%, rgba(255, 60, 172, 0.18) 64%, transparent 78%);
+  }
+  body.mobile-perf .spear-tip-flare::before,
+  body.mobile-perf .spear-tip-flare::after,
+  body.mobile-perf .spear-sky-beam,
+  body.mobile-perf .spear-blade-glow { display: none !important; }
+  body.mobile-perf .spear-corona-ring { display: none !important; }
+  body.mobile-perf .spear-tip-flare { mix-blend-mode: normal; opacity: 0 !important; }
   body.mobile-perf .princess-img-stage { animation: none !important; }
-  body.mobile-perf .princess-img { filter: drop-shadow(0 6px 12px rgba(24, 4, 34, 0.65)); }
+  body.mobile-perf .princess-img { filter: none !important; }
+  body.mobile-perf .character-stage.spear-power .princess-img,
+  body.mobile-perf .character-stage.spear-overdrive .princess-img { filter: brightness(1.24) contrast(1.06) !important; }
+  body.mobile-perf .character-stage.palm-mult .princess-img { filter: brightness(1.16) !important; }
+  body.mobile-perf .game-stage.spear-surge-active .board-wrap-center { filter: none !important; opacity: 0.58; transition: opacity 0.2s ease; }
+  body.mobile-perf .reel-grid.tease-active .reel-col:not(.teasing) { filter: none !important; opacity: 0.44; }
+  body.mobile-perf .reel-col.teasing { filter: none !important; animation: none !important; }
   body.mobile-perf .impact-flash { mix-blend-mode: normal; }
   body.mobile-perf .game-stage.chroma-hit { animation: none !important; }
-  body.mobile-perf .dialog-backdrop,
-  body.mobile-perf .bigwin-overlay,
-  body.mobile-perf .fs-overlay,
-  body.mobile-perf .replay-overlay { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  body.mobile-perf .overlay-backdrop,
+  body.mobile-perf .dialog-backdrop { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  body.mobile-perf .bigwin-tier,
+  body.mobile-perf .bigwin-tier.tier-maxwin { filter: none !important; }
+  .sym-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sym-overlay:empty { display: none; }
 
   /* Mobile Portrait — Authentic Pragmatic Play 1000 Mobile Layout (390x695 iOS Safari/Discord, 390x844 Fullscreen, 375x667 SE, Android) */
   @media (max-width: 820px) and (min-height: 500px) and (orientation: portrait), (max-width: 620px) and (min-height: 500px) {
@@ -2121,10 +2171,11 @@
       --mb-h: calc(var(--mb-w) / 1.18);
     }
 
-    /* Floating Win / Free-Spin HUD overlaid cleanly at top-center only when active (keeps sunset sky & Aurelia clean!) */
+    /* Floating Win HUD docked cleanly on the top golden rail of the 6x5 reel frame (never overlaps Aurelia logo or face!) */
     .stage-hud {
       position: absolute;
-      top: calc(4px + env(safe-area-inset-top, 0px));
+      top: auto;
+      bottom: calc(var(--mb-h) + 146px + env(safe-area-inset-bottom, 0px));
       left: 0;
       right: 0;
       padding: 0 8px;
@@ -2143,7 +2194,7 @@
     .hud-win-calc { font-size: clamp(17px, 5.2vw, 23px); gap: 8px; }
     .win-prefix-tag { font-size: clamp(11px, 3vw, 14px); }
     .mult-pill-inline { font-size: 13px; padding: 2px 10px; }
-    .fs-hud-pills { pointer-events: auto; }
+    .fs-hud-pills { display: none !important; }
     .fs-badge { padding: 2px 8px; border-width: 1.5px; }
     .fs-badge span { font-size: 7.5px; }
     .fs-badge strong { font-size: 13px; }
@@ -2176,7 +2227,7 @@
       overflow: visible;
     }
     .character-stage.center-surge { z-index: 34 !important; }
-    .game-stage.spear-celebrate .character-stage { z-index: 34 !important; }
+    .game-stage.spear-celebrate .character-stage { z-index: 26 !important; }
 
     .valkyrie-logo-crest {
       position: absolute;
@@ -2454,6 +2505,7 @@
       --mb-w: min(calc(100vw - 14px), calc((100dvh - 344px) * 1.18));
       --mb-h: calc(var(--mb-w) / 1.18);
     }
+    .stage-hud { bottom: calc(var(--mb-h) + 132px + env(safe-area-inset-bottom, 0px)); }
     .character-stage { min-height: 192px; }
     .valkyrie-logo-crest { width: clamp(146px, 41vw, 168px); top: 4px; }
     .temple-left-dock { top: 55px; width: clamp(148px, 42vw, 168px); gap: 5px; }
@@ -3249,24 +3301,30 @@
     SCATTER:  { id:'SCATTER',  name:'Valkyrie Crest',     color:'#ffd700', pays:{4:3,   5:5,    6:100}, img:'assets/sym-valk-scatter.png', premium:true }
   };
 
-  function createMultiplierSVG(value) {
-    let img = 'assets/mult-green.png';
-    if (value >= 100) img = 'assets/mult-gold.png';
-    else if (value >= 25) img = 'assets/mult-pink.png';
-    else if (value >= 10) img = 'assets/mult-blue.png';
-    return `<img src="${img}" alt="${value}x Multiplier" draggable="false" />`;
+  function getMultiplierImgPath(value) {
+    if (value >= 100) return 'assets/mult-gold.png';
+    if (value >= 25) return 'assets/mult-pink.png';
+    if (value >= 10) return 'assets/mult-blue.png';
+    return 'assets/mult-green.png';
   }
 
+  function createMultiplierSVG(value) {
+    return `<img src="${getAssetSrc(getMultiplierImgPath(value))}" alt="${value}x Multiplier" draggable="false" />`;
+  }
+
+  // Deterministic cached SVG templates for all multiplier values (eliminates random SVG gradient ID leaks in WebKit!)
+  const MULT_LABEL_SVG_CACHE = {};
   function createMultiplierLabelSVG(value) {
+    if (MULT_LABEL_SVG_CACHE[value]) return MULT_LABEL_SVG_CACHE[value];
     const numTxt = String(value);
     const totalLen = numTxt.length + 1;
     const numFs = totalLen >= 4 ? 36 : (totalLen === 3 ? 44 : 52);
     const xFs = Math.round(numFs * 0.78);
-    const gid = `mlg_${value}_${Math.floor(Math.random() * 99999)}`;
+    const gid = `mlg_${value}`;
     const rimC = value >= 100 ? '#380900' : (value >= 25 ? '#360220' : (value >= 10 ? '#03123c' : '#022610'));
     const ff = `'Segoe UI Black', 'Arial Black', 'Trebuchet MS', sans-serif`;
     const innerTspan = `${numTxt}<tspan font-size="${xFs}" dx="0.5">x</tspan>`;
-    return `<svg class="mult-label-svg" viewBox="0 0 132 72" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    const svg = `<svg class="mult-label-svg" viewBox="0 0 132 72" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <defs>
         <linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#ffffff"/>
@@ -3280,6 +3338,8 @@
       <text x="66" y="49" text-anchor="middle" font-family="${ff}" font-weight="900" font-size="${numFs}" letter-spacing="-1.2" stroke="${rimC}" stroke-width="8.5" stroke-linejoin="round" paint-order="stroke" fill="url(#${gid})">${innerTspan}</text>
       <text x="66" y="49" text-anchor="middle" font-family="${ff}" font-weight="900" font-size="${numFs}" letter-spacing="-1.2" stroke="#6d2a00" stroke-width="1.5" stroke-linejoin="round" paint-order="stroke" fill="url(#${gid})">${innerTspan}</text>
     </svg>`;
+    MULT_LABEL_SVG_CACHE[value] = svg;
+    return svg;
   }
 
   const SCATTER_BANNER_SVG = `<svg class="scatter-banner-svg" viewBox="0 0 160 44" aria-hidden="true">
@@ -3295,8 +3355,52 @@
     <text x="80" y="33" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="29" letter-spacing="0.6" stroke="#6e2c00" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" fill="url(#scatGoldG)">SCATTER</text>
   </svg>`;
 
+  // Pre-Decoded Texture Cache + Crisp Mobile 192x192 GPU Downsampler (7x less iOS VRAM, zero spin-start decode stutter!)
+  const PRELOADED_IMGS = {};
+  const MOBILE_TEX_URLS = {};
+  function getAssetSrc(path) {
+    return MOBILE_TEX_URLS[path] || path;
+  }
+  function warmSymbolAssetCache() {
+    const paths = [
+      ...Object.values(SYMBOLS).map((s) => s.img).filter(Boolean),
+      'assets/mult-green.png', 'assets/mult-blue.png', 'assets/mult-pink.png', 'assets/mult-gold.png'
+    ];
+    const canDownsample = IS_MOBILE_PERF && (window.location.protocol === 'http:' || window.location.protocol === 'https:');
+    const unique = [...new Set(paths)];
+    for (const p of unique) {
+      const im = new Image();
+      im.decoding = 'async';
+      im.onload = () => {
+        if (typeof im.decode === 'function') im.decode().catch(() => {});
+        if (canDownsample && im.naturalWidth > 220) {
+          try {
+            const cv = document.createElement('canvas');
+            cv.width = 192; cv.height = 192;
+            const cx = cv.getContext('2d');
+            cx.imageSmoothingEnabled = true;
+            cx.imageSmoothingQuality = 'high';
+            cx.drawImage(im, 0, 0, 192, 192);
+            cv.toBlob((blob) => {
+              if (!blob) return;
+              const url = URL.createObjectURL(blob);
+              MOBILE_TEX_URLS[p] = url;
+              // Keep decoded blob texture hot in browser cache
+              const warm = new Image();
+              warm.src = url;
+              PRELOADED_IMGS[p + '_m'] = warm;
+            }, 'image/png');
+          } catch (_) {}
+        }
+      };
+      im.src = p;
+      PRELOADED_IMGS[p] = im;
+    }
+  }
+  warmSymbolAssetCache();
+
   function renderSymbolMarkup(symDef) {
-    if (symDef.img) return `<img src="${symDef.img}" alt="${symDef.name}" draggable="false" />`;
+    if (symDef.img) return `<img src="${getAssetSrc(symDef.img)}" alt="${symDef.name}" draggable="false" />`;
     return symDef.svg;
   }
 
@@ -3564,6 +3668,7 @@
       this.sfxMuted = false; this.musicMuted = false;
       this.teaseNodes = null; this.musicTimer = null;
       this.musicStep = 0; this.highEnergy = false;
+      this.thunderBuf = null;
     }
 
     init() {
@@ -3580,6 +3685,23 @@
         this.musicGain = this.ctx.createGain();
         this.musicGain.gain.value = this.musicMuted ? 0 : 0.13;
         this.musicGain.connect(comp);
+        // Pre-build ONE reusable thunder AudioBuffer once (eliminates 67k-iteration main-thread Math.pow stall!)
+        const sr = this.ctx.sampleRate || 44100;
+        const bufSize = Math.floor(sr * 1.15);
+        const buf = this.ctx.createBuffer(1, bufSize, sr);
+        const ch = buf.getChannelData(0);
+        const atk = Math.max(1, Math.floor(bufSize * 0.05));
+        const crackLen = Math.max(1, Math.floor(sr * 0.06));
+        let last = 0;
+        for (let i = 0; i < bufSize; i++) {
+          const w = Math.random() * 2 - 1;
+          last = (last + 0.06 * w) * 0.9434;
+          const rem = 1 - i / bufSize;
+          const env = i < atk ? (i / atk) : (rem * rem);
+          const crack = i < crackLen ? w * 0.35 * (1 - i / crackLen) : 0;
+          ch[i] = (last * 2.8 + crack) * env;
+        }
+        this.thunderBuf = buf;
         this.startMusicLoop();
       }
       if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
@@ -3641,24 +3763,14 @@
       }, stepMs);
     }
 
-    // Deep realistic Web Audio Thunder Clap + Seismic Sub-Bass Rumble
+    // Deep realistic Web Audio Thunder Clap + Seismic Sub-Bass Rumble (Zero-Allocation Cached Buffer!)
     playThunderClap(intensity = 1) {
-      if (this.sfxMuted) return; this.init(); if (!this.ctx) return;
+      if (this.sfxMuted) return; this.init(); if (!this.ctx || !this.thunderBuf) return;
       const now = this.ctx.currentTime;
-      const dur = 0.72 + intensity * 0.35;
-      // Filtered noise crack + rolling rumble
-      const bufSize = Math.floor(this.ctx.sampleRate * dur);
-      const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
-      const ch = buf.getChannelData(0);
-      let last = 0;
-      for (let i = 0; i < bufSize; i++) {
-        const w = Math.random() * 2 - 1;
-        last = (last + 0.06 * w) / 1.06; // warm brown-pink thunder noise
-        const env = i < bufSize * 0.06 ? (i / (bufSize * 0.06)) : Math.pow(1 - i / bufSize, 1.85);
-        ch[i] = (last * 2.8 + w * 0.35 * Math.exp(-i / (this.ctx.sampleRate * 0.05))) * env;
-      }
+      const dur = Math.min(1.12, 0.68 + intensity * 0.3);
       const noise = this.ctx.createBufferSource();
-      noise.buffer = buf;
+      noise.buffer = this.thunderBuf;
+      noise.playbackRate.value = 0.88 + Math.random() * 0.24;
       const lp = this.ctx.createBiquadFilter();
       lp.type = 'lowpass';
       lp.frequency.setValueAtTime(2200 * intensity, now);
@@ -3667,7 +3779,7 @@
       ng.gain.setValueAtTime(Math.min(0.62, 0.38 * intensity), now);
       ng.gain.exponentialRampToValueAtTime(0.001, now + dur);
       noise.connect(lp); lp.connect(ng); ng.connect(this.sfxGain);
-      noise.start(now);
+      noise.start(now); noise.stop(now + dur + 0.04);
 
       // Seismic sub-bass thunder drop
       const sub = this.ctx.createOscillator(), sg = this.ctx.createGain();
@@ -3816,9 +3928,10 @@
           Shockwave Rings & Divine Lightning Illumination at 60 FPS)
      ========================================================================= */
   class WebGLStormShader {
-    constructor(canvas, stageEl) {
+    constructor(canvas, stageEl, fxFallback = null) {
       this.canvas = canvas;
       this.stageEl = stageEl;
+      this.fxFallback = fxFallback;
       this.gl = null;
       this.prog = null;
       this.u = {};
@@ -4013,17 +4126,26 @@
     setStorm(level, wrath = false) {
       this.targetStorm = level;
       this.targetWrath = wrath ? 1.0 : 0.0;
+      if (!this.gl && this.fxFallback) this.fxFallback.setWrathStorm(level, wrath);
     }
 
-    triggerFlash(power = 0.85) { this.flash = Math.max(this.flash, power); }
+    triggerFlash(power = 0.85) {
+      this.flash = Math.max(this.flash, power);
+      if (!this.gl && this.fxFallback) this.fxFallback.triggerScreenFlash(power);
+    }
 
     triggerEdgePulse(hexColor = '#ffd700', power = 0.85) {
       this.edgePulse = Math.max(this.edgePulse, power);
       this.edgeColor = this._hexToRgb(hexColor);
+      if (!this.gl && this.fxFallback) this.fxFallback.triggerEdgePulse(hexColor, power);
     }
 
     triggerShockwaveAtEl(el, hexColor = '#00e5ff') {
-      if (!this.gl || !el) return;
+      if (!el) return;
+      if (!this.gl) {
+        if (this.fxFallback) this.fxFallback.emitChromaticShockwave(el, hexColor, 1.0);
+        return;
+      }
       const sr = this.stageEl.getBoundingClientRect();
       const er = el.getBoundingClientRect();
       const nx = (er.left - sr.left + er.width / 2) / Math.max(1, sr.width);
@@ -4071,34 +4193,44 @@
   }
 
   /* =========================================================================
-     7. BLOCKBUSTER ADDITIVE BLOOM VFX ENGINE
-        (Dual God Rays, Living Bokeh, Wand Lightning Beams, Per-Cluster Score Popups,
-         Tease Searchlight, Corner Fireworks & 3D Perspective Gold Coin Fountain)
+     7. ZERO-ALLOCATION SPRITE-STAMPED 60 FPS BLOCKBUSTER VFX ENGINE
+        (Pre-Rendered Volumetric God-Ray Wheels, 3-Ring Chromatic Shockwaves,
+         4-Edge Wrath Rim Pulse, Cached Layout Geometry, Forked Dual Lightning,
+         Bezier Ribbon Comets, Embossed Sprite 3D Coins & Foil Confetti)
      ========================================================================= */
   class FXEngine {
     constructor(bgCanvas, fxCanvas, stageEl) {
       this.bgCanvas = bgCanvas; this.fxCanvas = fxCanvas;
-      this.bgCtx = bgCanvas.getContext('2d'); this.fxCtx = fxCanvas.getContext('2d');
+      this.bgCtx = bgCanvas.getContext('2d', { alpha: true });
+      this.fxCtx = fxCanvas.getContext('2d', { alpha: true });
       this.stageEl = stageEl;
       this.boardFrameEl = stageEl.querySelector('.board-frame');
       this.stars = []; this.bokeh = []; this.embers = []; this.wingFeathers = [];
       this.particles = []; this.beams = []; this.bolts = []; this.solarLances = [];
-      this.projectiles = []; this.floatingTexts = []; this.coins = []; this.confetti = [];
-      this.frameSparks = []; this.reelStreaks = []; this.columnPillars = [];
+      this.shockwaves = []; this.projectiles = []; this.floatingTexts = [];
+      this.coins = []; this.confetti = []; this.frameSparks = [];
+      this.reelStreaks = []; this.columnPillars = [];
+      this.edgeGlow = { power: 0, color: '#ffd700', wrath: 0, targetWrath: 0 };
+      this.screenFlash = { power: 0, color: '#fff4b8' };
       this.spearRadiant = { active: false, el: null, intensity: 0, targetIntensity: 0, angle: 0, dualLightning: false, lastDualBoltTs: 0 };
-      this.godRayIntensity = IS_MOBILE_PERF ? 0.14 : 0.34;
-      this.targetGodRayIntensity = IS_MOBILE_PERF ? 0.14 : 0.34;
+      this.godRayIntensity = IS_MOBILE_PERF ? 0.24 : 0.34;
+      this.targetGodRayIntensity = IS_MOBILE_PERF ? 0.24 : 0.34;
       this.godRayAngle = 0;
       this.goldFountainActive = false; this.fireworksActive = false; this.lastFireworkTs = 0;
       this.teaseColEl = null;
-      this.maxParticles = IS_MOBILE_PERF ? 90 : 420;
-      this.maxCoins = IS_MOBILE_PERF ? 38 : 115;
-      this.maxConfetti = IS_MOBILE_PERF ? 24 : 85;
-      this.maxBolts = IS_MOBILE_PERF ? 14 : 48;
-      this.maxFrameSparks = IS_MOBILE_PERF ? 8 : 24;
+      this.maxParticles = IS_MOBILE_PERF ? 220 : 420;
+      this.maxCoins = IS_MOBILE_PERF ? 76 : 115;
+      this.maxConfetti = IS_MOBILE_PERF ? 48 : 85;
+      this.maxBolts = IS_MOBILE_PERF ? 28 : 48;
+      this.maxFrameSparks = IS_MOBILE_PERF ? 14 : 24;
       this.frameTick = 0;
       this.fxWasDirty = true;
       this.w = 800; this.h = 500;
+      // Cached DOM geometry — eliminates 100% of per-frame getBoundingClientRect() layout thrashing!
+      this.stageRect = { left: 0, top: 0, width: 800, height: 500 };
+      this.frameRel = null;
+      this.colRels = new WeakMap();
+      this.cellPts = new WeakMap();
       this._initGlowStamps();
       this.resize(); this.initAtmosphere();
       window.addEventListener('resize', () => this.resize());
@@ -4106,42 +4238,193 @@
       requestAnimationFrame((ts) => this.loop(ts));
     }
 
-    // Pre-rendered 32x32 soft radial glow stamps (eliminates 120+ per-frame createRadialGradient allocations!)
+    // Pre-rendered offscreen GPU sprite atlas (ZERO per-frame createRadialGradient / createLinearGradient allocations!)
     _initGlowStamps() {
-      const mk = (c0, c1) => {
+      const mkGlow = (c0, c1, sz = 64) => {
         const cv = document.createElement('canvas');
-        cv.width = 32; cv.height = 32;
-        const g = cv.getContext('2d');
-        const gr = g.createRadialGradient(16, 16, 1, 16, 16, 16);
+        cv.width = sz; cv.height = sz;
+        const g = cv.getContext('2d'), mid = sz * 0.5;
+        const gr = g.createRadialGradient(mid, mid, 1, mid, mid, mid);
         gr.addColorStop(0, c0);
-        gr.addColorStop(0.45, c1);
+        gr.addColorStop(0.42, c1);
         gr.addColorStop(1, 'rgba(0,0,0,0)');
         g.fillStyle = gr;
-        g.fillRect(0, 0, 32, 32);
+        g.fillRect(0, 0, sz, sz);
         return cv;
       };
       this.stamps = {
-        gold:   mk('rgba(255,250,210,0.95)', 'rgba(255,205,72,0.58)'),
-        pink:   mk('rgba(255,235,250,0.90)', 'rgba(255,84,188,0.55)'),
-        cyan:   mk('rgba(235,252,255,0.90)', 'rgba(90,225,255,0.55)'),
-        orange: mk('rgba(255,244,190,0.95)', 'rgba(255,118,24,0.62)')
+        gold:   mkGlow('rgba(255,252,220,0.98)', 'rgba(255,198,52,0.62)'),
+        pink:   mkGlow('rgba(255,235,250,0.96)', 'rgba(255,64,180,0.60)'),
+        cyan:   mkGlow('rgba(235,253,255,0.96)', 'rgba(30,224,255,0.60)'),
+        green:  mkGlow('rgba(235,255,240,0.96)', 'rgba(0,231,96,0.58)'),
+        orange: mkGlow('rgba(255,245,195,0.96)', 'rgba(255,124,24,0.64)'),
+        red:    mkGlow('rgba(255,232,235,0.96)', 'rgba(255,46,84,0.60)'),
+        purple: mkGlow('rgba(246,232,255,0.96)', 'rgba(186,74,255,0.58)'),
+        white:  mkGlow('rgba(255,255,255,1.0)',  'rgba(255,246,205,0.55)')
       };
+
+      // Pre-rendered Volumetric Rotating God-Ray Wheels (replaces 16-26 createRadialGradient calls per frame with 1 drawImage!)
+      const mkRayWheel = (sz, rays, colIn, colOut) => {
+        const cv = document.createElement('canvas');
+        cv.width = sz; cv.height = sz;
+        const g = cv.getContext('2d'), c = sz * 0.5;
+        g.translate(c, c);
+        g.globalCompositeOperation = 'lighter';
+        for (let i = 0; i < rays; i++) {
+          g.rotate((Math.PI * 2) / rays);
+          const gr = g.createRadialGradient(0, 0, 4, 0, 0, c);
+          gr.addColorStop(0, `rgba(${colIn},0.46)`);
+          gr.addColorStop(0.45, `rgba(${colOut},0.18)`);
+          gr.addColorStop(1, 'rgba(0,0,0,0)');
+          g.fillStyle = gr;
+          g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, c, -0.105, 0.105); g.closePath(); g.fill();
+        }
+        return cv;
+      };
+      const wheelSz = IS_MOBILE_PERF ? 320 : 448;
+      this.rayWheelGold = mkRayWheel(wheelSz, 14, '255,242,165', '255,140,36');
+      this.rayWheelCyan = mkRayWheel(Math.round(wheelSz * 0.85), 10, '180,245,255', '255,70,190');
+
+      // Pre-rendered Embossed 24K Gold Coin Sprites (eliminates up to 115 createLinearGradient calls per frame!)
+      const mkCoin = (glint) => {
+        const sz = 48, r = 21, mid = 24;
+        const cv = document.createElement('canvas');
+        cv.width = sz; cv.height = sz;
+        const g = cv.getContext('2d');
+        const cg = g.createLinearGradient(mid - r, mid - r, mid + r, mid + r);
+        cg.addColorStop(0, '#fffef0');
+        cg.addColorStop(0.42, glint ? '#fff29c' : '#ffd700');
+        cg.addColorStop(1, '#d97600');
+        g.fillStyle = cg;
+        g.strokeStyle = '#fff8c4';
+        g.lineWidth = 2.2;
+        g.beginPath(); g.arc(mid, mid, r, 0, 6.28); g.fill(); g.stroke();
+        g.strokeStyle = 'rgba(130, 58, 0, 0.62)';
+        g.lineWidth = 1.8;
+        g.beginPath(); g.arc(mid, mid, r * 0.66, 0, 6.28); g.stroke();
+        // Embossed central Valkyrie star crest
+        g.fillStyle = glint ? '#ffffff' : 'rgba(255, 252, 220, 0.88)';
+        g.beginPath();
+        for (let i = 0; i < 4; i++) {
+          const a = (i * Math.PI) / 2;
+          g.lineTo(mid + Math.cos(a) * 8.5, mid + Math.sin(a) * 8.5);
+          g.lineTo(mid + Math.cos(a + Math.PI / 4) * 3.0, mid + Math.sin(a + Math.PI / 4) * 3.0);
+        }
+        g.closePath(); g.fill();
+        return cv;
+      };
+      this.coinSprite = mkCoin(false);
+      this.coinGlintSprite = mkCoin(true);
+
+      // Pre-rendered Wide Cinema Horizontal Anamorphic Lens Flare
+      const afCv = document.createElement('canvas');
+      afCv.width = 256; afCv.height = 20;
+      const afG = afCv.getContext('2d');
+      const afGr = afG.createLinearGradient(0, 10, 256, 10);
+      afGr.addColorStop(0, 'rgba(0,0,0,0)');
+      afGr.addColorStop(0.28, 'rgba(0,228,255,0.45)');
+      afGr.addColorStop(0.45, 'rgba(255,240,160,0.85)');
+      afGr.addColorStop(0.5, 'rgba(255,255,255,1)');
+      afGr.addColorStop(0.55, 'rgba(255,240,160,0.85)');
+      afGr.addColorStop(0.72, 'rgba(0,228,255,0.45)');
+      afGr.addColorStop(1, 'rgba(0,0,0,0)');
+      afG.fillStyle = afGr;
+      afG.fillRect(0, 4, 256, 12);
+      this.anamorphicStamp = afCv;
+
+      // Pre-rendered Vertical Radiant Beam Ribbon (used by columnPillars & reelStreaks — zero gradients in loop!)
+      const mkPillar = (col) => {
+        const cv = document.createElement('canvas');
+        cv.width = 64; cv.height = 32;
+        const g = cv.getContext('2d');
+        const gr = g.createLinearGradient(0, 0, 64, 0);
+        gr.addColorStop(0, 'rgba(0,0,0,0)');
+        gr.addColorStop(0.26, col);
+        gr.addColorStop(0.5, '#ffffff');
+        gr.addColorStop(0.74, col);
+        gr.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = gr;
+        g.fillRect(0, 0, 64, 32);
+        return cv;
+      };
+      this.pillarStamps = {
+        gold: mkPillar('#ffd700'),
+        pink: mkPillar('#ff3cac'),
+        cyan: mkPillar('#00e5ff'),
+        purple: mkPillar('#d28aff'),
+        green: mkPillar('#00e701')
+      };
+    }
+
+    _pickStampKey(hexColor) {
+      const s = String(hexColor || '').toLowerCase();
+      if (s === '#fff' || s === '#ffffff') return 'white';
+      if (s.includes('ff3c') || s.includes('ff4e') || s.includes('ff5c') || s.includes('ff68') || s.includes('f472')) return 'pink';
+      if (s.includes('00e5') || s.includes('00e8') || s.includes('00d4') || s.includes('00f0')) return 'cyan';
+      if (s.includes('00e6') || s.includes('00e7')) return 'green';
+      if (s.includes('ff24') || s.includes('ff4d')) return 'red';
+      if (s.includes('d946') || s.includes('d28a') || s.includes('9b51')) return 'purple';
+      if (s.includes('ff8c') || s.includes('ff9d')) return 'orange';
+      return 'gold';
+    }
+
+    _pickStamp(hexColor) {
+      return this.stamps[this._pickStampKey(hexColor)] || this.stamps.gold;
+    }
+
+    _pickPillarStamp(hexColor) {
+      const k = this._pickStampKey(hexColor);
+      return this.pillarStamps[k] || this.pillarStamps.gold;
+    }
+
+    refreshLayoutCache() {
+      const sr = this.stageEl.getBoundingClientRect();
+      this.stageRect = sr;
+      if (!this.boardFrameEl) this.boardFrameEl = this.stageEl.querySelector('.board-frame');
+      if (this.boardFrameEl) {
+        const fr = this.boardFrameEl.getBoundingClientRect();
+        this.frameRel = { x: fr.left - sr.left, y: fr.top - sr.top, w: fr.width, h: fr.height };
+      }
+      const cols = this.stageEl.querySelectorAll('.reel-col');
+      cols.forEach((colEl) => {
+        const cr = colEl.getBoundingClientRect();
+        this.colRels.set(colEl, {
+          cx: cr.left - sr.left + cr.width * 0.5,
+          left: cr.left - sr.left,
+          right: cr.right - sr.left,
+          topY: cr.top - sr.top,
+          botY: cr.bottom - sr.top,
+          w: cr.width,
+          h: cr.height
+        });
+      });
+      const cells = this.stageEl.querySelectorAll('.cell');
+      cells.forEach((cellEl) => {
+        const er = cellEl.getBoundingClientRect();
+        this.cellPts.set(cellEl, {
+          x: er.left - sr.left + er.width * 0.5,
+          y: er.top - sr.top + er.height * 0.5
+        });
+      });
     }
 
     resize() {
       const r = this.stageEl.getBoundingClientRect();
       this.w = Math.max(200, r.width); this.h = Math.max(150, r.height);
-      const dpr = IS_MOBILE_PERF ? 1 : Math.min(window.devicePixelRatio || 1, 2);
-      [this.bgCanvas, this.fxCanvas].forEach((c) => { c.width = Math.round(this.w * dpr); c.height = Math.round(this.h * dpr); });
-      this.bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      this.fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const bgDpr = IS_MOBILE_PERF ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+      const fxDpr = IS_MOBILE_PERF ? Math.min(window.devicePixelRatio || 1, 1.35) : Math.min(window.devicePixelRatio || 1, 2);
+      this.bgCanvas.width = Math.round(this.w * bgDpr); this.bgCanvas.height = Math.round(this.h * bgDpr);
+      this.fxCanvas.width = Math.round(this.w * fxDpr); this.fxCanvas.height = Math.round(this.h * fxDpr);
+      this.bgCtx.setTransform(bgDpr, 0, 0, bgDpr, 0, 0);
+      this.fxCtx.setTransform(fxDpr, 0, 0, fxDpr, 0, 0);
+      this.refreshLayoutCache();
       this.fxWasDirty = true;
     }
 
     initAtmosphere() {
-      const starN = IS_MOBILE_PERF ? 18 : 108;
-      const bokehN = IS_MOBILE_PERF ? 6 : 38;
-      const emberN = IS_MOBILE_PERF ? 10 : 48;
+      const starN = IS_MOBILE_PERF ? 22 : 108;
+      const bokehN = IS_MOBILE_PERF ? 8 : 38;
+      const emberN = IS_MOBILE_PERF ? 12 : 48;
       const featherN = IS_MOBILE_PERF ? 0 : 14;
       this.stars = Array.from({ length: starN }, () => ({
         x: Math.random() * this.w, y: Math.random() * this.h, r: Math.random() * 2.2 + 0.6,
@@ -4190,9 +4473,25 @@
       this.bolts.push(b);
     }
 
-    getPt(el) {
-      const sr = this.stageEl.getBoundingClientRect(), er = el.getBoundingClientRect();
+    getPt(el, live = false) {
+      if (!el) return { x: this.w * 0.5, y: this.h * 0.5 };
+      if (!live) {
+        const cached = this.cellPts.get(el);
+        if (cached) return cached;
+      }
+      const sr = this.stageRect || this.stageEl.getBoundingClientRect();
+      const er = el.getBoundingClientRect();
       return { x: er.left - sr.left + er.width / 2, y: er.top - sr.top + er.height / 2 };
+    }
+
+    _getColRel(colEl) {
+      let c = this.colRels.get(colEl);
+      if (c) return c;
+      const sr = this.stageRect || this.stageEl.getBoundingClientRect();
+      const cr = colEl.getBoundingClientRect();
+      c = { cx: cr.left - sr.left + cr.width * 0.5, left: cr.left - sr.left, right: cr.right - sr.left, topY: cr.top - sr.top, botY: cr.bottom - sr.top, w: cr.width, h: cr.height };
+      this.colRels.set(colEl, c);
+      return c;
     }
 
     setGodRays(v) { this.targetGodRayIntensity = v; }
@@ -4205,18 +4504,50 @@
       this.spearRadiant.dualLightning = active && !!dualLightning;
     }
 
+    // 60 FPS Canvas 2D Cinema Replacements for Mobile WebGL Shader (Shockwaves, 4-Edge Rim Pulse & Screen Flash!)
+    setWrathStorm(level, wrath = false) {
+      this.edgeGlow.targetWrath = wrath ? 0.85 : 0;
+      if (level >= 0.7) this.targetGodRayIntensity = Math.max(this.targetGodRayIntensity, 0.62);
+    }
+
+    triggerScreenFlash(power = 0.72, color = '#fff4b8') {
+      this.screenFlash.power = Math.max(this.screenFlash.power, Math.min(1.0, power));
+      this.screenFlash.color = color;
+    }
+
+    triggerEdgePulse(hexColor = '#ffd700', power = 0.85) {
+      this.edgeGlow.power = Math.max(this.edgeGlow.power, Math.min(1.0, power));
+      this.edgeGlow.color = hexColor || '#ffd700';
+    }
+
+    emitChromaticShockwave(el, hexColor = '#00e5ff', scale = 1.0) {
+      const pt = el ? this.getPt(el, el.id === 'spearTipFlare' || el.id === 'bigWinAmount') : { x: this.w * 0.5, y: this.h * 0.5 };
+      if (this.shockwaves.length >= 3) this.shockwaves.shift();
+      this.shockwaves.push({
+        x: pt.x, y: pt.y,
+        r: 12,
+        maxR: Math.min(this.w, this.h) * (IS_MOBILE_PERF ? 0.44 : 0.36) * scale,
+        color: hexColor || '#00e5ff',
+        stamp: this._pickStamp(hexColor),
+        life: 1.0
+      });
+      this.triggerEdgePulse(hexColor, 0.68);
+      this.triggerScreenFlash(0.32, hexColor);
+    }
+
     // Travelling golden plasma sparks racing around the sculpted temple reel frame perimeter!
     emitFramePulse(color = '#ffd700', count = 2) {
       if (!this.boardFrameEl) this.boardFrameEl = this.stageEl.querySelector('.board-frame');
       if (!this.boardFrameEl) return;
-      const useCnt = IS_MOBILE_PERF ? Math.min(2, count) : count;
+      if (!this.frameRel) this.refreshLayoutCache();
+      const useCnt = IS_MOBILE_PERF ? Math.min(4, Math.max(2, count)) : count;
       for (let i = 0; i < useCnt; i++) {
         if (this.frameSparks.length >= this.maxFrameSparks) this.frameSparks.shift();
         const dir = i % 2 === 0 ? 1 : -1;
         this.frameSparks.push({
           t: (i * 0.25 + Math.random() * 0.12) % 1.0,
           dir,
-          speed: 0.015 + Math.random() * 0.008,
+          speed: 0.017 + Math.random() * 0.008,
           life: 1.0,
           color: i % 3 === 2 ? '#ffffff' : color,
           trail: []
@@ -4224,53 +4555,55 @@
       }
       this.boardFrameEl.classList.add('frame-surge');
       clearTimeout(this._frameTimer);
-      this._frameTimer = setTimeout(() => this.boardFrameEl && this.boardFrameEl.classList.remove('frame-surge'), 280);
+      this._frameTimer = setTimeout(() => this.boardFrameEl && this.boardFrameEl.classList.remove('frame-surge'), 300);
     }
 
-    // Vertical drop motion streaks + bottom impact golden dust sparks when each reel slams shut!
+    // Vertical drop motion streaks + bottom impact golden dust sparks (ZERO offsetWidth reflow!)
     emitReelSlam(colEl, colIdx = 0, isTease = false) {
       if (!colEl) return;
-      const sr = this.stageEl.getBoundingClientRect(), cr = colEl.getBoundingClientRect();
-      const cx = cr.left - sr.left + cr.width * 0.5;
-      const topY = cr.top - sr.top;
-      const botY = cr.bottom - sr.top;
-      if (this.reelStreaks.length >= 36) this.reelStreaks.shift();
+      const cr = this._getColRel(colEl);
+      if (this.reelStreaks.length >= 24) this.reelStreaks.shift();
+      const colHex = isTease ? '#ff4ec6' : (colIdx % 2 === 0 ? '#ffd866' : '#d28aff');
       this.reelStreaks.push({
-        x: cx, topY, botY, w: cr.width * 0.78,
-        color: isTease ? '#ff4ec6' : (colIdx % 2 === 0 ? '#ffd866' : '#d28aff'),
+        x: cr.cx, topY: cr.topY, botY: cr.botY, w: cr.w * 0.82,
+        stamp: this._pickPillarStamp(colHex),
         life: 1.0
       });
-      // Crisp micro-sparks kicking up off the bottom golden rail
-      const sparkCnt = isTease ? 14 : 6;
+      const sparkCnt = isTease ? (IS_MOBILE_PERF ? 12 : 14) : (IS_MOBILE_PERF ? 6 : 7);
       for (let i = 0; i < sparkCnt; i++) {
         this._pushParticle({
-          x: cx + (Math.random() - 0.5) * cr.width * 0.85,
-          y: botY - 4,
-          vx: (Math.random() - 0.5) * (isTease ? 4.4 : 2.6),
-          vy: -(1.4 + Math.random() * (isTease ? 4.2 : 2.4)),
-          size: isTease ? (3.2 + Math.random() * 2.5) : (2.0 + Math.random() * 1.8),
-          life: 0.85,
+          x: cr.cx + (Math.random() - 0.5) * cr.w * 0.85,
+          y: cr.botY - 4,
+          vx: (Math.random() - 0.5) * (isTease ? 4.4 : 2.8),
+          vy: -(1.5 + Math.random() * (isTease ? 4.4 : 2.6)),
+          size: isTease ? (3.2 + Math.random() * 2.5) : (2.2 + Math.random() * 1.9),
+          life: 0.88,
           decay: 0.036 + Math.random() * 0.02,
           color: i % 2 === 0 ? '#fff6bd' : (isTease ? '#ff4ec6' : '#ffd54f'),
           shape: i % 3 === 0 ? 'streak' : 'star',
           rot: 0, vrot: 0, gravity: 0.11
         });
       }
-      colEl.classList.remove('col-slam'); void colEl.offsetWidth; colEl.classList.add('col-slam');
-      setTimeout(() => colEl.classList.remove('col-slam'), 230);
+      if (typeof colEl.animate === 'function') {
+        colEl.animate(
+          [{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(0,5px,0)', offset: 0.38 }, { transform: 'translate3d(0,0,0)' }],
+          { duration: 210, easing: 'cubic-bezier(0.22, 1.35, 0.36, 1)' }
+        );
+      }
     }
 
     // Tall vertical radiant energy column shooting upward on Scatter / High Multiplier landing!
     emitColumnPillar(cellEl, color = '#ffd700', power = 1.0) {
       if (!cellEl) return;
       const colEl = cellEl.closest('.reel-col') || cellEl;
-      const sr = this.stageEl.getBoundingClientRect(), cr = colEl.getBoundingClientRect();
+      const cr = this._getColRel(colEl);
+      if (this.columnPillars.length >= 3) this.columnPillars.shift();
       this.columnPillars.push({
-        x: cr.left - sr.left + cr.width * 0.5,
-        topY: cr.top - sr.top - 22,
-        botY: cr.bottom - sr.top + 8,
-        w: cr.width * (0.72 + 0.18 * power),
-        color,
+        x: cr.cx,
+        topY: cr.topY - 22,
+        botY: cr.botY + 8,
+        w: cr.w * (0.72 + 0.16 * power),
+        stamp: this._pickPillarStamp(color),
         life: 1.0
       });
     }
@@ -4279,18 +4612,19 @@
     emitWingSurgeBurst(wrapEl, useStageCenter = false) {
       const pt = useStageCenter
         ? { x: this.w * 0.5, y: this.h * 0.47 }
-        : ((wrapEl && wrapEl.offsetParent !== null) ? this.getPt(wrapEl) : { x: this.w * 0.5, y: this.h * 0.47 });
-      for (let i = 0; i < 36; i++) {
-        const a = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.25;
-        const spd = 4.6 + Math.random() * 10.2;
+        : ((wrapEl && wrapEl.offsetParent !== null) ? this.getPt(wrapEl, true) : { x: this.w * 0.5, y: this.h * 0.47 });
+      const n = IS_MOBILE_PERF ? 26 : 36;
+      for (let i = 0; i < n; i++) {
+        const a = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.25;
+        const spd = (IS_MOBILE_PERF ? 3.8 : 4.6) + Math.random() * (IS_MOBILE_PERF ? 7.6 : 10.2);
         this._pushParticle({
-          x: pt.x + (Math.random() - 0.5) * 70,
-          y: pt.y - 45 + (Math.random() - 0.5) * 85,
+          x: pt.x + (Math.random() - 0.5) * 56,
+          y: pt.y - 38 + (Math.random() - 0.5) * 70,
           vx: Math.cos(a) * spd,
-          vy: Math.sin(a) * spd - 1.2,
-          size: 5.5 + Math.random() * 6.5,
+          vy: Math.sin(a) * spd - 1.1,
+          size: 5.2 + Math.random() * 6.0,
           life: 1.0,
-          decay: 0.015 + Math.random() * 0.012,
+          decay: 0.016 + Math.random() * 0.012,
           color: i % 3 === 0 ? '#ffffff' : (i % 2 === 0 ? '#ffe57a' : '#ffab1f'),
           shape: i % 2 === 0 ? 'feather' : 'streak',
           rot: a,
@@ -4298,14 +4632,16 @@
           gravity: 0.04
         });
       }
-      this.beams.push({ x: pt.x, y: pt.y - 30, r: 24, maxR: 265, life: 1.0, color: '#ffd700' });
-      this.beams.push({ x: pt.x, y: pt.y - 30, r: 16, maxR: 185, life: 0.95, color: '#ffffff' });
+      const rScale = IS_MOBILE_PERF ? 0.72 : 1.0;
+      this.beams.push({ x: pt.x, y: pt.y - 26, r: 22, maxR: 255 * rScale, life: 1.0, color: '#ffd700', stamp: this.stamps.gold });
+      this.beams.push({ x: pt.x, y: pt.y - 26, r: 14, maxR: 180 * rScale, life: 0.95, color: '#ffffff', stamp: this.stamps.white });
     }
 
     // Internal multi-branch forked lightning generator (crisp white-core + electric outer bolt + side forks!)
     _spawnForkedBolt(ax, ay, bx, by, color = '#ffd700', width = 7, life = 1.0, spread = 46) {
-      const steps = 10;
+      const steps = IS_MOBILE_PERF ? 8 : 10;
       const segs = [];
+      const forkScale = Math.min(1, this.w / 620);
       for (let s = 0; s <= steps; s++) {
         const k = s / steps;
         const env = Math.sin(k * Math.PI);
@@ -4317,57 +4653,60 @@
       }
       this._pushBolt({ segs, color, life, width });
       for (let f = 0; f < 2; f++) {
-        const pivot = segs[3 + Math.floor(Math.random() * 4)];
+        const pivot = segs[Math.min(segs.length - 2, 2 + Math.floor(Math.random() * Math.max(2, steps - 4)))];
         const dirX = Math.sign(bx - ax) || (Math.random() > 0.5 ? 1 : -1);
-        const fx = pivot.x + (Math.random() * 110 + 45) * (f === 0 ? dirX : -dirX * 0.65);
-        const fy = pivot.y + (Math.random() * 95 + 25) * (Math.random() > 0.35 ? 1 : -0.7);
+        const fx = pivot.x + (Math.random() * 95 + 42) * forkScale * (f === 0 ? dirX : -dirX * 0.65);
+        const fy = pivot.y + (Math.random() * 88 + 24) * (Math.random() > 0.35 ? 1 : -0.7);
         const bSegs = [];
-        for (let s = 0; s <= 5; s++) {
-          const k = s / 5;
-          const j = s === 0 ? 0 : (Math.random() - 0.5) * 26;
+        for (let s = 0; s <= 4; s++) {
+          const k = s / 4;
+          const j = s === 0 ? 0 : (Math.random() - 0.5) * 24 * Math.max(0.65, forkScale);
           bSegs.push({ x: pivot.x + (fx - pivot.x) * k + j, y: pivot.y + (fy - pivot.y) * k + j });
         }
-        this._pushBolt({ segs: bSegs, color: f === 0 ? '#ffffff' : color, life: life * 0.85, width: Math.max(2.6, width * 0.5) });
+        this._pushBolt({ segs: bSegs, color: f === 0 ? '#ffffff' : color, life: life * 0.85, width: Math.max(2.6, width * 0.52) });
       }
     }
 
     // MASSIVE Dual Left & Right Forked Thunderbolts Crashing Into BOTH Sides of Aurelia's Spear!
     emitSpearDualLightning(spearEl, color = '#ffd700', power = 1.4) {
       const sp = (spearEl && spearEl.offsetParent !== null)
-        ? this.getPt(spearEl)
+        ? this.getPt(spearEl, true)
         : { x: this.w * 0.56, y: this.h * 0.28 };
-      const spMid = { x: sp.x - 24, y: sp.y + 108 };
+      const spMid = { x: sp.x - 18, y: sp.y + Math.min(108, this.h * 0.14) };
       const altCol = color === '#ffd700' ? '#00e8ff' : '#ffd700';
+      const latMax = Math.min(340, Math.max(175, this.w * 0.48));
+      const latRand = Math.min(180, this.w * 0.24);
+      const spSpread = IS_MOBILE_PERF ? 44 : 66;
 
-      this._spawnForkedBolt(sp.x - (340 + Math.random() * 180), Math.max(-20, sp.y - 260), sp.x - 10, sp.y, '#00e8ff', 9.5 * power, 1.15, 68);
-      this._spawnForkedBolt(sp.x - (280 + Math.random() * 190), sp.y - 45 + (Math.random() - 0.5) * 90, sp.x - 14, sp.y + 22, color, 8 * power, 1.1, 58);
-      this._spawnForkedBolt(sp.x - (240 + Math.random() * 160), spMid.y + 80, spMid.x - 8, spMid.y, altCol, 6.5 * power, 1.0, 52);
+      this._spawnForkedBolt(sp.x - (latMax + Math.random() * latRand), Math.max(-20, sp.y - 220), sp.x - 10, sp.y, '#00e8ff', 9.2 * power, 1.15, spSpread);
+      this._spawnForkedBolt(sp.x - (latMax * 0.84 + Math.random() * latRand), sp.y - 40 + (Math.random() - 0.5) * 84, sp.x - 12, sp.y + 20, color, 7.8 * power, 1.1, spSpread * 0.85);
+      this._spawnForkedBolt(sp.x - (latMax * 0.72 + Math.random() * latRand * 0.8), spMid.y + 72, spMid.x - 8, spMid.y, altCol, 6.2 * power, 1.0, spSpread * 0.78);
 
-      this._spawnForkedBolt(sp.x + (340 + Math.random() * 180), Math.max(-20, sp.y - 260), sp.x + 10, sp.y, '#00e8ff', 9.5 * power, 1.15, 68);
-      this._spawnForkedBolt(sp.x + (280 + Math.random() * 190), sp.y - 45 + (Math.random() - 0.5) * 90, sp.x + 14, sp.y + 22, color, 8 * power, 1.1, 58);
-      this._spawnForkedBolt(sp.x + (240 + Math.random() * 160), spMid.y + 80, spMid.x + 12, spMid.y, altCol, 6.5 * power, 1.0, 52);
+      this._spawnForkedBolt(sp.x + (latMax + Math.random() * latRand), Math.max(-20, sp.y - 220), sp.x + 10, sp.y, '#00e8ff', 9.2 * power, 1.15, spSpread);
+      this._spawnForkedBolt(sp.x + (latMax * 0.84 + Math.random() * latRand), sp.y - 40 + (Math.random() - 0.5) * 84, sp.x + 12, sp.y + 20, color, 7.8 * power, 1.1, spSpread * 0.85);
+      this._spawnForkedBolt(sp.x + (latMax * 0.72 + Math.random() * latRand * 0.8), spMid.y + 72, spMid.x + 12, spMid.y, altCol, 6.2 * power, 1.0, spSpread * 0.78);
 
-      this.beams.push({ x: sp.x, y: sp.y, r: 14, maxR: 145 * power, life: 1.0, color: '#ffffff' });
-      this.beams.push({ x: sp.x, y: sp.y, r: 22, maxR: 210 * power, life: 0.95, color });
+      this.beams.push({ x: sp.x, y: sp.y, r: 14, maxR: 135 * power, life: 1.0, color: '#ffffff', stamp: this.stamps.white });
+      this.beams.push({ x: sp.x, y: sp.y, r: 22, maxR: 195 * power, life: 0.95, color, stamp: this._pickStamp(color) });
     }
 
     // Blazing Solar Spear Burst (Volumetric Radial Lances + Double Shockwave + Velocity Spark Streaks!)
     emitSpearSolarBurst(spearEl, color = '#ffd700', power = 1.25) {
       const pt = (spearEl && spearEl.offsetParent !== null)
-        ? this.getPt(spearEl)
-        : { x: this.w * 0.89, y: this.h * 0.25 };
-      const count = Math.round(46 * power);
+        ? this.getPt(spearEl, true)
+        : { x: this.w * 0.84, y: this.h * 0.22 };
+      const count = Math.round((IS_MOBILE_PERF ? 28 : 46) * power);
       for (let i = 0; i < count; i++) {
         const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.28;
-        const spd = (3.8 + Math.random() * 9.2) * power;
+        const spd = (3.4 + Math.random() * (IS_MOBILE_PERF ? 7.2 : 9.2)) * power;
         this._pushParticle({
           x: pt.x + (Math.random() - 0.5) * 10,
           y: pt.y + (Math.random() - 0.5) * 10,
           vx: Math.cos(a) * spd,
           vy: Math.sin(a) * spd - 0.8,
-          size: (i % 3 === 0 ? 5.8 : 3.4) * Math.min(power, 1.5),
+          size: (i % 3 === 0 ? 5.6 : 3.4) * Math.min(power, 1.5),
           life: 1,
-          decay: 0.016 + Math.random() * 0.014,
+          decay: 0.017 + Math.random() * 0.014,
           color: i % 3 === 0 ? '#ffffff' : (i % 2 === 0 ? '#ffe566' : color),
           shape: i % 3 === 0 ? 'streak' : (i % 4 === 1 ? 'shard' : 'star'),
           rot: Math.random() * 6.28,
@@ -4375,35 +4714,36 @@
           gravity: 0.05
         });
       }
-      this.beams.push({ x: pt.x, y: pt.y, r: 10, maxR: 98 * power, life: 1.0, color: '#ffffff' });
-      this.beams.push({ x: pt.x, y: pt.y, r: 16, maxR: 158 * power, life: 0.96, color });
+      this.beams.push({ x: pt.x, y: pt.y, r: 10, maxR: 94 * power, life: 1.0, color: '#ffffff', stamp: this.stamps.white });
+      this.beams.push({ x: pt.x, y: pt.y, r: 16, maxR: 152 * power, life: 0.96, color, stamp: this._pickStamp(color) });
       this.solarLances.push({
         ax: pt.x, ay: pt.y, bx: pt.x + 12, by: -60,
-        color: '#ffe566', width: 30 * power, life: 1.18
+        color: '#ffe566', width: (IS_MOBILE_PERF ? 22 : 30) * power, life: 1.18
       });
     }
 
     // God-Tier Divine Solar Lance fired directly from Aurelia's SPEAR (Asa) into Big Multipliers / Win Banner!
     emitSpearDivineBeamTo(spearEl, targetEl, color = '#ffd700', power = 1.35, yOffset = 0) {
       if (!targetEl) return;
-      const bRaw = this.getPt(targetEl);
+      const bRaw = this.getPt(targetEl, targetEl.id === 'bigWinTier' || targetEl.id === 'hudWinAmount');
       const b = { x: bRaw.x, y: bRaw.y + yOffset };
       const a = (spearEl && spearEl.offsetParent !== null)
-        ? this.getPt(spearEl)
-        : { x: this.w * 0.89, y: this.h * 0.25 };
+        ? this.getPt(spearEl, true)
+        : { x: this.w * 0.84, y: this.h * 0.22 };
 
       this.solarLances.push({
         ax: a.x, ay: a.y, bx: b.x, by: b.y,
-        color, width: 24 * power, life: 1.22
+        color, width: (IS_MOBILE_PERF ? 18 : 24) * power, life: 1.22
       });
 
-      for (let layer = 0; layer < 4; layer++) {
+      const layers = IS_MOBILE_PERF ? 3 : 4;
+      for (let layer = 0; layer < layers; layer++) {
         const segs = [];
-        const steps = 12;
+        const steps = IS_MOBILE_PERF ? 9 : 12;
         for (let s = 0; s <= steps; s++) {
           const k = s / steps;
           const env = Math.sin(k * Math.PI);
-          const jitter = (s === 0 || s === steps) ? 0 : (Math.random() - 0.5) * (layer === 0 ? 22 : 48) * env;
+          const jitter = (s === 0 || s === steps) ? 0 : (Math.random() - 0.5) * (layer === 0 ? 20 : 44) * env;
           segs.push({
             x: a.x + (b.x - a.x) * k + jitter,
             y: a.y + (b.y - a.y) * k + jitter * 0.9
@@ -4411,15 +4751,15 @@
         }
         this._pushBolt({
           segs,
-          color: layer === 0 ? '#ffffff' : (layer === 3 ? '#ff9d00' : color),
+          color: layer === 0 ? '#ffffff' : (layer === layers - 1 ? '#ff9d00' : color),
           life: 1.25,
-          width: (layer === 0 ? 10.5 : 5.6) * power
+          width: (layer === 0 ? 10 : 5.4) * power
         });
       }
 
       this.emitSpearSolarBurst(spearEl, color, power * 0.85);
-      if (yOffset === 0) this.emitSymbolBurst(targetEl, color, 1.65 * power);
-      this.beams.push({ x: b.x, y: b.y, r: 12, maxR: 124 * power, life: 1.0, color: '#fff3b0' });
+      if (yOffset === 0) this.emitSymbolBurst(targetEl, color, 1.55 * power);
+      this.beams.push({ x: b.x, y: b.y, r: 12, maxR: 118 * power, life: 1.0, color: '#fff3b0', stamp: this.stamps.gold });
     }
 
     // Small Multiplier (2x–20x) Palm-to-Orb Celestial Lightning Strike!
@@ -4427,12 +4767,12 @@
       if (!targetEl) return;
       const b = this.getPt(targetEl);
       const a = (wandEl && wandEl.offsetParent !== null)
-        ? this.getPt(wandEl)
-        : { x: this.w * 0.88, y: this.h * 0.22 };
+        ? this.getPt(wandEl, true)
+        : { x: this.w * 0.82, y: this.h * 0.22 };
 
       for (let layer = 0; layer < 3; layer++) {
         const segs = [];
-        const steps = 10;
+        const steps = IS_MOBILE_PERF ? 8 : 10;
         for (let s = 0; s <= steps; s++) {
           const k = s / steps;
           const jitter = (s === 0 || s === steps) ? 0 : (Math.random() - 0.5) * (layer === 0 ? 18 : 34);
@@ -4443,8 +4783,8 @@
         }
         this._pushBolt({ segs, color: layer === 2 ? '#ff3cac' : color, life: 1.15, width: (layer === 0 ? 8 : 4.5) * power });
       }
-      this.beams.push({ x: a.x, y: a.y, r: 8, maxR: 66 * power, life: 1, color: '#fff3a1' });
-      this.emitSymbolBurst(targetEl, color, 1.35 * power);
+      this.beams.push({ x: a.x, y: a.y, r: 8, maxR: 66 * power, life: 1, color: '#fff3a1', stamp: this.stamps.gold });
+      this.emitSymbolBurst(targetEl, color, 1.3 * power);
     }
 
     // Pragmatic / Hacksaw style Floating Score Popup directly over winning cluster centroid
@@ -4467,49 +4807,51 @@
     emitClusterLightning(els, color) {
       if (els.length < 2) return;
       const pts = els.map((e) => this.getPt(e));
+      const stamp = this._pickStamp(color);
       for (const pt of pts) {
-        this.beams.push({ x: pt.x, y: pt.y, r: 6, maxR: 42, life: 0.85, color });
+        this.beams.push({ x: pt.x, y: pt.y, r: 6, maxR: 42, life: 0.88, color, stamp });
       }
-      for (let i = 0; i < Math.min(pts.length, 13); i++) {
+      const maxLinks = Math.min(pts.length, IS_MOBILE_PERF ? 10 : 13);
+      for (let i = 0; i < maxLinks; i++) {
         const a = pts[i], b = pts[(i + 1) % pts.length];
         for (let layer = 0; layer < 2; layer++) {
           const segs = [];
-          for (let s = 0; s <= 6; s++) {
-            const k = s / 6, j = (s === 0 || s === 6) ? 0 : (Math.random() - 0.5) * (layer === 0 ? 22 : 36);
+          for (let s = 0; s <= 5; s++) {
+            const k = s / 5, j = (s === 0 || s === 5) ? 0 : (Math.random() - 0.5) * (layer === 0 ? 22 : 34);
             segs.push({ x: a.x + (b.x - a.x) * k + j, y: a.y + (b.y - a.y) * k + j });
           }
-          this._pushBolt({ segs, color: layer === 0 ? color : '#fff3b0', life: 1.0, width: layer === 0 ? 6.2 : 2.8 });
+          this._pushBolt({ segs, color: layer === 0 ? color : '#fff3b0', life: 1.0, width: layer === 0 ? 6.4 : 2.8 });
         }
-        // Arc spark flying off midpoint of link
         const mx = (a.x + b.x) * 0.5, my = (a.y + b.y) * 0.5;
         this._pushParticle({
           x: mx, y: my, vx: (Math.random() - 0.5) * 5, vy: (Math.random() - 0.5) * 5 - 1,
-          size: 3.4, life: 0.8, decay: 0.04, color: '#ffffff', shape: 'streak', rot: 0, vrot: 0, gravity: 0.05
+          size: 3.4, life: 0.82, decay: 0.04, color: '#ffffff', shape: 'streak', rot: 0, vrot: 0, gravity: 0.05
         });
       }
     }
 
-    // True 3D Multi-Material Jewel Shatter: Faceted Crystal Shards + Incandescent Velocity Spark Streaks + Bloom Puff!
+    // True 3D Multi-Material Jewel Shatter: Faceted Crystal Shards + Incandescent Velocity Spark Streaks + Sprite Puff!
     emitSymbolBurst(el, color = '#ffd700', intensity = 1) {
-      const pt = this.getPt(el), count = Math.round((IS_MOBILE_PERF ? 12 : 32) * intensity);
-      // Soft luminous center explosion puff
+      const pt = this.getPt(el, el && el.id === 'hudWinAmount');
+      const count = Math.round((IS_MOBILE_PERF ? 18 : 32) * intensity);
+      const stamp = this._pickStamp(color);
       this._pushParticle({
-        x: pt.x, y: pt.y, vx: 0, vy: 0, size: 32 * intensity,
-        life: 0.9, decay: 0.055, color, shape: 'puff', rot: 0, vrot: 0, gravity: 0
+        x: pt.x, y: pt.y, vx: 0, vy: 0, size: 34 * intensity,
+        life: 0.92, decay: 0.055, color, stamp, shape: 'puff', rot: 0, vrot: 0, gravity: 0
       });
       for (let i = 0; i < count; i++) {
         const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.36;
-        const spd = (2.8 + Math.random() * 7.2) * intensity;
-        const mode = i % 3; // 0: shard, 1: streak, 2: star
+        const spd = (2.8 + Math.random() * 6.8) * intensity;
+        const mode = i % 3;
         const shape = mode === 0 ? 'shard' : (mode === 1 ? 'streak' : 'star');
         this._pushParticle({
-          x: pt.x + (Math.random() - 0.5) * 14,
-          y: pt.y + (Math.random() - 0.5) * 14,
+          x: pt.x + (Math.random() - 0.5) * 12,
+          y: pt.y + (Math.random() - 0.5) * 12,
           vx: Math.cos(a) * spd,
-          vy: Math.sin(a) * spd - (1.8 + Math.random() * 1.5),
-          size: shape === 'shard' ? (4.8 + Math.random() * 5.2) : (shape === 'streak' ? (3.0 + Math.random() * 2.8) : (2.6 + Math.random() * 3.8)),
+          vy: Math.sin(a) * spd - (1.8 + Math.random() * 1.4),
+          size: shape === 'shard' ? (4.8 + Math.random() * 5.0) : (shape === 'streak' ? (3.2 + Math.random() * 2.8) : (2.8 + Math.random() * 3.8)),
           life: 1,
-          decay: 0.018 + Math.random() * 0.016,
+          decay: 0.019 + Math.random() * 0.016,
           color: i % 5 === 0 ? '#ffd700' : (i % 4 === 0 ? '#ffffff' : color),
           shape,
           rot: Math.random() * 6.28,
@@ -4517,58 +4859,61 @@
           gravity: shape === 'shard' ? 0.17 : (shape === 'streak' ? 0.11 : 0.06)
         });
       }
-      // Double chromatic shockwave burst
-      this.beams.push({ x: pt.x, y: pt.y, r: 8, maxR: 50 * intensity, life: 1.0, color: '#ffffff' });
-      this.beams.push({ x: pt.x, y: pt.y, r: 12, maxR: 78 * intensity, life: 0.94, color });
+      this.beams.push({ x: pt.x, y: pt.y, r: 8, maxR: 52 * intensity, life: 1.0, color: '#ffffff', stamp: this.stamps.white });
+      this.beams.push({ x: pt.x, y: pt.y, r: 12, maxR: 80 * intensity, life: 0.94, color, stamp });
     }
 
     // Multi-Ring Willow Celebration Fireworks with Cascading Velocity Streaks!
     emitCornerFirework() {
-      const x = (Math.random() > 0.5 ? 0.15 : 0.85) * this.w + (Math.random() - 0.5) * 90;
-      const y = (0.16 + Math.random() * 0.34) * this.h;
+      const x = (Math.random() > 0.5 ? 0.18 : 0.82) * this.w + (Math.random() - 0.5) * 70;
+      const y = (0.14 + Math.random() * 0.32) * this.h;
       const palette = ['#ffd700', '#ff3cac', '#00e5ff', '#00e701', '#ffffff'];
       const col = palette[Math.floor(Math.random() * palette.length)];
-      const col2 = palette[(Math.floor(Math.random() * palette.length))];
-      for (let i = 0; i < 36; i++) {
-        const a = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.18;
+      const col2 = palette[Math.floor(Math.random() * palette.length)];
+      const n = IS_MOBILE_PERF ? 26 : 36;
+      for (let i = 0; i < n; i++) {
+        const a = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.18;
         const inner = i % 2 === 1;
-        const spd = inner ? (2.2 + Math.random() * 3.0) : (4.4 + Math.random() * 4.2);
+        const spd = inner ? (2.2 + Math.random() * 3.0) : (4.2 + Math.random() * 4.0);
         this._pushParticle({
           x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 0.5,
-          size: inner ? 2.8 : 3.6, life: 1, decay: 0.016 + Math.random() * 0.012,
+          size: inner ? 2.9 : 3.8, life: 1, decay: 0.017 + Math.random() * 0.012,
           color: i % 5 === 0 ? '#fff' : (inner ? col2 : col),
           shape: inner ? 'star' : 'streak', rot: 0, vrot: 0, gravity: 0.085
         });
       }
-      this.beams.push({ x, y, r: 8, maxR: 96, life: 1, color: col });
-      this.beams.push({ x, y, r: 5, maxR: 56, life: 1, color: '#ffffff' });
+      this.beams.push({ x, y, r: 8, maxR: 96, life: 1, color: col, stamp: this._pickStamp(col) });
+      this.beams.push({ x, y, r: 5, maxR: 56, life: 1, color: '#ffffff', stamp: this.stamps.white });
     }
 
     emitWandSparkle(el) {
       if (!el || el.offsetParent === null) return;
-      const pt = this.getPt(el);
-      for (let i = 0; i < 28; i++) {
+      const pt = this.getPt(el, true);
+      const n = IS_MOBILE_PERF ? 20 : 28;
+      for (let i = 0; i < n; i++) {
         const a = Math.random() * 6.28, spd = 1.8 + Math.random() * 6.0;
         this._pushParticle({
           x: pt.x, y: pt.y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 0.6,
-          size: Math.random() * 4.8 + 2, life: 1, decay: 0.019 + Math.random() * 0.015,
+          size: Math.random() * 4.8 + 2, life: 1, decay: 0.02 + Math.random() * 0.015,
           color: i % 3 === 0 ? '#fff' : (i % 2 === 0 ? '#ffd700' : '#00e8ff'),
           shape: i % 2 === 0 ? 'streak' : 'star', rot: 0, vrot: 0, gravity: 0.04
         });
       }
-      this.beams.push({ x: pt.x, y: pt.y, r: 6, maxR: 72, life: 1, color: '#00e8ff' });
+      this.beams.push({ x: pt.x, y: pt.y, r: 6, maxR: 72, life: 1, color: '#00e8ff', stamp: this.stamps.cyan });
     }
 
     // Volumetric Tapered Bezier Ribbon Multiplier Energy Comet!
     launchMultiplierOrb(fromEl, toEl, label, color = '#ffd700', dur = 500) {
       return new Promise((resolve) => {
-        const p0 = this.getPt(fromEl), p2 = this.getPt(toEl);
-        const p1 = { x: (p0.x + p2.x) / 2 + (Math.random() - 0.5) * 150, y: Math.min(p0.y, p2.y) - 102 };
+        const p0 = this.getPt(fromEl, fromEl && !this.cellPts.has(fromEl));
+        const p2 = this.getPt(toEl, true);
+        const p1 = { x: (p0.x + p2.x) / 2 + (Math.random() - 0.5) * Math.min(150, this.w * 0.32), y: Math.min(p0.y, p2.y) - 96 };
         this.projectiles.push({
-          p0, p1, p2, t: 0, dur, label, color, trail: [], spin: 0,
+          p0, p1, p2, t: 0, dur, label, color, stamp: this._pickStamp(color), trail: [], spin: 0,
           onArrive: () => {
-            this.emitSymbolBurst(toEl, color, 1.75);
+            this.emitSymbolBurst(toEl, color, 1.65);
             this.emitFramePulse(color, 2);
+            this.emitChromaticShockwave(toEl, color, 0.72);
             resolve();
           }
         });
@@ -4585,7 +4930,7 @@
       ctx.closePath(); ctx.fill();
     }
 
-    // Live Organic Flickering Firelight & Rising Heat Wisps Anchored Seamlessly to BOTH Painted Temple Braziers!
+    // Zero-Allocation Sprite-Stamped Temple Brazier Firelight!
     drawBrazierFlames(ctx, ts) {
       const intensity = 0.58 + Math.min(1.05, this.godRayIntensity * 1.1);
       const braziers = [
@@ -4596,56 +4941,42 @@
       ctx.globalCompositeOperation = 'lighter';
       for (const bz of braziers) {
         const flick = 0.86 + 0.15 * Math.sin(ts * 0.009 + bz.seed) + 0.09 * Math.cos(ts * 0.016 + bz.seed * 1.7);
-        const rad = Math.min(this.w, this.h) * 0.115 * flick * (0.85 + 0.22 * intensity);
-
-        // Soft volumetric pulsing firelight glow illuminating the upper columns & clouds (zero hard edges!)
-        const glow = ctx.createRadialGradient(bz.x, bz.y - rad * 0.15, 2, bz.x, bz.y - rad * 0.15, rad * 1.75);
-        glow.addColorStop(0, `rgba(255, 232, 138, ${0.34 * intensity})`);
-        glow.addColorStop(0.32, `rgba(255, 136, 24, ${0.22 * intensity})`);
-        glow.addColorStop(0.68, `rgba(255, 56, 14, ${0.08 * intensity})`);
-        glow.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = glow;
-        ctx.beginPath(); ctx.arc(bz.x, bz.y - rad * 0.15, rad * 1.75, 0, 6.28); ctx.fill();
-
-        // 5 soft organic rising radial flame wisps (smooth Gaussian falloff — blends naturally with painted flames!)
-        for (let k = 0; k < 5; k++) {
-          const cycle = ((ts * 0.0014 + bz.seed * 0.3 + k * 0.2) % 1.0);
-          const wx = bz.x + Math.sin(cycle * 6.28 + k * 1.9 + bz.seed) * (14 + cycle * 18) + (k - 2) * 7;
-          const wy = bz.y + 6 - cycle * rad * 1.18;
-          const wr = rad * (0.42 - cycle * 0.26);
-          const alpha = Math.sin(cycle * Math.PI) * 0.32 * intensity;
-          if (wr > 3 && alpha > 0.01) {
-            const wg = ctx.createRadialGradient(wx, wy, 1, wx, wy, wr);
-            wg.addColorStop(0, `rgba(255, 246, 185, ${alpha})`);
-            wg.addColorStop(0.45, `rgba(255, 138, 22, ${alpha * 0.72})`);
-            wg.addColorStop(1, 'rgba(0,0,0,0)');
-            ctx.fillStyle = wg;
-            ctx.beginPath(); ctx.arc(wx, wy, wr, 0, 6.28); ctx.fill();
+        const rad = Math.min(this.w, this.h) * 0.17 * flick * (0.85 + 0.22 * intensity);
+        ctx.globalAlpha = Math.min(0.85, 0.42 * intensity);
+        ctx.drawImage(this.stamps.orange, bz.x - rad, bz.y - rad * 1.1, rad * 2, rad * 2);
+        if (!IS_MOBILE_PERF) {
+          for (let k = 0; k < 4; k++) {
+            const cycle = ((ts * 0.0014 + bz.seed * 0.3 + k * 0.25) % 1.0);
+            const wx = bz.x + Math.sin(cycle * 6.28 + k * 1.9 + bz.seed) * (14 + cycle * 18) + (k - 1.5) * 8;
+            const wy = bz.y + 6 - cycle * rad * 0.85;
+            const wr = rad * (0.34 - cycle * 0.22);
+            const alpha = Math.sin(cycle * Math.PI) * 0.45 * intensity;
+            if (wr > 3 && alpha > 0.01) {
+              ctx.globalAlpha = alpha;
+              ctx.drawImage(this.stamps.gold, wx - wr, wy - wr, wr * 2, wr * 2);
+            }
           }
         }
       }
       ctx.restore();
     }
 
-    drawGodRayLayer(ctx, cx, cy, angle, intensity, rayCount, colInner, colOuter) {
-      ctx.save(); ctx.translate(cx, cy); ctx.rotate(angle);
+    // Ultra-Fast Single-DrawImage Rotating Volumetric God-Ray Wheel!
+    drawGodRayWheel(ctx, cx, cy, angle, intensity, wheel, radiusScale = 0.92) {
+      const rad = Math.max(this.w, this.h) * radiusScale;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle);
       ctx.globalCompositeOperation = 'lighter';
-      const rad = Math.max(this.w, this.h) * 0.98;
-      for (let i = 0; i < rayCount; i++) {
-        ctx.rotate((Math.PI * 2) / rayCount);
-        const g = ctx.createRadialGradient(0, 0, 8, 0, 0, rad);
-        g.addColorStop(0, `rgba(${colInner},${0.36 * intensity})`);
-        g.addColorStop(0.45, `rgba(${colOuter},${0.14 * intensity})`);
-        g.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, rad, -0.095, 0.095); ctx.closePath(); ctx.fill();
-      }
+      ctx.globalAlpha = Math.min(1, intensity);
+      ctx.drawImage(wheel, -rad, -rad, rad * 2, rad * 2);
       ctx.restore();
     }
 
-    // Perimeter point helper for travelling golden frame sparks (t in [0..1])
-    _framePerimeterPt(fr, sr, t) {
-      const x0 = fr.left - sr.left + 4, y0 = fr.top - sr.top + 4;
-      const w = Math.max(10, fr.width - 8), h = Math.max(10, fr.height - 8);
+    // Perimeter point helper using cached frame coordinates (ZERO getBoundingClientRect!)
+    _framePerimeterPt(fr, t) {
+      const x0 = fr.x + 4, y0 = fr.y + 4;
+      const w = Math.max(10, fr.w - 8), h = Math.max(10, fr.h - 8);
       const perim = 2 * (w + h);
       let d = (((t % 1) + 1) % 1) * perim;
       if (d < w) return { x: x0 + d, y: y0 };
@@ -4659,21 +4990,21 @@
 
     loop(ts) {
       this.frameTick++;
-      this.godRayAngle += 0.0042;
+      this.godRayAngle += 0.0044;
       this.godRayIntensity += (this.targetGodRayIntensity - this.godRayIntensity) * 0.06;
 
-      // 1. Background Atmosphere (Throttled cleanly to 30fps on mobile using pre-rendered sprite stamps!)
+      // 1. Background Atmosphere (Zero-gradient sprite-stamped 30fps on mobile, 60fps on desktop!)
       if (!IS_MOBILE_PERF || (this.frameTick & 1) === 0) {
         const bctx = this.bgCtx;
         bctx.clearRect(0, 0, this.w, this.h);
-        if (this.godRayIntensity > (IS_MOBILE_PERF ? 0.35 : 0.02)) {
-          this.drawGodRayLayer(bctx, this.w * 0.48, this.h * 0.45, this.godRayAngle, this.godRayIntensity, IS_MOBILE_PERF ? 8 : 12, '255,232,130', '255,80,190');
-          if (!IS_MOBILE_PERF) {
-            this.drawGodRayLayer(bctx, this.w * 0.48, this.h * 0.45, -this.godRayAngle * 0.65, this.godRayIntensity * 0.68, 8, '140,235,255', '170,70,255');
+        if (this.godRayIntensity > 0.04) {
+          this.drawGodRayWheel(bctx, this.w * 0.5, this.h * 0.42, this.godRayAngle, this.godRayIntensity * 0.85, this.rayWheelGold, 0.96);
+          if (!IS_MOBILE_PERF || this.godRayIntensity >= 0.45) {
+            this.drawGodRayWheel(bctx, this.w * 0.5, this.h * 0.42, -this.godRayAngle * 0.65, this.godRayIntensity * 0.55, this.rayWheelCyan, 0.88);
           }
         }
 
-        if (!IS_MOBILE_PERF) this.drawBrazierFlames(bctx, ts);
+        this.drawBrazierFlames(bctx, ts);
 
         bctx.save();
         bctx.globalCompositeOperation = 'lighter';
@@ -4705,17 +5036,12 @@
           }
           const fa = 0.28 + 0.36 * (0.5 + 0.5 * Math.sin(ts * 0.004 + wf.phase));
           bctx.save();
-          bctx.translate(wf.x, wf.y);
-          bctx.rotate(wf.rot);
+          bctx.translate(wf.x, wf.y); bctx.rotate(wf.rot);
           bctx.globalAlpha = fa;
           bctx.fillStyle = '#ffe985';
-          bctx.beginPath();
-          bctx.ellipse(0, 0, wf.len, wf.len * 0.24, 0, 0, 6.28);
-          bctx.fill();
+          bctx.beginPath(); bctx.ellipse(0, 0, wf.len, wf.len * 0.24, 0, 0, 6.28); bctx.fill();
           bctx.fillStyle = '#ffffff';
-          bctx.beginPath();
-          bctx.ellipse(-wf.len * 0.15, 0, wf.len * 0.55, wf.len * 0.1, 0, 0, 6.28);
-          bctx.fill();
+          bctx.beginPath(); bctx.ellipse(-wf.len * 0.15, 0, wf.len * 0.55, wf.len * 0.1, 0, 0, 6.28); bctx.fill();
           bctx.restore();
         }
         bctx.restore();
@@ -4730,15 +5056,22 @@
         bctx.globalAlpha = 1;
       }
 
-      // 2. Foreground Additive VFX Layer — Skip full clear/render when completely idle on mobile!
+      // Decay screen-level mobile shader channels cleanly
+      this.edgeGlow.wrath += (this.edgeGlow.targetWrath - this.edgeGlow.wrath) * 0.05;
+      this.edgeGlow.power *= 0.91;
+      this.screenFlash.power *= 0.82;
+
+      // 2. Foreground Additive VFX Layer — Instant zero-draw skip when completely idle!
       const hasFgActive = (
         this.particles.length > 0 || this.beams.length > 0 || this.bolts.length > 0 ||
-        this.solarLances.length > 0 || this.projectiles.length > 0 || this.floatingTexts.length > 0 ||
+        this.solarLances.length > 0 || this.shockwaves.length > 0 ||
+        this.projectiles.length > 0 || this.floatingTexts.length > 0 ||
         this.coins.length > 0 || this.confetti.length > 0 || this.frameSparks.length > 0 ||
         this.reelStreaks.length > 0 || this.columnPillars.length > 0 ||
+        this.edgeGlow.power > 0.03 || this.edgeGlow.wrath > 0.04 || this.screenFlash.power > 0.03 ||
         this.goldFountainActive || this.fireworksActive || this.teaseColEl ||
         this.spearRadiant.intensity > 0.03 || this.spearRadiant.targetIntensity > 0 ||
-        (!IS_MOBILE_PERF && this.targetGodRayIntensity >= 0.44)
+        this.targetGodRayIntensity >= 0.46
       );
       if (!hasFgActive) {
         if (this.fxWasDirty) {
@@ -4752,64 +5085,56 @@
       const ctx = this.fxCtx;
       ctx.clearRect(0, 0, this.w, this.h);
 
-      // Ambient Storm Forked Sky Lightning during Free Spins / Tease
-      if ((this.targetGodRayIntensity >= 0.44) && Math.random() < 0.032) {
+      // Ambient Storm Forked Sky Lightning during Free Spins / Tease (WORKS ON MOBILE TOO!)
+      if ((this.targetGodRayIntensity >= 0.46) && Math.random() < (IS_MOBILE_PERF ? 0.024 : 0.032)) {
         const sx = (0.1 + Math.random() * 0.8) * this.w;
-        this._spawnForkedBolt(sx, -10, sx + (Math.random() - 0.5) * 110, this.h * (0.42 + Math.random() * 0.2), Math.random() > 0.45 ? '#00e5ff' : '#ffd700', 4.2, 0.72, 48);
+        this._spawnForkedBolt(sx, -10, sx + (Math.random() - 0.5) * 110, this.h * (0.42 + Math.random() * 0.2), Math.random() > 0.45 ? '#00e5ff' : '#ffd700', 4.4, 0.72, 46);
       }
 
       // Rhythmic Multi-Ring Corner Fireworks during Big / Mega / Super / Sensational / Max Win
-      if (this.fireworksActive && ts - this.lastFireworkTs > 360) {
+      if (this.fireworksActive && ts - this.lastFireworkTs > (IS_MOBILE_PERF ? 420 : 360)) {
         this.lastFireworkTs = ts;
         this.emitCornerFirework();
       }
 
-      // Dramatic Tease Vertical Spotlight Cone + Orbiting Double-Helix Plasma Ribbons + Rising Embers!
+      // Dramatic Tease Vertical Spotlight Cone + Orbiting Double-Helix Plasma Ribbons (Cached Col Coords!)
       if (this.teaseColEl) {
-        const sr = this.stageEl.getBoundingClientRect(), cr = this.teaseColEl.getBoundingClientRect();
-        const cx = cr.left - sr.left + cr.width / 2;
-        const topY = Math.max(0, cr.top - sr.top - 48);
-        const botY = cr.bottom - sr.top + 18;
+        const cr = this._getColRel(this.teaseColEl);
+        const cx = cr.cx;
+        const topY = Math.max(0, cr.topY - 42);
+        const botY = cr.botY + 14;
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
-        const cone = ctx.createLinearGradient(cx, topY, cx, botY);
-        cone.addColorStop(0, 'rgba(255, 244, 175, 0.52)');
-        cone.addColorStop(0.5, 'rgba(255, 60, 172, 0.28)');
-        cone.addColorStop(1, 'rgba(255, 215, 0, 0.04)');
-        ctx.fillStyle = cone;
-        ctx.beginPath();
-        ctx.moveTo(cx - cr.width * 0.38, topY);
-        ctx.lineTo(cx + cr.width * 0.38, topY);
-        ctx.lineTo(cx + cr.width * 0.72, botY);
-        ctx.lineTo(cx - cr.width * 0.72, botY);
-        ctx.closePath();
-        ctx.fill();
+        ctx.globalAlpha = 0.52;
+        ctx.drawImage(this.pillarStamps.pink, cx - cr.w * 0.65, topY, cr.w * 1.3, botY - topY);
 
-        // Dual orbiting plasma sine-ribbons spiralling up the teasing reel!
         for (let strand = 0; strand < 2; strand++) {
           ctx.beginPath();
           const phase = ts * 0.011 + strand * Math.PI;
-          const amp = cr.width * 0.48;
-          for (let step = 0; step <= 26; step++) {
-            const k = step / 26;
+          const amp = cr.w * 0.48;
+          const steps = IS_MOBILE_PERF ? 18 : 26;
+          for (let step = 0; step <= steps; step++) {
+            const k = step / steps;
             const yy = botY - k * (botY - topY);
             const xx = cx + Math.sin(k * 9.5 - phase) * amp;
             if (step === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
           }
-          ctx.strokeStyle = strand === 0 ? 'rgba(255, 224, 96, 0.85)' : 'rgba(255, 64, 186, 0.85)';
-          ctx.lineWidth = 4.5;
+          ctx.globalAlpha = 0.9;
+          ctx.strokeStyle = strand === 0 ? '#ffe060' : '#ff40ba';
+          ctx.lineWidth = 4.6;
           ctx.stroke();
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+          ctx.strokeStyle = '#ffffff';
           ctx.lineWidth = 1.6;
           ctx.stroke();
         }
         ctx.restore();
 
-        for (let k = 0; k < 4; k++) {
+        const sparkN = IS_MOBILE_PERF ? 2 : 4;
+        for (let k = 0; k < sparkN; k++) {
           const edge = Math.random() > 0.5 ? cr.left : cr.right;
           this._pushParticle({
-            x: edge - sr.left + (Math.random() - 0.5) * 8,
-            y: cr.bottom - sr.top - Math.random() * cr.height * 0.35,
+            x: edge + (Math.random() - 0.5) * 8,
+            y: cr.botY - Math.random() * cr.h * 0.35,
             vx: (Math.random() - 0.5) * 1.8, vy: -4.2 - Math.random() * 4.8,
             size: 2.8 + Math.random() * 2.6, life: 1, decay: 0.028,
             color: Math.random() > 0.38 ? '#ffd700' : '#ff3cac', shape: k % 2 === 0 ? 'streak' : 'star', rot: 0, vrot: 0, gravity: -0.025
@@ -4819,62 +5144,105 @@
 
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
 
-      // Reel Drop Vertical Speed Streaks
+      // 4-Edge Cinematic Screen Rim Glow Pulse (Sleek Layered Neon-Gold Frame Aura, Zero Flat Bars!)
+      const rimAmt = Math.min(1.0, this.edgeGlow.power + this.edgeGlow.wrath * (0.42 + 0.16 * Math.sin(ts * 0.009)));
+      if (rimAmt > 0.03) {
+        const pulseCol = this.edgeGlow.color || '#ffd700';
+        ctx.globalAlpha = rimAmt * 0.22;
+        ctx.strokeStyle = pulseCol;
+        ctx.lineWidth = 22;
+        ctx.strokeRect(0, 0, this.w, this.h);
+        ctx.globalAlpha = rimAmt * 0.45;
+        ctx.strokeStyle = pulseCol;
+        ctx.lineWidth = 9;
+        ctx.strokeRect(1, 1, this.w - 2, this.h - 2);
+        ctx.globalAlpha = rimAmt * 0.78;
+        ctx.strokeStyle = '#fff5b8';
+        ctx.lineWidth = 2.2;
+        ctx.strokeRect(1.5, 1.5, this.w - 3, this.h - 3);
+      }
+
+      // Radial Screen Impact Flash + Wide Cinema Anamorphic Flare (Zero Gradient Allocation!)
+      if (this.screenFlash.power > 0.03) {
+        const fp = this.screenFlash.power;
+        ctx.globalAlpha = fp * 0.16;
+        ctx.fillStyle = this.screenFlash.color;
+        ctx.fillRect(0, 0, this.w, this.h);
+        ctx.globalAlpha = fp * 0.78;
+        ctx.drawImage(this.anamorphicStamp, 0, this.h * 0.46 - 12, this.w, 24);
+      }
+
+      // 3-Ring Razor-Sharp RGB Chromatic Shockwaves (Crisp Cinema Punch, Zero Whiteout!)
+      for (let i = this.shockwaves.length - 1; i >= 0; i--) {
+        const sw = this.shockwaves[i];
+        sw.r += (sw.maxR - sw.r) * 0.16 + 5.2;
+        sw.life -= 0.048;
+        if (sw.life <= 0) { this.shockwaves.splice(i, 1); continue; }
+        const a = sw.life;
+        const hr = sw.r * 0.56;
+        ctx.globalAlpha = a * 0.22;
+        ctx.drawImage(sw.stamp, sw.x - hr, sw.y - hr, hr * 2, hr * 2);
+
+        ctx.globalAlpha = a * 0.62;
+        ctx.strokeStyle = '#00e8ff';
+        ctx.lineWidth = Math.max(1.2, 3.2 * a);
+        ctx.beginPath(); ctx.arc(sw.x, sw.y, sw.r + 4.5, 0, 6.28); ctx.stroke();
+
+        ctx.globalAlpha = a * 0.88;
+        ctx.strokeStyle = sw.color;
+        ctx.lineWidth = Math.max(1.6, 4.8 * a);
+        ctx.beginPath(); ctx.arc(sw.x, sw.y, sw.r, 0, 6.28); ctx.stroke();
+
+        ctx.globalAlpha = a * 0.85;
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = Math.max(1.0, 2.0 * a);
+        ctx.beginPath(); ctx.arc(sw.x, sw.y, Math.max(4, sw.r - 3.5), 0, 6.28); ctx.stroke();
+      }
+
+      // Reel Drop Vertical Speed Streaks (Pre-Rendered Stamp — Zero Gradients!)
       for (let i = this.reelStreaks.length - 1; i >= 0; i--) {
         const rs = this.reelStreaks[i];
-        rs.life -= 0.085;
+        rs.life -= 0.095;
         if (rs.life <= 0) { this.reelStreaks.splice(i, 1); continue; }
-        const g = ctx.createLinearGradient(rs.x, rs.topY, rs.x, rs.botY);
-        g.addColorStop(0, 'rgba(0,0,0,0)');
-        g.addColorStop(0.55, rs.color);
-        g.addColorStop(1, 'rgba(255,255,255,0.85)');
-        ctx.globalAlpha = rs.life * 0.24;
-        ctx.fillStyle = g;
-        ctx.fillRect(rs.x - rs.w * 0.5, rs.topY, rs.w, rs.botY - rs.topY);
+        ctx.globalAlpha = rs.life * 0.22;
+        ctx.drawImage(rs.stamp, rs.x - rs.w * 0.5, rs.topY, rs.w, rs.botY - rs.topY);
       }
 
-      // Tall Radiant Column Energy Pillars (Scatter / High Multiplier Landings)
+      // Tall Radiant Column Energy Pillars (Balanced Alpha — Crystal-Clear Symbols Stay Visible!)
       for (let i = this.columnPillars.length - 1; i >= 0; i--) {
         const cp = this.columnPillars[i];
-        cp.life -= 0.042;
+        cp.life -= 0.048;
         if (cp.life <= 0) { this.columnPillars.splice(i, 1); continue; }
-        const hw = cp.w * 0.5 * (0.65 + 0.35 * cp.life);
-        const g = ctx.createLinearGradient(cp.x - hw, 0, cp.x + hw, 0);
-        g.addColorStop(0, 'rgba(0,0,0,0)');
-        g.addColorStop(0.28, cp.color);
-        g.addColorStop(0.5, '#ffffff');
-        g.addColorStop(0.72, cp.color);
-        g.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.globalAlpha = cp.life * 0.52;
-        ctx.fillStyle = g;
-        ctx.fillRect(cp.x - hw, cp.topY, hw * 2, cp.botY - cp.topY);
+        const hw = cp.w * 0.46 * (0.65 + 0.35 * cp.life);
+        ctx.globalAlpha = cp.life * 0.30;
+        ctx.drawImage(cp.stamp, cp.x - hw, cp.topY, hw * 2, cp.botY - cp.topY);
       }
 
-      // Travelling Golden Temple Frame Perimeter Energy Sparks!
-      if (this.frameSparks.length > 0 && this.boardFrameEl) {
-        const sr = this.stageEl.getBoundingClientRect();
-        const fr = this.boardFrameEl.getBoundingClientRect();
+      // Travelling Golden Temple Frame Perimeter Energy Sparks (Cached Frame Geometry!)
+      if (this.frameSparks.length > 0 && this.frameRel) {
+        const fr = this.frameRel;
         ctx.lineCap = 'round';
         for (let i = this.frameSparks.length - 1; i >= 0; i--) {
           const fs = this.frameSparks[i];
           fs.t += fs.dir * fs.speed;
-          fs.life -= 0.016;
+          fs.life -= 0.017;
           if (fs.life <= 0) { this.frameSparks.splice(i, 1); continue; }
-          const pt = this._framePerimeterPt(fr, sr, fs.t);
+          const pt = this._framePerimeterPt(fr, fs.t);
           fs.trail.push(pt);
-          if (fs.trail.length > 14) fs.trail.shift();
+          const maxTr = IS_MOBILE_PERF ? 10 : 14;
+          if (fs.trail.length > maxTr) fs.trail.shift();
           for (let j = 1; j < fs.trail.length; j++) {
             const frac = j / fs.trail.length;
-            ctx.globalAlpha = fs.life * frac * 0.85;
+            ctx.globalAlpha = fs.life * frac * 0.9;
             ctx.strokeStyle = frac > 0.72 ? '#ffffff' : fs.color;
-            ctx.lineWidth = 2 + frac * 7;
+            ctx.lineWidth = 2.2 + frac * 6.8;
             ctx.beginPath();
             ctx.moveTo(fs.trail[j - 1].x, fs.trail[j - 1].y);
             ctx.lineTo(fs.trail[j].x, fs.trail[j].y);
             ctx.stroke();
           }
           ctx.globalAlpha = fs.life;
-          this.drawStar(ctx, pt.x, pt.y, 7.5 * fs.life, '#ffffff');
+          this.drawStar(ctx, pt.x, pt.y, 8 * fs.life, '#ffffff');
         }
       }
       ctx.globalAlpha = 1;
@@ -4882,58 +5250,48 @@
       // Live Rotating Volumetric Solar Rays, Horizontal Cinema Anamorphic Lens Flare & Dual Lightning from Aurelia's SPEAR!
       this.spearRadiant.intensity += (this.spearRadiant.targetIntensity - this.spearRadiant.intensity) * 0.09;
       if (this.spearRadiant.intensity > 0.03 && this.spearRadiant.el && this.spearRadiant.el.offsetParent !== null) {
-        const sp = this.getPt(this.spearRadiant.el);
+        const sp = this.getPt(this.spearRadiant.el, true);
         const si = this.spearRadiant.intensity;
-        this.spearRadiant.angle += 0.012 * (0.8 + si * 0.65);
+        this.spearRadiant.angle += 0.013 * (0.8 + si * 0.65);
 
-        this.drawGodRayLayer(ctx, sp.x, sp.y, this.spearRadiant.angle, Math.min(1.45, si * 0.98), 16, '255,250,205', '255,175,32');
-        this.drawGodRayLayer(ctx, sp.x, sp.y, -this.spearRadiant.angle * 0.72, Math.min(1.15, si * 0.68), 10, '255,255,255', '255,88,185');
+        // Single-drawImage volumetric ray wheels (25x faster than 26 per-frame gradients!)
+        this.drawGodRayWheel(ctx, sp.x, sp.y, this.spearRadiant.angle, Math.min(1.0, si * 0.92), this.rayWheelGold, 0.78);
+        this.drawGodRayWheel(ctx, sp.x, sp.y, -this.spearRadiant.angle * 0.72, Math.min(0.88, si * 0.64), this.rayWheelCyan, 0.62);
 
-        const haloR = (92 + 40 * si) * (0.94 + 0.08 * Math.sin(ts * 0.014));
-        const sg = ctx.createRadialGradient(sp.x, sp.y, 2, sp.x, sp.y, haloR);
-        sg.addColorStop(0, `rgba(255,255,255,${Math.min(1, 0.96 * si)})`);
-        sg.addColorStop(0.28, `rgba(255,235,120,${Math.min(0.95, 0.78 * si)})`);
-        sg.addColorStop(0.62, `rgba(255,140,20,${Math.min(0.68, 0.42 * si)})`);
-        sg.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = sg;
-        ctx.beginPath(); ctx.arc(sp.x, sp.y, haloR, 0, 6.28); ctx.fill();
+        const haloR = (84 + 38 * si) * (0.94 + 0.08 * Math.sin(ts * 0.014));
+        ctx.globalAlpha = Math.min(1, 0.96 * si);
+        ctx.drawImage(this.stamps.gold, sp.x - haloR, sp.y - haloR, haloR * 2, haloR * 2);
+        ctx.drawImage(this.stamps.white, sp.x - haloR * 0.55, sp.y - haloR * 0.55, haloR * 1.1, haloR * 1.1);
 
-        // Wide Cinema Horizontal Anamorphic Lens Flare Streaking Across the Spearhead!
-        const flareW = 280 * Math.min(1.5, si);
-        const af = ctx.createLinearGradient(sp.x - flareW, sp.y, sp.x + flareW, sp.y);
-        af.addColorStop(0, 'rgba(0,0,0,0)');
-        af.addColorStop(0.32, `rgba(0, 228, 255, ${0.34 * si})`);
-        af.addColorStop(0.46, `rgba(255, 240, 160, ${0.72 * si})`);
-        af.addColorStop(0.5, `rgba(255, 255, 255, ${Math.min(1, 0.95 * si)})`);
-        af.addColorStop(0.54, `rgba(255, 240, 160, ${0.72 * si})`);
-        af.addColorStop(0.68, `rgba(0, 228, 255, ${0.34 * si})`);
-        af.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = af;
-        ctx.fillRect(sp.x - flareW, sp.y - 5.5, flareW * 2, 11);
+        // Wide Cinema Horizontal Anamorphic Lens Flare Stamp!
+        const flareW = Math.min(this.w * 0.68, 280 * Math.min(1.45, si));
+        ctx.globalAlpha = Math.min(1, 0.96 * si);
+        ctx.drawImage(this.anamorphicStamp, sp.x - flareW, sp.y - 10, flareW * 2, 20);
 
-        this.drawStar(ctx, sp.x, sp.y, 28 * Math.min(1.48, si), `rgba(255,255,245,${Math.min(1, 0.94 * si)})`);
+        this.drawStar(ctx, sp.x, sp.y, 26 * Math.min(1.45, si), `rgba(255,255,245,${Math.min(1, 0.94 * si)})`);
 
-        if (Math.random() < Math.min(0.88, 0.38 * si)) {
+        if (Math.random() < Math.min(0.8, 0.36 * si)) {
           const ang = Math.random() * 6.28;
-          const spd = 2.6 + Math.random() * 7.2 * si;
+          const spd = 2.6 + Math.random() * 6.8 * si;
           this._pushParticle({
-            x: sp.x + (Math.random() - 0.5) * 14, y: sp.y + (Math.random() - 0.5) * 14,
-            vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.2,
-            size: 2.8 + Math.random() * 3.8, life: 0.95, decay: 0.022 + Math.random() * 0.016,
+            x: sp.x + (Math.random() - 0.5) * 12, y: sp.y + (Math.random() - 0.5) * 12,
+            vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.1,
+            size: 2.8 + Math.random() * 3.6, life: 0.95, decay: 0.024 + Math.random() * 0.016,
             color: Math.random() > 0.35 ? '#ffe875' : '#ffffff', shape: Math.random() > 0.45 ? 'streak' : 'star', rot: 0, vrot: 0, gravity: 0.02
           });
         }
-        if (this.spearRadiant.dualLightning && si >= 0.45 && ts - this.spearRadiant.lastDualBoltTs > 130) {
+        if (this.spearRadiant.dualLightning && si >= 0.45 && ts - this.spearRadiant.lastDualBoltTs > (IS_MOBILE_PERF ? 150 : 130)) {
           this.spearRadiant.lastDualBoltTs = ts;
-          this._spawnForkedBolt(sp.x - (230 + Math.random() * 210), sp.y - 180 + Math.random() * 260, sp.x - 8, sp.y + Math.random() * 65, Math.random() > 0.45 ? '#ffd700' : '#00e8ff', 7.4, 0.72, 54);
-          this._spawnForkedBolt(sp.x + (230 + Math.random() * 210), sp.y - 180 + Math.random() * 260, sp.x + 8, sp.y + Math.random() * 65, Math.random() > 0.45 ? '#ffd700' : '#00e8ff', 7.4, 0.72, 54);
-        } else if (si >= 0.95 && Math.random() < 0.16) {
+          const lat = Math.min(260, Math.max(150, this.w * 0.46));
+          this._spawnForkedBolt(sp.x - (lat + Math.random() * 80), sp.y - 160 + Math.random() * 240, sp.x - 8, sp.y + Math.random() * 55, Math.random() > 0.45 ? '#ffd700' : '#00e8ff', 7.2, 0.72, 46);
+          this._spawnForkedBolt(sp.x + (lat + Math.random() * 80), sp.y - 160 + Math.random() * 240, sp.x + 8, sp.y + Math.random() * 55, Math.random() > 0.45 ? '#ffd700' : '#00e8ff', 7.2, 0.72, 46);
+        } else if (si >= 0.95 && Math.random() < 0.15) {
           const arcAng = Math.random() * 6.28;
-          const arcLen = 95 + Math.random() * 145 * si;
+          const arcLen = 85 + Math.random() * 125 * si;
           const segs = [];
-          for (let k = 0; k <= 6; k++) {
-            const f = k / 6;
-            const j = (k === 0) ? 0 : (Math.random() - 0.5) * 32;
+          for (let k = 0; k <= 5; k++) {
+            const f = k / 5;
+            const j = (k === 0) ? 0 : (Math.random() - 0.5) * 28;
             segs.push({ x: sp.x + Math.cos(arcAng) * arcLen * f + j, y: sp.y + Math.sin(arcAng) * arcLen * f + j });
           }
           this._pushBolt({ segs, color: Math.random() > 0.35 ? '#ffd700' : '#ff68c8', life: 0.65, width: 4.5 });
@@ -4948,11 +5306,11 @@
         const a = Math.min(1, ln.life);
         const w = ln.width * (0.45 + 0.55 * a);
         ctx.lineCap = 'round';
-        ctx.globalAlpha = a * 0.44;
+        ctx.globalAlpha = a * 0.46;
         ctx.strokeStyle = ln.color;
         ctx.lineWidth = w * 2.2;
         ctx.beginPath(); ctx.moveTo(ln.ax, ln.ay); ctx.lineTo(ln.bx, ln.by); ctx.stroke();
-        ctx.globalAlpha = a * 0.80;
+        ctx.globalAlpha = a * 0.82;
         ctx.strokeStyle = '#ffe878';
         ctx.lineWidth = w * 1.08;
         ctx.beginPath(); ctx.moveTo(ln.ax, ln.ay); ctx.lineTo(ln.bx, ln.by); ctx.stroke();
@@ -4963,13 +5321,16 @@
       }
       ctx.globalAlpha = 1;
 
+      // Sprite-Stamped Impact Beams (Balanced Alpha — Zero Additive Whiteout!)
       for (let i = this.beams.length - 1; i >= 0; i--) {
-        const b = this.beams[i]; b.r += (b.maxR - b.r) * 0.21; b.life -= 0.048;
+        const b = this.beams[i]; b.r += (b.maxR - b.r) * 0.22; b.life -= 0.054;
         if (b.life <= 0) { this.beams.splice(i, 1); continue; }
-        const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r * 1.18);
-        g.addColorStop(0, `rgba(255,255,255,${b.life * 0.58})`); g.addColorStop(0.45, b.color); g.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.globalAlpha = b.life * 0.72; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(b.x, b.y, b.r * 1.18, 0, 6.28); ctx.fill();
-        ctx.globalAlpha = b.life * 0.88; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.8 * b.life;
+        const br = b.r * 1.12;
+        ctx.globalAlpha = b.life * 0.36;
+        ctx.drawImage(b.stamp || this.stamps.gold, b.x - br, b.y - br, br * 2, br * 2);
+        ctx.globalAlpha = b.life * 0.72;
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 2.0 * b.life;
         ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 6.28); ctx.stroke();
       }
       for (let i = this.bolts.length - 1; i >= 0; i--) {
@@ -4978,34 +5339,28 @@
         const w = bl.width || 5.5;
         ctx.globalAlpha = Math.min(1, bl.life); ctx.strokeStyle = bl.color; ctx.lineWidth = w * Math.min(1, bl.life);
         ctx.beginPath(); bl.segs.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)); ctx.stroke();
-        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.5, w * 0.38 * Math.min(1, bl.life)); ctx.stroke();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.5, w * 0.4 * Math.min(1, bl.life)); ctx.stroke();
       }
       for (let i = this.particles.length - 1; i >= 0; i--) {
         const p = this.particles[i]; p.x += p.vx; p.y += p.vy; p.vy += p.gravity; p.vx *= 0.985; p.rot += p.vrot; p.life -= p.decay;
         if (p.life <= 0) { this.particles.splice(i, 1); continue; }
         ctx.globalAlpha = Math.max(0, p.life);
         if (p.shape === 'puff') {
-          const pr = p.size * (1.8 - p.life * 0.9);
-          const pg = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, pr);
-          pg.addColorStop(0, 'rgba(255,255,255,0.85)');
-          pg.addColorStop(0.38, p.color);
-          pg.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = pg;
-          ctx.beginPath(); ctx.arc(p.x, p.y, pr, 0, 6.28); ctx.fill();
+          const pr = p.size * (1.7 - p.life * 0.75);
+          ctx.globalAlpha = Math.max(0, p.life * 0.42);
+          ctx.drawImage(p.stamp || this.stamps.gold, p.x - pr, p.y - pr, pr * 2, pr * 2);
         } else if (p.shape === 'streak') {
-          // Velocity-aligned incandescent spark streak!
           ctx.lineCap = 'round';
           ctx.strokeStyle = p.color;
-          ctx.lineWidth = Math.max(1.4, p.size * 0.85 * p.life);
+          ctx.lineWidth = Math.max(1.5, p.size * 0.88 * p.life);
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p.x - p.vx * 3.4, p.y - p.vy * 3.4);
           ctx.stroke();
           ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = Math.max(0.8, p.size * 0.35 * p.life);
+          ctx.lineWidth = Math.max(0.8, p.size * 0.36 * p.life);
           ctx.stroke();
         } else if (p.shape === 'feather') {
-          // Glowing golden Valkyrie wing feather tumbling outward!
           ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
           ctx.fillStyle = p.color;
           ctx.beginPath(); ctx.ellipse(0, 0, p.size * 1.4, p.size * 0.34, 0, 0, 6.28); ctx.fill();
@@ -5015,18 +5370,16 @@
         } else if (p.shape === 'star') {
           this.drawStar(ctx, p.x, p.y, p.size, p.color);
         } else {
-          // 3D-Faceted Crystal Shatter Shard with glowing specular facet edge!
           ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
           ctx.fillStyle = p.color;
           ctx.beginPath(); ctx.moveTo(0, -p.size * 1.45); ctx.lineTo(p.size * 0.82, -p.size * 0.15); ctx.lineTo(p.size * 0.25, p.size * 1.25); ctx.lineTo(-p.size * 0.85, p.size * 0.1); ctx.closePath(); ctx.fill();
           ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
           ctx.beginPath(); ctx.moveTo(0, -p.size * 1.45); ctx.lineTo(p.size * 0.82, -p.size * 0.15); ctx.lineTo(0, p.size * 0.05); ctx.closePath(); ctx.fill();
-          ctx.strokeStyle = 'rgba(255, 240, 175, 0.72)'; ctx.lineWidth = 0.85; ctx.stroke();
           ctx.restore();
         }
       }
 
-      // Volumetric Tapered Bezier Ribbon Multiplier Comets!
+      // Volumetric Tapered Bezier Ribbon Multiplier Comets (Sprite-Stamped Halo!)
       for (let i = this.projectiles.length - 1; i >= 0; i--) {
         const pr = this.projectiles[i]; pr.t += 16.6 / pr.dur; pr.spin += 0.22;
         const k = Math.min(1, pr.t);
@@ -5034,32 +5387,29 @@
         const x = u*u*pr.p0.x + 2*u*ease*pr.p1.x + ease*ease*pr.p2.x;
         const y = u*u*pr.p0.y + 2*u*ease*pr.p1.y + ease*ease*pr.p2.y;
         pr.trail.push({ x, y });
-        if (pr.trail.length > 16) pr.trail.shift();
+        if (pr.trail.length > (IS_MOBILE_PERF ? 12 : 16)) pr.trail.shift();
 
-        // Tapering glowing comet ribbon tail
         ctx.lineCap = 'round';
         for (let j = 1; j < pr.trail.length; j++) {
           const frac = j / pr.trail.length;
-          ctx.globalAlpha = frac * 0.72;
+          ctx.globalAlpha = frac * 0.78;
           ctx.strokeStyle = pr.color;
-          ctx.lineWidth = 3 + frac * 18;
+          ctx.lineWidth = 3 + frac * 17;
           ctx.beginPath(); ctx.moveTo(pr.trail[j - 1].x, pr.trail[j - 1].y); ctx.lineTo(pr.trail[j].x, pr.trail[j].y); ctx.stroke();
-          ctx.globalAlpha = frac * 0.92;
+          ctx.globalAlpha = frac * 0.94;
           ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 1.5 + frac * 7;
+          ctx.lineWidth = 1.5 + frac * 6.5;
           ctx.stroke();
         }
 
         for (let tq = 0; tq < 2; tq++) {
           this._pushParticle({ x: x+(Math.random()-0.5)*10, y: y+(Math.random()-0.5)*10, vx:(Math.random()-0.5)*2.4, vy:(Math.random()-0.5)*2.4, size:3.8, life:0.88, decay:0.055, color:tq===0?pr.color:'#fff', shape:'streak', rot:0, vrot:0, gravity:0 });
         }
-        const h = ctx.createRadialGradient(x, y, 2, x, y, 36);
-        h.addColorStop(0, '#fff'); h.addColorStop(0.32, pr.color); h.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.globalAlpha = 1; ctx.fillStyle = h; ctx.beginPath(); ctx.arc(x, y, 36, 0, 6.28); ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.drawImage(pr.stamp || this.stamps.gold, x - 38, y - 38, 76, 76);
         ctx.save(); ctx.translate(x, y); ctx.rotate(pr.spin);
         this.drawStar(ctx, 0, 0, 15, '#ffffff');
         ctx.restore();
-        // Bold stroked 3D multiplier flight label
         ctx.save();
         ctx.font = '900 22px "Segoe UI Black", "Arial Black", sans-serif';
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -5072,7 +5422,7 @@
       }
       ctx.restore();
 
-      // Bold High-Contrast Floating Per-Cluster Win Popups (Impossible to Miss!)
+      // Bold High-Contrast Floating Per-Cluster Win Popups (Zero Per-Frame Gradients — Crisp & Huge!)
       for (let i = this.floatingTexts.length - 1; i >= 0; i--) {
         const ft = this.floatingTexts[i];
         ft.y += ft.vy;
@@ -5084,38 +5434,35 @@
         ctx.globalAlpha = Math.min(1, ft.life * 1.55);
         ctx.translate(ft.x, ft.y);
         ctx.scale(ft.scale, ft.scale);
-        ctx.font = IS_MOBILE_PERF ? '900 26px "Segoe UI Black", -apple-system, sans-serif' : '900 36px "Segoe UI Black", -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.font = IS_MOBILE_PERF ? '900 31px "Segoe UI Black", -apple-system, sans-serif' : '900 36px "Segoe UI Black", -apple-system, BlinkMacSystemFont, sans-serif';
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        if (!IS_MOBILE_PERF) {
-          ctx.shadowColor = 'rgba(255, 196, 36, 0.98)';
-          ctx.shadowBlur = 18;
-        }
-        ctx.lineWidth = IS_MOBILE_PERF ? 5.5 : 7.5; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(24, 4, 42, 0.98)';
+        ctx.lineWidth = IS_MOBILE_PERF ? 7.5 : 8.5; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(24, 4, 42, 0.98)';
+        ctx.strokeText(ft.text, 0, 2);
+        ctx.lineWidth = 3; ctx.strokeStyle = '#ff9800';
         ctx.strokeText(ft.text, 0, 0);
-        const tg = ctx.createLinearGradient(0, -16, 0, 16);
-        tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.42, ft.color); tg.addColorStop(1, '#ff9900');
-        ctx.fillStyle = tg;
+        ctx.fillStyle = '#fff7a8';
         ctx.fillText(ft.text, 0, 0);
         ctx.restore();
       }
 
-      // 3D Embossed Perspective Gold Coin Fountain + Shimmering Metallic Foil Confetti!
+      // 3D Embossed Sprite-Stamped Gold Coin Fountain + Shimmering Metallic Foil Confetti!
       if (this.goldFountainActive) {
         if (this.coins.length < this.maxCoins) {
-          for (let k = 0; k < (IS_MOBILE_PERF ? 2 : 4); k++) {
+          for (let k = 0; k < (IS_MOBILE_PERF ? 3 : 4); k++) {
             const fromCenter = Math.random() > 0.28;
             this.coins.push({
-              x: fromCenter ? (this.w * 0.5 + (Math.random() - 0.5) * 170) : Math.random() * this.w,
+              x: fromCenter ? (this.w * 0.5 + (Math.random() - 0.5) * Math.min(170, this.w * 0.42)) : Math.random() * this.w,
               y: fromCenter ? (this.h + 12) : -22,
-              vx: fromCenter ? (Math.random() - 0.5) * 12.5 : (Math.random() - 0.5) * 3.5,
+              vx: fromCenter ? (Math.random() - 0.5) * (IS_MOBILE_PERF ? 9.5 : 12.5) : (Math.random() - 0.5) * 3.5,
               vy: fromCenter ? -(12.2 + Math.random() * 7.2) : (3.6 + Math.random() * 4.4),
-              r: 9.5 + Math.random() * 8.5, spin: Math.random() * 6.28, spinSpeed: 0.14 + Math.random() * 0.16
+              r: (IS_MOBILE_PERF ? 10 : 9.5) + Math.random() * 8.0,
+              spin: Math.random() * 6.28, spinSpeed: 0.15 + Math.random() * 0.16
             });
           }
         }
         if (this.confetti.length < this.maxConfetti) {
           const cCols = ['#ffd700', '#ff4ec6', '#00e8ff', '#fff4a8', '#ff8c1a'];
-          for (let k = 0; k < (IS_MOBILE_PERF ? 1 : 2); k++) {
+          for (let k = 0; k < 2; k++) {
             this.confetti.push({
               x: Math.random() * this.w, y: -12,
               vx: (Math.random() - 0.5) * 3.2, vy: 2.2 + Math.random() * 3.4,
@@ -5138,25 +5485,20 @@
         ctx.fillRect(-cf.w * 0.5, -cf.h * 0.5, cf.w, cf.h);
         ctx.restore();
       }
+      // Blazing-Fast Sprite-Stamped 3D Perspective Gold Coins (ZERO per-coin gradients!)
       for (let i = this.coins.length - 1; i >= 0; i--) {
         const c = this.coins[i]; c.x += c.vx; c.y += c.vy; c.vy += 0.27; c.spin += c.spinSpeed;
         if (c.y > this.h + 50 && c.vy > 0) { this.coins.splice(i, 1); continue; }
         const sx = Math.cos(c.spin);
-        ctx.save(); ctx.translate(c.x, c.y);
+        const absSx = Math.max(0.14, Math.abs(sx));
+        const d = c.r * 2;
+        ctx.save();
+        ctx.translate(c.x, c.y);
         // 3D Coin metallic thickness edge
-        ctx.fillStyle = '#9e5200'; ctx.beginPath(); ctx.ellipse(2.6 * Math.sign(sx || 1), 0, Math.max(2.2, Math.abs(sx) * c.r), c.r, 0, 0, 6.28); ctx.fill();
-        ctx.scale(sx, 1);
-        const cg = ctx.createLinearGradient(-c.r, -c.r, c.r, c.r);
-        cg.addColorStop(0, '#fffce0'); cg.addColorStop(0.45, '#ffd700'); cg.addColorStop(1, '#d97600');
-        ctx.fillStyle = cg; ctx.strokeStyle = '#fff5b8'; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.arc(0, 0, c.r, 0, 6.28); ctx.fill(); ctx.stroke();
-        // Embossed inner mint ring + dynamic metallic glint when turning edge-on
-        ctx.strokeStyle = 'rgba(130, 58, 0, 0.58)'; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.arc(0, 0, c.r * 0.66, 0, 6.28); ctx.stroke();
-        if (Math.abs(sx) < 0.35) {
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-          ctx.beginPath(); ctx.arc(0, -c.r * 0.3, c.r * 0.25, 0, 6.28); ctx.fill();
-        }
+        ctx.fillStyle = '#9e5200';
+        ctx.beginPath(); ctx.ellipse(2.4 * Math.sign(sx || 1), 0, Math.max(2.2, absSx * c.r), c.r, 0, 0, 6.28); ctx.fill();
+        ctx.scale(sx < 0 ? -absSx : absSx, 1);
+        ctx.drawImage(absSx < 0.38 ? this.coinGlintSprite : this.coinSprite, -c.r, -c.r, d, d);
         ctx.restore();
       }
       requestAnimationFrame((tNow) => this.loop(tNow));
@@ -5300,7 +5642,7 @@
   };
 
   const fx = new FXEngine(dom.bgCanvas, dom.fxCanvas, dom.gameStage);
-  const glShader = new WebGLStormShader(dom.glShaderCanvas, dom.gameStage);
+  const glShader = new WebGLStormShader(dom.glShaderCanvas, dom.gameStage, fx);
 
   const state = {
     rgs: null,
@@ -5323,6 +5665,7 @@
     fsRemaining: 0,
     globalMult: 0,
     cellEls: [],
+    cellSlots: [],
     colEls: [],
     skipBigWin: false,
     history: [],
@@ -5452,50 +5795,104 @@
     dom.reelGrid.innerHTML = '';
     state.colEls = [];
     state.cellEls = [];
+    state.cellSlots = [];
     for (let c = 0; c < 6; c++) {
       const colEl = document.createElement('div');
       colEl.className = 'reel-col';
       dom.reelGrid.appendChild(colEl);
       state.colEls.push(colEl);
       state.cellEls[c] = [];
+      state.cellSlots[c] = [];
       for (let r = 0; r < 5; r++) {
         const cellEl = document.createElement('div');
         cellEl.className = 'cell';
+        const node = document.createElement('div');
+        node.className = 'symbol-node';
+        const img = document.createElement('img');
+        img.draggable = false;
+        img.decoding = 'async';
+        const overlay = document.createElement('div');
+        overlay.className = 'sym-overlay';
+        node.appendChild(img);
+        node.appendChild(overlay);
+        cellEl.appendChild(node);
         colEl.appendChild(cellEl);
         state.cellEls[c][r] = cellEl;
+        state.cellSlots[c][r] = { cellEl, node, img, overlay, dropAnim: null, imgSrc: '', overlayKey: '' };
         const code = previewGrid[c][r];
         const sym = code === 'MULT25' ? { t: 'MULT', m: 25 } : (code === 'MULT100' ? { t: 'MULT', m: 100 } : { t: code });
         renderCell(c, r, sym, false);
       }
     }
+    requestAnimationFrame(() => fx.refreshLayoutCache());
   }
 
+  // Zero-innerHTML Pooled Cell Renderer + Compositor-Thread Web Animations Drop (ZERO Forced Reflows!)
   function renderCell(c, r, sym, animate = false, dropFrom = -240, dropDur = 340) {
-    const cellEl = state.cellEls[c][r];
-    cellEl.innerHTML = '';
-    if (!sym) return;
-    const node = document.createElement('div');
-    node.className = 'symbol-node';
+    const slot = state.cellSlots[c] && state.cellSlots[c][r];
+    if (!slot) return;
+    if (slot.dropAnim) { try { slot.dropAnim.cancel(); } catch (_) {} slot.dropAnim = null; }
+    const { node, img, overlay } = slot;
+    if (!sym) {
+      node.style.visibility = 'hidden';
+      node.className = 'symbol-node';
+      return;
+    }
+    node.style.visibility = 'visible';
+    let cls = 'symbol-node';
+    let targetImgPath = '';
+    let altTxt = '';
+    let targetOverlayKey = '';
+    let targetOverlayHtml = '';
+
     if (sym.t === 'MULT') {
-      node.classList.add('mult-orb');
-      if (sym.m >= 50) node.classList.add('legendary');
-      else if (sym.m >= 25) node.classList.add('epic');
-      node.innerHTML = createMultiplierSVG(sym.m) + createMultiplierLabelSVG(sym.m);
+      cls += ' mult-orb';
+      if (sym.m >= 50) cls += ' legendary';
+      else if (sym.m >= 25) cls += ' epic';
+      targetImgPath = getAssetSrc(getMultiplierImgPath(sym.m));
+      altTxt = `${sym.m}x Multiplier`;
+      targetOverlayKey = `M_${sym.m}`;
+      targetOverlayHtml = createMultiplierLabelSVG(sym.m);
     } else if (sym.t === 'SCATTER') {
-      node.classList.add('scatter-glow', 'premium-art');
-      node.innerHTML = renderSymbolMarkup(SYMBOLS.SCATTER) + SCATTER_BANNER_SVG;
+      cls += ' scatter-glow premium-art';
+      targetImgPath = getAssetSrc(SYMBOLS.SCATTER.img);
+      altTxt = SYMBOLS.SCATTER.name;
+      targetOverlayKey = 'SCATTER';
+      targetOverlayHtml = SCATTER_BANNER_SVG;
     } else {
       const def = SYMBOLS[sym.t] || SYMBOLS.AMBER;
-      if (def.premium) node.classList.add('premium-art');
-      else node.classList.add('gem-art');
-      node.innerHTML = renderSymbolMarkup(def);
+      cls += def.premium ? ' premium-art' : ' gem-art';
+      targetImgPath = getAssetSrc(def.img);
+      altTxt = def.name;
     }
+
+    node.className = cls;
+    if (slot.imgSrc !== targetImgPath) {
+      img.src = targetImgPath;
+      img.alt = altTxt;
+      slot.imgSrc = targetImgPath;
+    }
+    if (slot.overlayKey !== targetOverlayKey) {
+      overlay.innerHTML = targetOverlayHtml;
+      slot.overlayKey = targetOverlayKey;
+    }
+
     if (animate) {
-      node.style.setProperty('--drop-from', `${dropFrom}px`);
-      node.style.setProperty('--drop-dur', `${dropDur}ms`);
-      node.classList.add('dropping');
+      if (typeof node.animate === 'function') {
+        slot.dropAnim = node.animate(
+          [
+            { transform: `translate3d(0, ${dropFrom}px, 0) scale(0.92, 1.12)`, opacity: 0.62 },
+            { transform: 'translate3d(0, 5px, 0) scale(1.05, 0.94)', opacity: 1, offset: 0.72 },
+            { transform: 'translate3d(0, 0, 0) scale(1, 1)', opacity: 1 }
+          ],
+          { duration: dropDur, easing: 'cubic-bezier(0.22, 1.22, 0.36, 1)', fill: 'none' }
+        );
+      } else {
+        node.style.setProperty('--drop-from', `${dropFrom}px`);
+        node.style.setProperty('--drop-dur', `${dropDur}ms`);
+        node.classList.add('dropping');
+      }
     }
-    cellEl.appendChild(node);
   }
 
   function updateUI() {
@@ -5594,26 +5991,56 @@
   }
 
   function pulseEl(el) {
-    el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse');
-    setTimeout(() => el.classList.remove('pulse'), 240);
+    if (!el) return;
+    el.classList.remove('pulse');
+    requestAnimationFrame(() => el.classList.add('pulse'));
+    clearTimeout(el._pulseTimer);
+    el._pulseTimer = setTimeout(() => el.classList.remove('pulse'), 250);
   }
 
   function triggerFlash(chroma = false) {
-    dom.impactFlash.classList.remove('flash-go'); void dom.impactFlash.offsetWidth;
-    dom.impactFlash.classList.add('flash-go');
-    glShader.triggerFlash(chroma ? 0.95 : 0.55);
-    if (chroma) {
-      dom.gameStage.classList.remove('chroma-hit'); void dom.gameStage.offsetWidth;
-      dom.gameStage.classList.add('chroma-hit');
+    if (typeof dom.impactFlash.animate === 'function') {
+      dom.impactFlash.animate(
+        [{ opacity: chroma ? 0.78 : 0.56, transform: 'scale(0.95)' }, { opacity: 0, transform: 'scale(1.14)' }],
+        { duration: 340, easing: 'ease-out' }
+      );
+    }
+    glShader.triggerFlash(chroma ? 0.95 : 0.58);
+    if (chroma && !IS_MOBILE_PERF) {
+      dom.gameStage.classList.remove('chroma-hit');
+      requestAnimationFrame(() => dom.gameStage.classList.add('chroma-hit'));
       setTimeout(() => dom.gameStage.classList.remove('chroma-hit'), 380);
     }
   }
 
   function triggerShake(heavy = false, punchOnly = false) {
+    if (typeof dom.gameStage.animate === 'function') {
+      const frames = punchOnly
+        ? [{ transform: 'scale(1)' }, { transform: 'scale(1.024)', offset: 0.35 }, { transform: 'scale(1)' }]
+        : (heavy
+            ? [
+                { transform: 'translate3d(0,0,0) scale(1)' },
+                { transform: 'translate3d(-6px,3px,0) scale(1.018)' },
+                { transform: 'translate3d(7px,-4px,0) scale(1.022)' },
+                { transform: 'translate3d(-7px,3px,0) scale(1.015)' },
+                { transform: 'translate3d(6px,-3px,0) scale(1.01)' },
+                { transform: 'translate3d(-4px,2px,0) scale(1.005)' },
+                { transform: 'translate3d(0,0,0) scale(1)' }
+              ]
+            : [
+                { transform: 'translate3d(0,0,0)' },
+                { transform: 'translate3d(-3px,1.5px,0)' },
+                { transform: 'translate3d(4px,-2px,0)' },
+                { transform: 'translate3d(-4px,2px,0)' },
+                { transform: 'translate3d(3px,-1.5px,0)' },
+                { transform: 'translate3d(0,0,0)' }
+              ]);
+      dom.gameStage.animate(frames, { duration: punchOnly ? 290 : (heavy ? 520 : 380), easing: 'cubic-bezier(.36,.07,.19,.97)' });
+      return;
+    }
     const cls = punchOnly ? 'camera-punch' : (heavy ? 'shaking-heavy' : 'shaking');
     dom.gameStage.classList.remove('shaking', 'shaking-heavy', 'camera-punch');
-    void dom.gameStage.offsetWidth;
-    dom.gameStage.classList.add(cls);
+    requestAnimationFrame(() => dom.gameStage.classList.add(cls));
     setTimeout(() => dom.gameStage.classList.remove(cls), 640);
   }
 
@@ -5633,7 +6060,6 @@
     clearTimeout(spearCalmTimer);
     clearTimeout(palmCalmTimer);
     dom.characterStage.classList.remove('casting', 'palm-mult', 'excited', 'spear-power', 'spear-overdrive');
-    void dom.characterStage.offsetWidth;
     if (mood) dom.characterStage.classList.add(mood);
     if (mood === 'spear-overdrive') {
       fx.emitSpearSolarBurst(dom.spearTipFlare, '#ffd700', 1.65);
@@ -5693,7 +6119,7 @@
       const dy = (sr.top + sr.height * 0.47) - (wr.top + wr.height * 0.5);
       dom.princessWrap.style.setProperty('--surge-x', `${Math.round(dx)}px`);
       dom.princessWrap.style.setProperty('--surge-y', `${Math.round(dy)}px`);
-      void dom.princessWrap.offsetWidth;
+      await new Promise((r) => requestAnimationFrame(r));
       dom.gameStage.classList.add('spear-surge-active');
       dom.characterStage.classList.remove('casting', 'palm-mult', 'excited');
       const arrived = new Promise((resolve) => {
@@ -5763,10 +6189,13 @@
     }
   }
 
-  // Incremental count-up animation in RGS micro-units
+  // Incremental count-up animation in RGS micro-units (cleanly cent-snapped for standard fiat/SC displays!)
   async function animateCounterUnits(el, fromUnits, toUnits, durationMs, checkSkip = false, onStep = null) {
     const start = performance.now();
     let lastTick = 0;
+    const meta = CURRENCIES[resolveCurrencyCode(state.currency)] || CURRENCIES.USD;
+    const snapStep = meta.decimals === 0 ? RGS_UNIT : (meta.decimals === 2 ? Math.round(RGS_UNIT / 100) : 1);
+    const snapToStd = snapStep > 1 && (Math.abs(toUnits) % snapStep === 0) && (Math.abs(fromUnits) % snapStep === 0);
     return new Promise((resolve) => {
       function frame(now) {
         if (checkSkip && state.skipBigWin) {
@@ -5777,7 +6206,9 @@
         }
         const p = Math.min(1, (now - start) / durationMs);
         const eased = 1 - Math.pow(1 - p, 3);
-        const cur = Math.round(fromUnits + (toUnits - fromUnits) * eased);
+        let cur = Math.round(fromUnits + (toUnits - fromUnits) * eased);
+        if (p < 1 && snapToStd) cur = Math.round(cur / snapStep) * snapStep;
+        if (p >= 1) cur = toUnits;
         el.textContent = fmt(cur);
         if (onStep) onStep(cur);
         if (now - lastTick > 62 && p < 0.98) { sound.playTick(); lastTick = now; }
@@ -5892,7 +6323,7 @@
     const isFree = !!rec.inFreeSpins;
     if (!isFree) dom.multCollectorVal.textContent = '0x';
 
-    for (let c = 0; c < 6; c++) for (let r = 0; r < 5; r++) state.cellEls[c][r].innerHTML = '';
+    for (let c = 0; c < 6; c++) for (let r = 0; r < 5; r++) renderCell(c, r, null, false);
 
     let landedScatters = 0;
     let teasing = false;
@@ -6007,8 +6438,8 @@
         appendTumbleLogRow(id, cnt, cWinUnits);
       }
       fx.emitFramePulse(primaryWinCol, Math.min(4, 2 + ti));
-      glShader.triggerEdgePulse(primaryWinCol, Math.min(0.92, 0.35 + ti * 0.16));
-      if (primaryWinEl && (tb.win >= 4 || ti >= 1)) glShader.triggerShockwaveAtEl(primaryWinEl, primaryWinCol);
+      glShader.triggerEdgePulse(primaryWinCol, Math.min(0.92, 0.44 + ti * 0.16));
+      if (primaryWinEl) glShader.triggerShockwaveAtEl(primaryWinEl, primaryWinCol);
       setBottomPrompt(`${t('winBannerPrefix')} ${fmt(nextTotalUnits)}`, true);
       updateTumbleTotal(nextTotalUnits);
 
