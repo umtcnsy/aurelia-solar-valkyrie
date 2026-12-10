@@ -830,18 +830,51 @@
     100% { transform: translateY(0) scale(1); opacity: 1; }
   }
 
+  .board-frame.frame-surge {
+    box-shadow:
+      0 0 0 3px #6b2400,
+      0 0 0 6px rgba(255, 240, 148, 0.92),
+      0 0 72px rgba(255, 210, 52, 0.96),
+      0 0 118px rgba(255, 68, 178, 0.65),
+      0 18px 42px rgba(0, 0, 0, 0.82),
+      inset 0 0 24px rgba(255, 250, 210, 0.95);
+    filter: brightness(1.12);
+    transition: box-shadow 0.16s ease, filter 0.16s ease;
+  }
+
+  .reel-col.col-slam {
+    animation: colSlamBounce 0.22s cubic-bezier(0.22, 1.35, 0.36, 1);
+  }
+  @keyframes colSlamBounce {
+    0%   { transform: translateY(0); }
+    38%  { transform: translateY(5px); }
+    100% { transform: translateY(0); }
+  }
+
   .symbol-node.winning {
     z-index: 8;
-    animation: winPulse 0.4s ease-in-out infinite alternate;
-    filter: drop-shadow(0 0 18px rgba(255, 235, 110, 1)) brightness(1.24);
+    animation: winPulse 0.36s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 22px rgba(255, 238, 120, 1)) drop-shadow(0 0 10px rgba(255, 110, 200, 0.85)) brightness(1.28);
   }
-  @keyframes winPulse { from { transform: scale(1); } to { transform: scale(1.18); } }
+  .symbol-node.winning::before {
+    content: "";
+    position: absolute;
+    inset: -14%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 248, 180, 0.72) 0%, rgba(255, 196, 42, 0.34) 48%, transparent 74%);
+    mix-blend-mode: screen;
+    z-index: -1;
+    pointer-events: none;
+    animation: winRingPulse 0.36s ease-in-out infinite alternate;
+  }
+  @keyframes winRingPulse { from { transform: scale(0.86); opacity: 0.72; } to { transform: scale(1.18); opacity: 1; } }
+  @keyframes winPulse { from { transform: scale(1.02); } to { transform: scale(1.19); } }
 
   .symbol-node.exploding { animation: symExplode 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
   @keyframes symExplode {
-    0%   { transform: scale(1.14); opacity: 1; filter: brightness(2.6) drop-shadow(0 0 22px #fff); }
-    38%  { transform: scale(1.36) rotate(-6deg); opacity: 0.95; filter: brightness(3.6) saturate(1.8) drop-shadow(0 0 28px #ffd700); }
-    100% { transform: scale(0.08) rotate(28deg); opacity: 0; filter: brightness(4.2); }
+    0%   { transform: scale(1.14); opacity: 1; filter: brightness(2.8) drop-shadow(0 0 26px #fff); }
+    34%  { transform: scale(1.42) rotate(-7deg); opacity: 0.96; filter: brightness(4.0) saturate(1.9) drop-shadow(0 0 34px #ffd700); }
+    100% { transform: scale(0.05) rotate(32deg); opacity: 0; filter: brightness(4.8); }
   }
 
   .symbol-node.scatter-glow {
@@ -3395,14 +3428,20 @@
       this.gl = null;
       this.prog = null;
       this.u = {};
-      this.stormLevel = 0.28;
-      this.targetStorm = 0.28;
+      this.stormLevel = 0.32;
+      this.targetStorm = 0.32;
       this.wrathMode = 0.0;
       this.targetWrath = 0.0;
       this.flash = 0.0;
-      this.shockCenter = [0.5, 0.5];
-      this.shockAge = 9.0;
-      this.shockColor = [0.2, 0.9, 1.0];
+      this.edgePulse = 0.0;
+      this.edgeColor = [1.0, 0.82, 0.24];
+      this.shock1Center = [0.5, 0.5];
+      this.shock1Age = 9.0;
+      this.shock1Color = [0.2, 0.9, 1.0];
+      this.shock2Center = [0.5, 0.5];
+      this.shock2Age = 9.0;
+      this.shock2Color = [1.0, 0.82, 0.2];
+      this.shockSlot = 0;
       this.startTs = performance.now();
       this.initGL();
     }
@@ -3428,9 +3467,14 @@
         uniform float u_storm;
         uniform float u_wrath;
         uniform float u_flash;
-        uniform vec2 u_shockCenter;
-        uniform float u_shockAge;
-        uniform vec3 u_shockColor;
+        uniform float u_edgePulse;
+        uniform vec3 u_edgeColor;
+        uniform vec2 u_shock1Center;
+        uniform float u_shock1Age;
+        uniform vec3 u_shock1Color;
+        uniform vec2 u_shock2Center;
+        uniform float u_shock2Age;
+        uniform vec3 u_shock2Color;
 
         float hash(vec2 p) {
           return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -3455,43 +3499,63 @@
           return v;
         }
 
+        vec3 evalShock(vec2 uv, float aspect, vec2 center, float age, vec3 scol, inout vec2 rippleOff) {
+          if (age >= 1.25) return vec3(0.0);
+          vec2 d = (uv - center) * vec2(aspect, 1.0);
+          float dist = length(d);
+          float radius = age * 1.18;
+          float fade = max(0.0, 1.0 - age / 1.25);
+          float ringR = exp(-pow((dist - radius) * 25.0, 2.0));
+          float ringG = exp(-pow((dist - (radius - 0.015)) * 27.0, 2.0));
+          float ringB = exp(-pow((dist - (radius + 0.015)) * 27.0, 2.0));
+          float innerGlow = exp(-pow((dist - radius * 0.88) * 14.0, 2.0)) * 0.45;
+          rippleOff += normalize(d + vec2(0.0001)) * ringG * fade * 0.055;
+          vec3 wave = vec3(ringR, ringG, ringB) * (scol * 0.78 + vec3(0.58)) + scol * innerGlow;
+          return wave * fade * 1.48;
+        }
+
         void main() {
           vec2 uv = v_uv;
           float aspect = u_res.x / max(u_res.y, 1.0);
           float t = u_time;
 
-          // Swirling FBM Olympus Plasma Storm Energy
-          vec2 p = vec2(uv.x * aspect, uv.y) * 2.2;
-          float n1 = fbm(p + vec2(t * 0.14, -t * 0.09));
-          float n2 = fbm(p * 1.6 - vec2(t * 0.22, t * 0.11) + n1 * 1.4);
-          float ridge = pow(max(0.0, 1.0 - abs(n2 - 0.5) * 4.2), 3.0);
+          vec2 rippleOff = vec2(0.0);
+          vec3 shockCol = evalShock(uv, aspect, u_shock1Center, u_shock1Age, u_shock1Color, rippleOff)
+                        + evalShock(uv, aspect, u_shock2Center, u_shock2Age, u_shock2Color, rippleOff);
 
-          vec3 baseViolet = vec3(0.66, 0.16, 0.88);
-          vec3 baseGold   = vec3(1.0, 0.78, 0.22);
-          vec3 wrathRed   = vec3(1.0, 0.22, 0.56);
+          // Swirling FBM Valhalla Solar Plasma & Volumetric Sky Aurora Curtains
+          vec2 p = vec2((uv.x + rippleOff.x) * aspect, uv.y + rippleOff.y) * 2.15;
+          float n1 = fbm(p + vec2(t * 0.16, -t * 0.10));
+          float n2 = fbm(p * 1.65 - vec2(t * 0.24, t * 0.12) + n1 * 1.45);
+          float ridge = pow(max(0.0, 1.0 - abs(n2 - 0.5) * 4.3), 3.0);
+
+          // Upper sky celestial aurora curtains drifting over the temple roof
+          float auroraBand = sin(uv.x * 5.2 + t * 0.48 + n1 * 3.4) * 0.5 + 0.5;
+          float auroraMask = smoothstep(0.45, 0.98, uv.y) * pow(auroraBand, 2.6);
+          vec3 auroraCol = mix(vec3(1.0, 0.76, 0.24), vec3(1.0, 0.28, 0.72), smoothstep(0.25, 0.85, n1 + u_wrath * 0.4));
+
+          vec3 baseViolet = vec3(0.68, 0.18, 0.92);
+          vec3 baseGold   = vec3(1.0, 0.80, 0.24);
+          vec3 wrathRed   = vec3(1.0, 0.20, 0.54);
           vec3 stormCol   = mix(mix(baseViolet, baseGold, n1), mix(wrathRed, baseGold, n1), u_wrath);
 
-          vec3 col = stormCol * (n2 * 0.20 + ridge * 0.52) * (0.30 + u_storm * 0.88);
+          vec3 col = stormCol * (n2 * 0.22 + ridge * 0.58) * (0.34 + u_storm * 0.92);
+          col += auroraCol * auroraMask * (0.28 + u_storm * 0.48);
+          col += shockCol;
 
-          // Chromatic Expanding GPU Shockwave Ring centered on struck Multiplier Orb / Big Win
-          if (u_shockAge < 1.2) {
-            vec2 d = (uv - u_shockCenter) * vec2(aspect, 1.0);
-            float dist = length(d);
-            float radius = u_shockAge * 1.15;
-            float fade = max(0.0, 1.0 - u_shockAge / 1.2);
-            float ringR = exp(-pow((dist - radius) * 26.0, 2.0));
-            float ringG = exp(-pow((dist - (radius - 0.014)) * 28.0, 2.0));
-            float ringB = exp(-pow((dist - (radius + 0.014)) * 28.0, 2.0));
-            vec3 chromaWave = vec3(ringR, ringG, ringB) * (u_shockColor * 0.7 + vec3(0.55));
-            col += chromaWave * fade * 1.35;
-          }
+          // Dynamic 4-Edge Cinematic Wrath / Gold Rim Glow Pulse
+          float dx = abs(uv.x - 0.5) * 2.0;
+          float dy = abs(uv.y - 0.5) * 2.0;
+          float edgeDist = max(dx, dy);
+          float rimGlow = pow(smoothstep(0.62, 1.0, edgeDist), 2.2) * (u_edgePulse + u_wrath * 0.36);
+          col += u_edgeColor * rimGlow * (0.82 + 0.38 * sin(t * 9.0 + n1 * 4.0));
 
-          // Solar Valkyrie Sky Flash
-          col += vec3(1.0, 0.92, 0.68) * u_flash * (0.45 + 0.55 * n1);
+          // Solar Valkyrie Sky Flash + Horizontal Anamorphic Flare Hint
+          float anamorph = exp(-pow((uv.y - 0.5) * 11.0, 2.0)) * u_flash * 0.55;
+          col += vec3(1.0, 0.94, 0.72) * (u_flash * (0.48 + 0.52 * n1) + anamorph);
 
-          // Soft vignette keep center crisp
-          float edge = smoothstep(0.0, 0.45, uv.y) * smoothstep(1.0, 0.65, uv.y);
-          float alpha = clamp(length(col) * (0.45 + 0.45 * edge + u_flash * 0.5), 0.0, 0.88);
+          float edge = smoothstep(0.0, 0.42, uv.y) * smoothstep(1.0, 0.62, uv.y);
+          float alpha = clamp(length(col) * (0.46 + 0.44 * edge + u_flash * 0.52 + rimGlow * 0.5), 0.0, 0.92);
           gl_FragColor = vec4(col, alpha);
         }
       `;
@@ -3520,7 +3584,11 @@
       gl.enableVertexAttribArray(loc);
       gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
-      ['u_res','u_time','u_storm','u_wrath','u_flash','u_shockCenter','u_shockAge','u_shockColor'].forEach((n) => {
+      [
+        'u_res','u_time','u_storm','u_wrath','u_flash','u_edgePulse','u_edgeColor',
+        'u_shock1Center','u_shock1Age','u_shock1Color',
+        'u_shock2Center','u_shock2Age','u_shock2Color'
+      ].forEach((n) => {
         this.u[n] = gl.getUniformLocation(prog, n);
       });
 
@@ -3533,10 +3601,18 @@
     resize() {
       if (!this.gl) return;
       const r = this.stageEl.getBoundingClientRect();
-      const w = Math.max(160, Math.round(r.width * 0.65)); // 0.65x scaled for ultra-smooth 60 FPS GPU fillrate
+      const w = Math.max(160, Math.round(r.width * 0.65));
       const h = Math.max(120, Math.round(r.height * 0.65));
       this.canvas.width = w; this.canvas.height = h;
       this.gl.viewport(0, 0, w, h);
+    }
+
+    _hexToRgb(hexColor) {
+      const c = (hexColor || '#ffd700').replace('#', '');
+      if (c.length === 6) {
+        return [parseInt(c.slice(0,2),16)/255, parseInt(c.slice(2,4),16)/255, parseInt(c.slice(4,6),16)/255];
+      }
+      return [1.0, 0.84, 0.2];
     }
 
     setStorm(level, wrath = false) {
@@ -3546,19 +3622,26 @@
 
     triggerFlash(power = 0.85) { this.flash = Math.max(this.flash, power); }
 
+    triggerEdgePulse(hexColor = '#ffd700', power = 0.85) {
+      this.edgePulse = Math.max(this.edgePulse, power);
+      this.edgeColor = this._hexToRgb(hexColor);
+    }
+
     triggerShockwaveAtEl(el, hexColor = '#00e5ff') {
       if (!this.gl || !el) return;
       const sr = this.stageEl.getBoundingClientRect();
       const er = el.getBoundingClientRect();
       const nx = (er.left - sr.left + er.width / 2) / Math.max(1, sr.width);
       const ny = 1.0 - (er.top - sr.top + er.height / 2) / Math.max(1, sr.height);
-      this.shockCenter = [nx, ny];
-      this.shockAge = 0.0;
-      const c = hexColor.replace('#', '');
-      if (c.length === 6) {
-        this.shockColor = [parseInt(c.slice(0,2),16)/255, parseInt(c.slice(2,4),16)/255, parseInt(c.slice(4,6),16)/255];
+      const rgb = this._hexToRgb(hexColor);
+      if (this.shockSlot === 0) {
+        this.shock1Center = [nx, ny]; this.shock1Age = 0.0; this.shock1Color = rgb;
+      } else {
+        this.shock2Center = [nx, ny]; this.shock2Age = 0.0; this.shock2Color = rgb;
       }
+      this.shockSlot = 1 - this.shockSlot;
       this.triggerFlash(0.65);
+      this.triggerEdgePulse(hexColor, 0.65);
     }
 
     render(ts) {
@@ -3568,7 +3651,9 @@
       this.stormLevel += (this.targetStorm - this.stormLevel) * 0.05;
       this.wrathMode += (this.targetWrath - this.wrathMode) * 0.04;
       this.flash *= 0.86;
-      if (this.shockAge < 2.0) this.shockAge += 0.022;
+      this.edgePulse *= 0.93;
+      if (this.shock1Age < 2.0) this.shock1Age += 0.022;
+      if (this.shock2Age < 2.0) this.shock2Age += 0.022;
 
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
@@ -3577,9 +3662,14 @@
       gl.uniform1f(this.u.u_storm, this.stormLevel);
       gl.uniform1f(this.u.u_wrath, this.wrathMode);
       gl.uniform1f(this.u.u_flash, this.flash);
-      gl.uniform2f(this.u.u_shockCenter, this.shockCenter[0], this.shockCenter[1]);
-      gl.uniform1f(this.u.u_shockAge, this.shockAge);
-      gl.uniform3f(this.u.u_shockColor, this.shockColor[0], this.shockColor[1], this.shockColor[2]);
+      gl.uniform1f(this.u.u_edgePulse, this.edgePulse);
+      gl.uniform3f(this.u.u_edgeColor, this.edgeColor[0], this.edgeColor[1], this.edgeColor[2]);
+      gl.uniform2f(this.u.u_shock1Center, this.shock1Center[0], this.shock1Center[1]);
+      gl.uniform1f(this.u.u_shock1Age, this.shock1Age);
+      gl.uniform3f(this.u.u_shock1Color, this.shock1Color[0], this.shock1Color[1], this.shock1Color[2]);
+      gl.uniform2f(this.u.u_shock2Center, this.shock2Center[0], this.shock2Center[1]);
+      gl.uniform1f(this.u.u_shock2Age, this.shock2Age);
+      gl.uniform3f(this.u.u_shock2Color, this.shock2Color[0], this.shock2Color[1], this.shock2Color[2]);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
       requestAnimationFrame((t) => this.render(t));
     }
@@ -3595,11 +3685,13 @@
       this.bgCanvas = bgCanvas; this.fxCanvas = fxCanvas;
       this.bgCtx = bgCanvas.getContext('2d'); this.fxCtx = fxCanvas.getContext('2d');
       this.stageEl = stageEl;
-      this.stars = []; this.bokeh = []; this.embers = [];
-      this.particles = []; this.beams = []; this.bolts = []; this.solarLances = []; this.projectiles = [];
-      this.floatingTexts = []; this.coins = [];
+      this.boardFrameEl = stageEl.querySelector('.board-frame');
+      this.stars = []; this.bokeh = []; this.embers = []; this.wingFeathers = [];
+      this.particles = []; this.beams = []; this.bolts = []; this.solarLances = [];
+      this.projectiles = []; this.floatingTexts = []; this.coins = []; this.confetti = [];
+      this.frameSparks = []; this.reelStreaks = []; this.columnPillars = [];
       this.spearRadiant = { active: false, el: null, intensity: 0, targetIntensity: 0, angle: 0, dualLightning: false, lastDualBoltTs: 0 };
-      this.godRayIntensity = 0.30; this.targetGodRayIntensity = 0.30; this.godRayAngle = 0;
+      this.godRayIntensity = 0.34; this.targetGodRayIntensity = 0.34; this.godRayAngle = 0;
       this.goldFountainActive = false; this.fireworksActive = false; this.lastFireworkTs = 0;
       this.teaseColEl = null;
       this.w = 800; this.h = 500;
@@ -3619,32 +3711,53 @@
     }
 
     initAtmosphere() {
-      this.stars = Array.from({ length: 96 }, () => ({
-        x: Math.random() * this.w, y: Math.random() * this.h, r: Math.random() * 2.1 + 0.6,
-        vx: (Math.random() - 0.5) * 0.2, vy: -Math.random() * 0.36 - 0.08, phase: Math.random() * 6.28,
+      this.stars = Array.from({ length: 108 }, () => ({
+        x: Math.random() * this.w, y: Math.random() * this.h, r: Math.random() * 2.2 + 0.6,
+        vx: (Math.random() - 0.5) * 0.22, vy: -Math.random() * 0.38 - 0.08, phase: Math.random() * 6.28,
         color: Math.random() > 0.55 ? '#ffd700' : (Math.random() > 0.42 ? '#ff9ee6' : '#a8f4ff')
       }));
-      this.bokeh = Array.from({ length: 36 }, () => ({
+      this.bokeh = Array.from({ length: 38 }, () => ({
         x: Math.random() * this.w, y: Math.random() * this.h,
-        r: 14 + Math.random() * 34,
-        vx: (Math.random() - 0.5) * 0.28, vy: -0.22 - Math.random() * 0.36,
+        r: 14 + Math.random() * 36,
+        vx: (Math.random() - 0.5) * 0.3, vy: -0.24 - Math.random() * 0.38,
         phase: Math.random() * 6.28,
         color: Math.random() > 0.5 ? '255, 205, 82' : (Math.random() > 0.45 ? '255, 88, 192' : '110, 225, 255')
       }));
       // Rising luminous golden-orange embers from left & right flaming temple braziers
-      this.embers = Array.from({ length: 36 }, (_, i) => {
+      this.embers = Array.from({ length: 48 }, (_, i) => {
         const rightSide = i % 2 === 1;
         return {
           rightSide,
-          x: (rightSide ? 0.87 + Math.random() * 0.11 : 0.02 + Math.random() * 0.11) * this.w,
+          x: (rightSide ? 0.87 + Math.random() * 0.12 : 0.01 + Math.random() * 0.12) * this.w,
           y: Math.random() * this.h,
-          r: 1.4 + Math.random() * 2.8,
-          vx: (Math.random() - 0.5) * 0.45,
-          vy: -0.55 - Math.random() * 1.1,
+          r: 1.4 + Math.random() * 3.0,
+          vx: (Math.random() - 0.5) * 0.55,
+          vy: -0.65 - Math.random() * 1.25,
           phase: Math.random() * 6.28,
-          color: Math.random() > 0.4 ? '255, 210, 80' : '255, 118, 28'
+          color: Math.random() > 0.38 ? '255, 214, 82' : '255, 112, 24'
         };
       });
+      // Delicate golden luminous solar feathers gently drifting off Aurelia's giant golden wings
+      this.wingFeathers = Array.from({ length: 14 }, () => ({
+        x: (0.72 + Math.random() * 0.27) * this.w,
+        y: (0.14 + Math.random() * 0.65) * this.h,
+        vx: -0.22 - Math.random() * 0.45,
+        vy: 0.18 + Math.random() * 0.42,
+        rot: Math.random() * 6.28,
+        vrot: (Math.random() - 0.5) * 0.04,
+        len: 7 + Math.random() * 9,
+        phase: Math.random() * 6.28
+      }));
+    }
+
+    _pushParticle(p) {
+      if (this.particles.length >= 420) this.particles.shift();
+      this.particles.push(p);
+    }
+
+    _pushBolt(b) {
+      if (this.bolts.length >= 48) this.bolts.shift();
+      this.bolts.push(b);
     }
 
     getPt(el) {
@@ -3662,6 +3775,102 @@
       this.spearRadiant.dualLightning = active && !!dualLightning;
     }
 
+    // Travelling golden plasma sparks racing around the sculpted temple reel frame perimeter!
+    emitFramePulse(color = '#ffd700', count = 2) {
+      if (!this.boardFrameEl) this.boardFrameEl = this.stageEl.querySelector('.board-frame');
+      if (!this.boardFrameEl) return;
+      for (let i = 0; i < count; i++) {
+        if (this.frameSparks.length >= 24) this.frameSparks.shift();
+        const dir = i % 2 === 0 ? 1 : -1;
+        this.frameSparks.push({
+          t: (i * 0.25 + Math.random() * 0.12) % 1.0,
+          dir,
+          speed: 0.015 + Math.random() * 0.008,
+          life: 1.0,
+          color: i % 3 === 2 ? '#ffffff' : color,
+          trail: []
+        });
+      }
+      this.boardFrameEl.classList.add('frame-surge');
+      clearTimeout(this._frameTimer);
+      this._frameTimer = setTimeout(() => this.boardFrameEl && this.boardFrameEl.classList.remove('frame-surge'), 280);
+    }
+
+    // Vertical drop motion streaks + bottom impact golden dust sparks when each reel slams shut!
+    emitReelSlam(colEl, colIdx = 0, isTease = false) {
+      if (!colEl) return;
+      const sr = this.stageEl.getBoundingClientRect(), cr = colEl.getBoundingClientRect();
+      const cx = cr.left - sr.left + cr.width * 0.5;
+      const topY = cr.top - sr.top;
+      const botY = cr.bottom - sr.top;
+      if (this.reelStreaks.length >= 36) this.reelStreaks.shift();
+      this.reelStreaks.push({
+        x: cx, topY, botY, w: cr.width * 0.78,
+        color: isTease ? '#ff4ec6' : (colIdx % 2 === 0 ? '#ffd866' : '#d28aff'),
+        life: 1.0
+      });
+      // Crisp micro-sparks kicking up off the bottom golden rail
+      const sparkCnt = isTease ? 14 : 6;
+      for (let i = 0; i < sparkCnt; i++) {
+        this._pushParticle({
+          x: cx + (Math.random() - 0.5) * cr.width * 0.85,
+          y: botY - 4,
+          vx: (Math.random() - 0.5) * (isTease ? 4.4 : 2.6),
+          vy: -(1.4 + Math.random() * (isTease ? 4.2 : 2.4)),
+          size: isTease ? (3.2 + Math.random() * 2.5) : (2.0 + Math.random() * 1.8),
+          life: 0.85,
+          decay: 0.036 + Math.random() * 0.02,
+          color: i % 2 === 0 ? '#fff6bd' : (isTease ? '#ff4ec6' : '#ffd54f'),
+          shape: i % 3 === 0 ? 'streak' : 'star',
+          rot: 0, vrot: 0, gravity: 0.11
+        });
+      }
+      colEl.classList.remove('col-slam'); void colEl.offsetWidth; colEl.classList.add('col-slam');
+      setTimeout(() => colEl.classList.remove('col-slam'), 230);
+    }
+
+    // Tall vertical radiant energy column shooting upward on Scatter / High Multiplier landing!
+    emitColumnPillar(cellEl, color = '#ffd700', power = 1.0) {
+      if (!cellEl) return;
+      const colEl = cellEl.closest('.reel-col') || cellEl;
+      const sr = this.stageEl.getBoundingClientRect(), cr = colEl.getBoundingClientRect();
+      this.columnPillars.push({
+        x: cr.left - sr.left + cr.width * 0.5,
+        topY: cr.top - sr.top - 22,
+        botY: cr.bottom - sr.top + 8,
+        w: cr.width * (0.72 + 0.18 * power),
+        color,
+        life: 1.0
+      });
+    }
+
+    // Explosive Golden Wing-Feather & Speed-Ring Burst centered cleanly behind Aurelia!
+    emitWingSurgeBurst(wrapEl, useStageCenter = false) {
+      const pt = useStageCenter
+        ? { x: this.w * 0.5, y: this.h * 0.47 }
+        : ((wrapEl && wrapEl.offsetParent !== null) ? this.getPt(wrapEl) : { x: this.w * 0.5, y: this.h * 0.47 });
+      for (let i = 0; i < 36; i++) {
+        const a = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.25;
+        const spd = 4.6 + Math.random() * 10.2;
+        this._pushParticle({
+          x: pt.x + (Math.random() - 0.5) * 70,
+          y: pt.y - 45 + (Math.random() - 0.5) * 85,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd - 1.2,
+          size: 5.5 + Math.random() * 6.5,
+          life: 1.0,
+          decay: 0.015 + Math.random() * 0.012,
+          color: i % 3 === 0 ? '#ffffff' : (i % 2 === 0 ? '#ffe57a' : '#ffab1f'),
+          shape: i % 2 === 0 ? 'feather' : 'streak',
+          rot: a,
+          vrot: (Math.random() - 0.5) * 0.14,
+          gravity: 0.04
+        });
+      }
+      this.beams.push({ x: pt.x, y: pt.y - 30, r: 24, maxR: 265, life: 1.0, color: '#ffd700' });
+      this.beams.push({ x: pt.x, y: pt.y - 30, r: 16, maxR: 185, life: 0.95, color: '#ffffff' });
+    }
+
     // Internal multi-branch forked lightning generator (crisp white-core + electric outer bolt + side forks!)
     _spawnForkedBolt(ax, ay, bx, by, color = '#ffd700', width = 7, life = 1.0, spread = 46) {
       const steps = 10;
@@ -3675,8 +3884,7 @@
           y: ay + (by - ay) * k + j * 0.72
         });
       }
-      this.bolts.push({ segs, color, life, width });
-      // Spawn 2 crackling branch forks splitting off mid-joints
+      this._pushBolt({ segs, color, life, width });
       for (let f = 0; f < 2; f++) {
         const pivot = segs[3 + Math.floor(Math.random() * 4)];
         const dirX = Math.sign(bx - ax) || (Math.random() > 0.5 ? 1 : -1);
@@ -3688,7 +3896,7 @@
           const j = s === 0 ? 0 : (Math.random() - 0.5) * 26;
           bSegs.push({ x: pivot.x + (fx - pivot.x) * k + j, y: pivot.y + (fy - pivot.y) * k + j });
         }
-        this.bolts.push({ segs: bSegs, color: f === 0 ? '#ffffff' : color, life: life * 0.85, width: Math.max(2.6, width * 0.5) });
+        this._pushBolt({ segs: bSegs, color: f === 0 ? '#ffffff' : color, life: life * 0.85, width: Math.max(2.6, width * 0.5) });
       }
     }
 
@@ -3700,52 +3908,47 @@
       const spMid = { x: sp.x - 24, y: sp.y + 108 };
       const altCol = color === '#ffd700' ? '#00e8ff' : '#ffd700';
 
-      // 3 violent thunderbolts crashing from the LEFT side straight into her spearhead & shaft
       this._spawnForkedBolt(sp.x - (340 + Math.random() * 180), Math.max(-20, sp.y - 260), sp.x - 10, sp.y, '#00e8ff', 9.5 * power, 1.15, 68);
       this._spawnForkedBolt(sp.x - (280 + Math.random() * 190), sp.y - 45 + (Math.random() - 0.5) * 90, sp.x - 14, sp.y + 22, color, 8 * power, 1.1, 58);
       this._spawnForkedBolt(sp.x - (240 + Math.random() * 160), spMid.y + 80, spMid.x - 8, spMid.y, altCol, 6.5 * power, 1.0, 52);
 
-      // 3 violent thunderbolts crashing from the RIGHT side straight into her spearhead & shaft
       this._spawnForkedBolt(sp.x + (340 + Math.random() * 180), Math.max(-20, sp.y - 260), sp.x + 10, sp.y, '#00e8ff', 9.5 * power, 1.15, 68);
       this._spawnForkedBolt(sp.x + (280 + Math.random() * 190), sp.y - 45 + (Math.random() - 0.5) * 90, sp.x + 14, sp.y + 22, color, 8 * power, 1.1, 58);
       this._spawnForkedBolt(sp.x + (240 + Math.random() * 160), spMid.y + 80, spMid.x + 12, spMid.y, altCol, 6.5 * power, 1.0, 52);
 
-      // Electric discharge shockwaves at left/right sides of spearhead
-      this.beams.push({ x: sp.x, y: sp.y, r: 14, maxR: 135 * power, life: 1.0, color: '#ffffff' });
-      this.beams.push({ x: sp.x, y: sp.y, r: 22, maxR: 195 * power, life: 0.95, color });
+      this.beams.push({ x: sp.x, y: sp.y, r: 14, maxR: 145 * power, life: 1.0, color: '#ffffff' });
+      this.beams.push({ x: sp.x, y: sp.y, r: 22, maxR: 210 * power, life: 0.95, color });
     }
 
-    // Blazing Solar Spear Burst (Volumetric Radial Lances + Double Shockwave + Golden Stardust!)
+    // Blazing Solar Spear Burst (Volumetric Radial Lances + Double Shockwave + Velocity Spark Streaks!)
     emitSpearSolarBurst(spearEl, color = '#ffd700', power = 1.25) {
       const pt = (spearEl && spearEl.offsetParent !== null)
         ? this.getPt(spearEl)
         : { x: this.w * 0.89, y: this.h * 0.25 };
-      const count = Math.round(42 * power);
+      const count = Math.round(46 * power);
       for (let i = 0; i < count; i++) {
         const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.28;
-        const spd = (3.4 + Math.random() * 8.2) * power;
-        this.particles.push({
+        const spd = (3.8 + Math.random() * 9.2) * power;
+        this._pushParticle({
           x: pt.x + (Math.random() - 0.5) * 10,
           y: pt.y + (Math.random() - 0.5) * 10,
           vx: Math.cos(a) * spd,
           vy: Math.sin(a) * spd - 0.8,
-          size: (i % 3 === 0 ? 5.6 : 3.2) * Math.min(power, 1.5),
+          size: (i % 3 === 0 ? 5.8 : 3.4) * Math.min(power, 1.5),
           life: 1,
-          decay: 0.015 + Math.random() * 0.014,
+          decay: 0.016 + Math.random() * 0.014,
           color: i % 3 === 0 ? '#ffffff' : (i % 2 === 0 ? '#ffe566' : color),
-          shape: i % 4 === 0 ? 'shard' : 'star',
+          shape: i % 3 === 0 ? 'streak' : (i % 4 === 1 ? 'shard' : 'star'),
           rot: Math.random() * 6.28,
           vrot: (Math.random() - 0.5) * 0.36,
           gravity: 0.05
         });
       }
-      // Blinding incandescent spearhead double shockwave
-      this.beams.push({ x: pt.x, y: pt.y, r: 10, maxR: 92 * power, life: 1.0, color: '#ffffff' });
-      this.beams.push({ x: pt.x, y: pt.y, r: 16, maxR: 148 * power, life: 0.96, color });
-      // Upward heavenly light lance piercing the sky from the spear tip
+      this.beams.push({ x: pt.x, y: pt.y, r: 10, maxR: 98 * power, life: 1.0, color: '#ffffff' });
+      this.beams.push({ x: pt.x, y: pt.y, r: 16, maxR: 158 * power, life: 0.96, color });
       this.solarLances.push({
         ax: pt.x, ay: pt.y, bx: pt.x + 12, by: -60,
-        color: '#ffe566', width: 28 * power, life: 1.15
+        color: '#ffe566', width: 30 * power, life: 1.18
       });
     }
 
@@ -3758,13 +3961,11 @@
         ? this.getPt(spearEl)
         : { x: this.w * 0.89, y: this.h * 0.25 };
 
-      // 1. Thick incandescent white-gold Solar Lance beam from spear tip straight into target
       this.solarLances.push({
         ax: a.x, ay: a.y, bx: b.x, by: b.y,
-        color, width: 22 * power, life: 1.2
+        color, width: 24 * power, life: 1.22
       });
 
-      // 2. 4 crackling plasma-gold & solar-white lightning tendrils spiralling around the Solar Lance
       for (let layer = 0; layer < 4; layer++) {
         const segs = [];
         const steps = 12;
@@ -3777,21 +3978,20 @@
             y: a.y + (b.y - a.y) * k + jitter * 0.9
           });
         }
-        this.bolts.push({
+        this._pushBolt({
           segs,
           color: layer === 0 ? '#ffffff' : (layer === 3 ? '#ff9d00' : color),
           life: 1.25,
-          width: (layer === 0 ? 10 : 5.5) * power
+          width: (layer === 0 ? 10.5 : 5.6) * power
         });
       }
 
-      // 3. Blazing solar eruption at BOTH spear origin and target point!
       this.emitSpearSolarBurst(spearEl, color, power * 0.85);
       if (yOffset === 0) this.emitSymbolBurst(targetEl, color, 1.65 * power);
-      this.beams.push({ x: b.x, y: b.y, r: 12, maxR: 115 * power, life: 1.0, color: '#fff3b0' });
+      this.beams.push({ x: b.x, y: b.y, r: 12, maxR: 124 * power, life: 1.0, color: '#fff3b0' });
     }
 
-    // Iconic Starlight Princess Wand-to-Orb Celestial Lightning Strike!
+    // Small Multiplier (2x–20x) Palm-to-Orb Celestial Lightning Strike!
     emitWandBeamTo(wandEl, targetEl, color = '#ffd700', power = 1) {
       if (!targetEl) return;
       const b = this.getPt(targetEl);
@@ -3799,7 +3999,6 @@
         ? this.getPt(wandEl)
         : { x: this.w * 0.88, y: this.h * 0.22 };
 
-      // 3 layered jagged plasma bolts from wand straight into target orb/cell
       for (let layer = 0; layer < 3; layer++) {
         const segs = [];
         const steps = 10;
@@ -3811,10 +4010,9 @@
             y: a.y + (b.y - a.y) * k + jitter * 0.85
           });
         }
-        this.bolts.push({ segs, color: layer === 2 ? '#ff3cac' : color, life: 1.15, width: (layer === 0 ? 8 : 4.5) * power });
+        this._pushBolt({ segs, color: layer === 2 ? '#ff3cac' : color, life: 1.15, width: (layer === 0 ? 8 : 4.5) * power });
       }
-      // Wand origin flare + target impact shockwave
-      this.beams.push({ x: a.x, y: a.y, r: 8, maxR: 62 * power, life: 1, color: '#fff3a1' });
+      this.beams.push({ x: a.x, y: a.y, r: 8, maxR: 66 * power, life: 1, color: '#fff3a1' });
       this.emitSymbolBurst(targetEl, color, 1.35 * power);
     }
 
@@ -3826,89 +4024,123 @@
       this.floatingTexts.push({
         x: sx / cellEls.length,
         y: sy / cellEls.length,
-        vy: -1.15,
+        vy: -1.18,
         text,
         color,
         life: 1.0,
-        scale: 0.35
+        scale: 0.32
       });
     }
 
+    // Multi-Layered Prism Lightning Web + Glowing Energy Nodes on Every Winning Cluster Member!
     emitClusterLightning(els, color) {
       if (els.length < 2) return;
       const pts = els.map((e) => this.getPt(e));
-      for (let i = 0; i < Math.min(pts.length - 1, 11); i++) {
-        const a = pts[i], b = pts[(i + 1) % pts.length], segs = [];
-        for (let s = 0; s <= 6; s++) {
-          const k = s / 6, j = (s === 0 || s === 6) ? 0 : (Math.random() - 0.5) * 26;
-          segs.push({ x: a.x + (b.x - a.x) * k + j, y: a.y + (b.y - a.y) * k + j });
+      for (const pt of pts) {
+        this.beams.push({ x: pt.x, y: pt.y, r: 6, maxR: 42, life: 0.85, color });
+      }
+      for (let i = 0; i < Math.min(pts.length, 13); i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length];
+        for (let layer = 0; layer < 2; layer++) {
+          const segs = [];
+          for (let s = 0; s <= 6; s++) {
+            const k = s / 6, j = (s === 0 || s === 6) ? 0 : (Math.random() - 0.5) * (layer === 0 ? 22 : 36);
+            segs.push({ x: a.x + (b.x - a.x) * k + j, y: a.y + (b.y - a.y) * k + j });
+          }
+          this._pushBolt({ segs, color: layer === 0 ? color : '#fff3b0', life: 1.0, width: layer === 0 ? 6.2 : 2.8 });
         }
-        this.bolts.push({ segs, color, life: 1, width: 5.5 });
+        // Arc spark flying off midpoint of link
+        const mx = (a.x + b.x) * 0.5, my = (a.y + b.y) * 0.5;
+        this._pushParticle({
+          x: mx, y: my, vx: (Math.random() - 0.5) * 5, vy: (Math.random() - 0.5) * 5 - 1,
+          size: 3.4, life: 0.8, decay: 0.04, color: '#ffffff', shape: 'streak', rot: 0, vrot: 0, gravity: 0.05
+        });
       }
     }
 
+    // True 3D Multi-Material Jewel Shatter: Faceted Crystal Shards + Incandescent Velocity Spark Streaks + Bloom Puff!
     emitSymbolBurst(el, color = '#ffd700', intensity = 1) {
-      const pt = this.getPt(el), count = Math.round(28 * intensity);
+      const pt = this.getPt(el), count = Math.round(32 * intensity);
+      // Soft luminous center explosion puff
+      this._pushParticle({
+        x: pt.x, y: pt.y, vx: 0, vy: 0, size: 32 * intensity,
+        life: 0.9, decay: 0.055, color, shape: 'puff', rot: 0, vrot: 0, gravity: 0
+      });
       for (let i = 0; i < count; i++) {
-        const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.38;
-        const spd = (2.6 + Math.random() * 6.2) * intensity;
-        const isShard = i % 3 !== 0;
-        this.particles.push({
+        const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.36;
+        const spd = (2.8 + Math.random() * 7.2) * intensity;
+        const mode = i % 3; // 0: shard, 1: streak, 2: star
+        const shape = mode === 0 ? 'shard' : (mode === 1 ? 'streak' : 'star');
+        this._pushParticle({
           x: pt.x + (Math.random() - 0.5) * 14,
           y: pt.y + (Math.random() - 0.5) * 14,
           vx: Math.cos(a) * spd,
-          vy: Math.sin(a) * spd - (1.8 + Math.random() * 1.4),
-          size: isShard ? (4.5 + Math.random() * 5.2) : (2.4 + Math.random() * 3.8),
+          vy: Math.sin(a) * spd - (1.8 + Math.random() * 1.5),
+          size: shape === 'shard' ? (4.8 + Math.random() * 5.2) : (shape === 'streak' ? (3.0 + Math.random() * 2.8) : (2.6 + Math.random() * 3.8)),
           life: 1,
           decay: 0.018 + Math.random() * 0.016,
           color: i % 5 === 0 ? '#ffd700' : (i % 4 === 0 ? '#ffffff' : color),
-          shape: isShard ? 'shard' : 'star',
+          shape,
           rot: Math.random() * 6.28,
-          vrot: (Math.random() - 0.5) * 0.42,
-          gravity: isShard ? 0.16 : 0.07
+          vrot: (Math.random() - 0.5) * 0.44,
+          gravity: shape === 'shard' ? 0.17 : (shape === 'streak' ? 0.11 : 0.06)
         });
       }
-      // Double shockwave burst: blinding white jewel core + vibrant colored crystal halo
-      this.beams.push({ x: pt.x, y: pt.y, r: 8, maxR: 46 * intensity, life: 1.0, color: '#ffffff' });
-      this.beams.push({ x: pt.x, y: pt.y, r: 12, maxR: 72 * intensity, life: 0.92, color });
+      // Double chromatic shockwave burst
+      this.beams.push({ x: pt.x, y: pt.y, r: 8, maxR: 50 * intensity, life: 1.0, color: '#ffffff' });
+      this.beams.push({ x: pt.x, y: pt.y, r: 12, maxR: 78 * intensity, life: 0.94, color });
     }
 
+    // Multi-Ring Willow Celebration Fireworks with Cascading Velocity Streaks!
     emitCornerFirework() {
-      const x = (Math.random() > 0.5 ? 0.16 : 0.84) * this.w + (Math.random() - 0.5) * 80;
-      const y = (0.18 + Math.random() * 0.34) * this.h;
+      const x = (Math.random() > 0.5 ? 0.15 : 0.85) * this.w + (Math.random() - 0.5) * 90;
+      const y = (0.16 + Math.random() * 0.34) * this.h;
       const palette = ['#ffd700', '#ff3cac', '#00e5ff', '#00e701', '#ffffff'];
       const col = palette[Math.floor(Math.random() * palette.length)];
-      for (let i = 0; i < 30; i++) {
-        const a = (Math.PI * 2 * i) / 30 + (Math.random() - 0.5) * 0.2;
-        const spd = 2.2 + Math.random() * 5.6;
-        this.particles.push({
-          x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
-          size: 3 + Math.random() * 3.2, life: 1, decay: 0.018 + Math.random() * 0.014,
-          color: i % 4 === 0 ? '#fff' : col, shape: 'star', rot: 0, vrot: 0, gravity: 0.06
+      const col2 = palette[(Math.floor(Math.random() * palette.length))];
+      for (let i = 0; i < 36; i++) {
+        const a = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.18;
+        const inner = i % 2 === 1;
+        const spd = inner ? (2.2 + Math.random() * 3.0) : (4.4 + Math.random() * 4.2);
+        this._pushParticle({
+          x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 0.5,
+          size: inner ? 2.8 : 3.6, life: 1, decay: 0.016 + Math.random() * 0.012,
+          color: i % 5 === 0 ? '#fff' : (inner ? col2 : col),
+          shape: inner ? 'star' : 'streak', rot: 0, vrot: 0, gravity: 0.085
         });
       }
-      this.beams.push({ x, y, r: 6, maxR: 84, life: 1, color: col });
+      this.beams.push({ x, y, r: 8, maxR: 96, life: 1, color: col });
+      this.beams.push({ x, y, r: 5, maxR: 56, life: 1, color: '#ffffff' });
     }
 
     emitWandSparkle(el) {
       if (!el || el.offsetParent === null) return;
       const pt = this.getPt(el);
       for (let i = 0; i < 28; i++) {
-        const a = Math.random() * 6.28, spd = 1.6 + Math.random() * 5.6;
-        this.particles.push({
+        const a = Math.random() * 6.28, spd = 1.8 + Math.random() * 6.0;
+        this._pushParticle({
           x: pt.x, y: pt.y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 0.6,
           size: Math.random() * 4.8 + 2, life: 1, decay: 0.019 + Math.random() * 0.015,
-          color: i % 3 === 0 ? '#fff' : (i % 2 === 0 ? '#ffd700' : '#ff4ec6'), shape: 'star', rot: 0, vrot: 0, gravity: 0.04
+          color: i % 3 === 0 ? '#fff' : (i % 2 === 0 ? '#ffd700' : '#00e8ff'),
+          shape: i % 2 === 0 ? 'streak' : 'star', rot: 0, vrot: 0, gravity: 0.04
         });
       }
-      this.beams.push({ x: pt.x, y: pt.y, r: 6, maxR: 68, life: 1, color: '#ffd700' });
+      this.beams.push({ x: pt.x, y: pt.y, r: 6, maxR: 72, life: 1, color: '#00e8ff' });
     }
 
+    // Volumetric Tapered Bezier Ribbon Multiplier Energy Comet!
     launchMultiplierOrb(fromEl, toEl, label, color = '#ffd700', dur = 500) {
       return new Promise((resolve) => {
         const p0 = this.getPt(fromEl), p2 = this.getPt(toEl);
-        const p1 = { x: (p0.x + p2.x) / 2 + (Math.random() - 0.5) * 140, y: Math.min(p0.y, p2.y) - 92 };
-        this.projectiles.push({ p0, p1, p2, t: 0, dur, label, color, onArrive: () => { this.emitSymbolBurst(toEl, color, 1.55); resolve(); } });
+        const p1 = { x: (p0.x + p2.x) / 2 + (Math.random() - 0.5) * 150, y: Math.min(p0.y, p2.y) - 102 };
+        this.projectiles.push({
+          p0, p1, p2, t: 0, dur, label, color, trail: [], spin: 0,
+          onArrive: () => {
+            this.emitSymbolBurst(toEl, color, 1.75);
+            this.emitFramePulse(color, 2);
+            resolve();
+          }
+        });
       });
     }
 
@@ -3916,10 +4148,52 @@
       ctx.fillStyle = color; ctx.beginPath();
       for (let i = 0; i < 4; i++) {
         const a = (i * Math.PI) / 2;
-        ctx.lineTo(x + Math.cos(a) * r * 1.65, y + Math.sin(a) * r * 1.65);
-        ctx.lineTo(x + Math.cos(a + Math.PI / 4) * r * 0.42, y + Math.sin(a + Math.PI / 4) * r * 0.42);
+        ctx.lineTo(x + Math.cos(a) * r * 1.68, y + Math.sin(a) * r * 1.68);
+        ctx.lineTo(x + Math.cos(a + Math.PI / 4) * r * 0.38, y + Math.sin(a + Math.PI / 4) * r * 0.38);
       }
       ctx.closePath(); ctx.fill();
+    }
+
+    // Live Organic Flickering Firelight & Rising Heat Wisps Anchored Seamlessly to BOTH Painted Temple Braziers!
+    drawBrazierFlames(ctx, ts) {
+      const intensity = 0.58 + Math.min(1.05, this.godRayIntensity * 1.1);
+      const braziers = [
+        { x: this.w * 0.076, y: this.h * 0.095, seed: 0.0 },
+        { x: this.w * 0.935, y: this.h * 0.085, seed: 2.3 }
+      ];
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (const bz of braziers) {
+        const flick = 0.86 + 0.15 * Math.sin(ts * 0.009 + bz.seed) + 0.09 * Math.cos(ts * 0.016 + bz.seed * 1.7);
+        const rad = Math.min(this.w, this.h) * 0.115 * flick * (0.85 + 0.22 * intensity);
+
+        // Soft volumetric pulsing firelight glow illuminating the upper columns & clouds (zero hard edges!)
+        const glow = ctx.createRadialGradient(bz.x, bz.y - rad * 0.15, 2, bz.x, bz.y - rad * 0.15, rad * 1.75);
+        glow.addColorStop(0, `rgba(255, 232, 138, ${0.34 * intensity})`);
+        glow.addColorStop(0.32, `rgba(255, 136, 24, ${0.22 * intensity})`);
+        glow.addColorStop(0.68, `rgba(255, 56, 14, ${0.08 * intensity})`);
+        glow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath(); ctx.arc(bz.x, bz.y - rad * 0.15, rad * 1.75, 0, 6.28); ctx.fill();
+
+        // 5 soft organic rising radial flame wisps (smooth Gaussian falloff — blends naturally with painted flames!)
+        for (let k = 0; k < 5; k++) {
+          const cycle = ((ts * 0.0014 + bz.seed * 0.3 + k * 0.2) % 1.0);
+          const wx = bz.x + Math.sin(cycle * 6.28 + k * 1.9 + bz.seed) * (14 + cycle * 18) + (k - 2) * 7;
+          const wy = bz.y + 6 - cycle * rad * 1.18;
+          const wr = rad * (0.42 - cycle * 0.26);
+          const alpha = Math.sin(cycle * Math.PI) * 0.32 * intensity;
+          if (wr > 3 && alpha > 0.01) {
+            const wg = ctx.createRadialGradient(wx, wy, 1, wx, wy, wr);
+            wg.addColorStop(0, `rgba(255, 246, 185, ${alpha})`);
+            wg.addColorStop(0.45, `rgba(255, 138, 22, ${alpha * 0.72})`);
+            wg.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = wg;
+            ctx.beginPath(); ctx.arc(wx, wy, wr, 0, 6.28); ctx.fill();
+          }
+        }
+      }
+      ctx.restore();
     }
 
     drawGodRayLayer(ctx, cx, cy, angle, intensity, rayCount, colInner, colOuter) {
@@ -3929,55 +4203,95 @@
       for (let i = 0; i < rayCount; i++) {
         ctx.rotate((Math.PI * 2) / rayCount);
         const g = ctx.createRadialGradient(0, 0, 8, 0, 0, rad);
-        g.addColorStop(0, `rgba(${colInner},${0.34 * intensity})`);
-        g.addColorStop(0.45, `rgba(${colOuter},${0.13 * intensity})`);
+        g.addColorStop(0, `rgba(${colInner},${0.36 * intensity})`);
+        g.addColorStop(0.45, `rgba(${colOuter},${0.14 * intensity})`);
         g.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, rad, -0.095, 0.095); ctx.closePath(); ctx.fill();
       }
       ctx.restore();
     }
 
+    // Perimeter point helper for travelling golden frame sparks (t in [0..1])
+    _framePerimeterPt(fr, sr, t) {
+      const x0 = fr.left - sr.left + 4, y0 = fr.top - sr.top + 4;
+      const w = Math.max(10, fr.width - 8), h = Math.max(10, fr.height - 8);
+      const perim = 2 * (w + h);
+      let d = (((t % 1) + 1) % 1) * perim;
+      if (d < w) return { x: x0 + d, y: y0 };
+      d -= w;
+      if (d < h) return { x: x0 + w, y: y0 + d };
+      d -= h;
+      if (d < w) return { x: x0 + w - d, y: y0 + h };
+      d -= w;
+      return { x: x0, y: y0 + h - d };
+    }
+
     loop(ts) {
-      this.godRayAngle += 0.004;
+      this.godRayAngle += 0.0042;
       this.godRayIntensity += (this.targetGodRayIntensity - this.godRayIntensity) * 0.06;
 
-      // 1. Background Atmosphere: Dual Counter-Rotating God Rays + Ambient Living Bokeh + Stars
+      // 1. Background Atmosphere: Dual God Rays + Live Brazier Flames + Bokeh + Embers + Aurelia Wing Feathers + Stars
       const bctx = this.bgCtx;
       bctx.clearRect(0, 0, this.w, this.h);
       if (this.godRayIntensity > 0.02) {
         this.drawGodRayLayer(bctx, this.w * 0.48, this.h * 0.45, this.godRayAngle, this.godRayIntensity, 12, '255,232,130', '255,80,190');
-        this.drawGodRayLayer(bctx, this.w * 0.48, this.h * 0.45, -this.godRayAngle * 0.65, this.godRayIntensity * 0.65, 8, '140,235,255', '170,70,255');
+        this.drawGodRayLayer(bctx, this.w * 0.48, this.h * 0.45, -this.godRayAngle * 0.65, this.godRayIntensity * 0.68, 8, '140,235,255', '170,70,255');
       }
 
-      // Soft Floating Bokeh Motes
+      // Animated Flaming Temple Braziers
+      this.drawBrazierFlames(bctx, ts);
+
       bctx.save();
       bctx.globalCompositeOperation = 'lighter';
       for (const bk of this.bokeh) {
         bk.x += bk.vx; bk.y += bk.vy;
         if (bk.y < -bk.r) { bk.y = this.h + bk.r; bk.x = Math.random() * this.w; }
         if (bk.x < -bk.r) bk.x = this.w + bk.r; if (bk.x > this.w + bk.r) bk.x = -bk.r;
-        const a = 0.09 + 0.11 * Math.sin(ts * 0.0018 + bk.phase);
+        const a = 0.09 + 0.12 * Math.sin(ts * 0.0018 + bk.phase);
         const g = bctx.createRadialGradient(bk.x, bk.y, 1, bk.x, bk.y, bk.r);
         g.addColorStop(0, `rgba(${bk.color},${a})`);
         g.addColorStop(1, 'rgba(0,0,0,0)');
         bctx.fillStyle = g;
         bctx.beginPath(); bctx.arc(bk.x, bk.y, bk.r, 0, 6.28); bctx.fill();
       }
-      // Rising Flaming Temple Brazier Embers along both edges
       for (const em of this.embers) {
-        em.x += em.vx + Math.sin(ts * 0.003 + em.phase) * 0.35;
+        em.x += em.vx + Math.sin(ts * 0.003 + em.phase) * 0.42;
         em.y += em.vy;
-        if (em.y < -10) {
-          em.y = this.h * (0.18 + Math.random() * 0.82);
-          em.x = (em.rightSide ? 0.87 + Math.random() * 0.11 : 0.02 + Math.random() * 0.11) * this.w;
+        if (em.y < -12) {
+          em.y = this.h * (0.14 + Math.random() * 0.84);
+          em.x = (em.rightSide ? 0.87 + Math.random() * 0.12 : 0.01 + Math.random() * 0.12) * this.w;
         }
-        const ea = 0.32 + 0.45 * (0.5 + 0.5 * Math.sin(ts * 0.005 + em.phase));
-        const eg = bctx.createRadialGradient(em.x, em.y, 0.5, em.x, em.y, em.r * 3.4);
-        eg.addColorStop(0, `rgba(255, 248, 210, ${ea})`);
-        eg.addColorStop(0.45, `rgba(${em.color}, ${ea * 0.72})`);
+        const ea = 0.36 + 0.48 * (0.5 + 0.5 * Math.sin(ts * 0.0055 + em.phase));
+        const eg = bctx.createRadialGradient(em.x, em.y, 0.5, em.x, em.y, em.r * 3.6);
+        eg.addColorStop(0, `rgba(255, 250, 215, ${ea})`);
+        eg.addColorStop(0.45, `rgba(${em.color}, ${ea * 0.78})`);
         eg.addColorStop(1, 'rgba(0,0,0,0)');
         bctx.fillStyle = eg;
-        bctx.beginPath(); bctx.arc(em.x, em.y, em.r * 3.4, 0, 6.28); bctx.fill();
+        bctx.beginPath(); bctx.arc(em.x, em.y, em.r * 3.6, 0, 6.28); bctx.fill();
+      }
+      // Subtle Luminous Golden Solar Feathers floating from Aurelia's wings
+      for (const wf of this.wingFeathers) {
+        wf.x += wf.vx + Math.sin(ts * 0.002 + wf.phase) * 0.32;
+        wf.y += wf.vy;
+        wf.rot += wf.vrot;
+        if (wf.y > this.h * 0.88 || wf.x < this.w * 0.64) {
+          wf.x = (0.76 + Math.random() * 0.23) * this.w;
+          wf.y = (0.14 + Math.random() * 0.34) * this.h;
+        }
+        const fa = 0.28 + 0.36 * (0.5 + 0.5 * Math.sin(ts * 0.004 + wf.phase));
+        bctx.save();
+        bctx.translate(wf.x, wf.y);
+        bctx.rotate(wf.rot);
+        bctx.globalAlpha = fa;
+        bctx.fillStyle = '#ffe985';
+        bctx.beginPath();
+        bctx.ellipse(0, 0, wf.len, wf.len * 0.24, 0, 0, 6.28);
+        bctx.fill();
+        bctx.fillStyle = '#ffffff';
+        bctx.beginPath();
+        bctx.ellipse(-wf.len * 0.15, 0, wf.len * 0.55, wf.len * 0.1, 0, 0, 6.28);
+        bctx.fill();
+        bctx.restore();
       }
       bctx.restore();
 
@@ -3985,7 +4299,7 @@
         s.x += s.vx; s.y += s.vy;
         if (s.y < -5) { s.y = this.h + 5; s.x = Math.random() * this.w; }
         if (s.x < -5) s.x = this.w + 5; if (s.x > this.w + 5) s.x = -5;
-        bctx.globalAlpha = 0.25 + 0.6 * (0.5 + 0.5 * Math.sin(ts * 0.0024 + s.phase));
+        bctx.globalAlpha = 0.26 + 0.62 * (0.5 + 0.5 * Math.sin(ts * 0.0024 + s.phase));
         this.drawStar(bctx, s.x, s.y, s.r, s.color);
       }
       bctx.globalAlpha = 1;
@@ -3995,97 +4309,180 @@
       ctx.clearRect(0, 0, this.w, this.h);
 
       // Ambient Storm Forked Sky Lightning during Free Spins / Tease
-      if ((this.targetGodRayIntensity >= 0.44) && Math.random() < 0.022) {
+      if ((this.targetGodRayIntensity >= 0.44) && Math.random() < 0.032) {
         const sx = (0.1 + Math.random() * 0.8) * this.w;
-        const segs = [];
-        for (let k = 0; k <= 7; k++) {
-          segs.push({ x: sx + (Math.random() - 0.5) * 44, y: (k / 7) * this.h * 0.55 });
-        }
-        this.bolts.push({ segs, color: '#00e5ff', life: 0.72, width: 3.4 });
+        this._spawnForkedBolt(sx, -10, sx + (Math.random() - 0.5) * 110, this.h * (0.42 + Math.random() * 0.2), Math.random() > 0.45 ? '#00e5ff' : '#ffd700', 4.2, 0.72, 48);
       }
 
-      // Rhythmic Corner Fireworks during Big / Mega / Super / Sensational Win
-      if (this.fireworksActive && ts - this.lastFireworkTs > 420) {
+      // Rhythmic Multi-Ring Corner Fireworks during Big / Mega / Super / Sensational / Max Win
+      if (this.fireworksActive && ts - this.lastFireworkTs > 360) {
         this.lastFireworkTs = ts;
         this.emitCornerFirework();
       }
 
-      // Dramatic Tease Vertical Spotlight Cone + Rising Plasma Embers
+      // Dramatic Tease Vertical Spotlight Cone + Orbiting Double-Helix Plasma Ribbons + Rising Embers!
       if (this.teaseColEl) {
         const sr = this.stageEl.getBoundingClientRect(), cr = this.teaseColEl.getBoundingClientRect();
         const cx = cr.left - sr.left + cr.width / 2;
-        const topY = Math.max(0, cr.top - sr.top - 45);
+        const topY = Math.max(0, cr.top - sr.top - 48);
         const botY = cr.bottom - sr.top + 18;
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
         const cone = ctx.createLinearGradient(cx, topY, cx, botY);
-        cone.addColorStop(0, 'rgba(255, 240, 160, 0.42)');
-        cone.addColorStop(0.5, 'rgba(255, 60, 172, 0.22)');
-        cone.addColorStop(1, 'rgba(255, 215, 0, 0.02)');
+        cone.addColorStop(0, 'rgba(255, 244, 175, 0.52)');
+        cone.addColorStop(0.5, 'rgba(255, 60, 172, 0.28)');
+        cone.addColorStop(1, 'rgba(255, 215, 0, 0.04)');
         ctx.fillStyle = cone;
         ctx.beginPath();
-        ctx.moveTo(cx - cr.width * 0.35, topY);
-        ctx.lineTo(cx + cr.width * 0.35, topY);
-        ctx.lineTo(cx + cr.width * 0.68, botY);
-        ctx.lineTo(cx - cr.width * 0.68, botY);
+        ctx.moveTo(cx - cr.width * 0.38, topY);
+        ctx.lineTo(cx + cr.width * 0.38, topY);
+        ctx.lineTo(cx + cr.width * 0.72, botY);
+        ctx.lineTo(cx - cr.width * 0.72, botY);
         ctx.closePath();
         ctx.fill();
+
+        // Dual orbiting plasma sine-ribbons spiralling up the teasing reel!
+        for (let strand = 0; strand < 2; strand++) {
+          ctx.beginPath();
+          const phase = ts * 0.011 + strand * Math.PI;
+          const amp = cr.width * 0.48;
+          for (let step = 0; step <= 26; step++) {
+            const k = step / 26;
+            const yy = botY - k * (botY - topY);
+            const xx = cx + Math.sin(k * 9.5 - phase) * amp;
+            if (step === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+          }
+          ctx.strokeStyle = strand === 0 ? 'rgba(255, 224, 96, 0.85)' : 'rgba(255, 64, 186, 0.85)';
+          ctx.lineWidth = 4.5;
+          ctx.stroke();
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
         ctx.restore();
 
-        for (let k = 0; k < 3; k++) {
+        for (let k = 0; k < 4; k++) {
           const edge = Math.random() > 0.5 ? cr.left : cr.right;
-          this.particles.push({
-            x: edge - sr.left + (Math.random() - 0.5) * 6,
+          this._pushParticle({
+            x: edge - sr.left + (Math.random() - 0.5) * 8,
             y: cr.bottom - sr.top - Math.random() * cr.height * 0.35,
-            vx: (Math.random() - 0.5) * 1.6, vy: -3.6 - Math.random() * 4.2,
-            size: 2.6 + Math.random() * 2.4, life: 1, decay: 0.03,
-            color: Math.random() > 0.4 ? '#ffd700' : '#ff3cac', shape: 'star', rot: 0, vrot: 0, gravity: -0.02
+            vx: (Math.random() - 0.5) * 1.8, vy: -4.2 - Math.random() * 4.8,
+            size: 2.8 + Math.random() * 2.6, life: 1, decay: 0.028,
+            color: Math.random() > 0.38 ? '#ffd700' : '#ff3cac', shape: k % 2 === 0 ? 'streak' : 'star', rot: 0, vrot: 0, gravity: -0.025
           });
         }
       }
 
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
 
-      // Live Rotating Volumetric Solar Rays & Crackling Arcs emanating directly from Aurelia's SPEAR!
+      // Reel Drop Vertical Speed Streaks
+      for (let i = this.reelStreaks.length - 1; i >= 0; i--) {
+        const rs = this.reelStreaks[i];
+        rs.life -= 0.085;
+        if (rs.life <= 0) { this.reelStreaks.splice(i, 1); continue; }
+        const g = ctx.createLinearGradient(rs.x, rs.topY, rs.x, rs.botY);
+        g.addColorStop(0, 'rgba(0,0,0,0)');
+        g.addColorStop(0.55, rs.color);
+        g.addColorStop(1, 'rgba(255,255,255,0.85)');
+        ctx.globalAlpha = rs.life * 0.24;
+        ctx.fillStyle = g;
+        ctx.fillRect(rs.x - rs.w * 0.5, rs.topY, rs.w, rs.botY - rs.topY);
+      }
+
+      // Tall Radiant Column Energy Pillars (Scatter / High Multiplier Landings)
+      for (let i = this.columnPillars.length - 1; i >= 0; i--) {
+        const cp = this.columnPillars[i];
+        cp.life -= 0.042;
+        if (cp.life <= 0) { this.columnPillars.splice(i, 1); continue; }
+        const hw = cp.w * 0.5 * (0.65 + 0.35 * cp.life);
+        const g = ctx.createLinearGradient(cp.x - hw, 0, cp.x + hw, 0);
+        g.addColorStop(0, 'rgba(0,0,0,0)');
+        g.addColorStop(0.28, cp.color);
+        g.addColorStop(0.5, '#ffffff');
+        g.addColorStop(0.72, cp.color);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.globalAlpha = cp.life * 0.52;
+        ctx.fillStyle = g;
+        ctx.fillRect(cp.x - hw, cp.topY, hw * 2, cp.botY - cp.topY);
+      }
+
+      // Travelling Golden Temple Frame Perimeter Energy Sparks!
+      if (this.frameSparks.length > 0 && this.boardFrameEl) {
+        const sr = this.stageEl.getBoundingClientRect();
+        const fr = this.boardFrameEl.getBoundingClientRect();
+        ctx.lineCap = 'round';
+        for (let i = this.frameSparks.length - 1; i >= 0; i--) {
+          const fs = this.frameSparks[i];
+          fs.t += fs.dir * fs.speed;
+          fs.life -= 0.016;
+          if (fs.life <= 0) { this.frameSparks.splice(i, 1); continue; }
+          const pt = this._framePerimeterPt(fr, sr, fs.t);
+          fs.trail.push(pt);
+          if (fs.trail.length > 14) fs.trail.shift();
+          for (let j = 1; j < fs.trail.length; j++) {
+            const frac = j / fs.trail.length;
+            ctx.globalAlpha = fs.life * frac * 0.85;
+            ctx.strokeStyle = frac > 0.72 ? '#ffffff' : fs.color;
+            ctx.lineWidth = 2 + frac * 7;
+            ctx.beginPath();
+            ctx.moveTo(fs.trail[j - 1].x, fs.trail[j - 1].y);
+            ctx.lineTo(fs.trail[j].x, fs.trail[j].y);
+            ctx.stroke();
+          }
+          ctx.globalAlpha = fs.life;
+          this.drawStar(ctx, pt.x, pt.y, 7.5 * fs.life, '#ffffff');
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      // Live Rotating Volumetric Solar Rays, Horizontal Cinema Anamorphic Lens Flare & Dual Lightning from Aurelia's SPEAR!
       this.spearRadiant.intensity += (this.spearRadiant.targetIntensity - this.spearRadiant.intensity) * 0.09;
       if (this.spearRadiant.intensity > 0.03 && this.spearRadiant.el && this.spearRadiant.el.offsetParent !== null) {
         const sp = this.getPt(this.spearRadiant.el);
         const si = this.spearRadiant.intensity;
-        this.spearRadiant.angle += 0.011 * (0.8 + si * 0.6);
+        this.spearRadiant.angle += 0.012 * (0.8 + si * 0.65);
 
-        // Full-screen volumetric sunbeams radiating from her spearhead!
-        this.drawGodRayLayer(ctx, sp.x, sp.y, this.spearRadiant.angle, Math.min(1.4, si * 0.95), 16, '255,250,205', '255,175,32');
-        this.drawGodRayLayer(ctx, sp.x, sp.y, -this.spearRadiant.angle * 0.72, Math.min(1.1, si * 0.65), 10, '255,255,255', '255,88,185');
+        this.drawGodRayLayer(ctx, sp.x, sp.y, this.spearRadiant.angle, Math.min(1.45, si * 0.98), 16, '255,250,205', '255,175,32');
+        this.drawGodRayLayer(ctx, sp.x, sp.y, -this.spearRadiant.angle * 0.72, Math.min(1.15, si * 0.68), 10, '255,255,255', '255,88,185');
 
-        // Blazing incandescent halo + sharp optical cross-star at the spearhead
-        const haloR = (88 + 38 * si) * (0.94 + 0.08 * Math.sin(ts * 0.014));
+        const haloR = (92 + 40 * si) * (0.94 + 0.08 * Math.sin(ts * 0.014));
         const sg = ctx.createRadialGradient(sp.x, sp.y, 2, sp.x, sp.y, haloR);
-        sg.addColorStop(0, `rgba(255,255,255,${Math.min(1, 0.95 * si)})`);
-        sg.addColorStop(0.28, `rgba(255,235,120,${Math.min(0.95, 0.75 * si)})`);
-        sg.addColorStop(0.62, `rgba(255,140,20,${Math.min(0.65, 0.38 * si)})`);
+        sg.addColorStop(0, `rgba(255,255,255,${Math.min(1, 0.96 * si)})`);
+        sg.addColorStop(0.28, `rgba(255,235,120,${Math.min(0.95, 0.78 * si)})`);
+        sg.addColorStop(0.62, `rgba(255,140,20,${Math.min(0.68, 0.42 * si)})`);
         sg.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = sg;
         ctx.beginPath(); ctx.arc(sp.x, sp.y, haloR, 0, 6.28); ctx.fill();
 
-        // Crisp 4-point cinema starburst flare at spear tip
-        this.drawStar(ctx, sp.x, sp.y, 26 * Math.min(1.45, si), `rgba(255,255,245,${Math.min(1, 0.92 * si)})`);
+        // Wide Cinema Horizontal Anamorphic Lens Flare Streaking Across the Spearhead!
+        const flareW = 280 * Math.min(1.5, si);
+        const af = ctx.createLinearGradient(sp.x - flareW, sp.y, sp.x + flareW, sp.y);
+        af.addColorStop(0, 'rgba(0,0,0,0)');
+        af.addColorStop(0.32, `rgba(0, 228, 255, ${0.34 * si})`);
+        af.addColorStop(0.46, `rgba(255, 240, 160, ${0.72 * si})`);
+        af.addColorStop(0.5, `rgba(255, 255, 255, ${Math.min(1, 0.95 * si)})`);
+        af.addColorStop(0.54, `rgba(255, 240, 160, ${0.72 * si})`);
+        af.addColorStop(0.68, `rgba(0, 228, 255, ${0.34 * si})`);
+        af.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = af;
+        ctx.fillRect(sp.x - flareW, sp.y - 5.5, flareW * 2, 11);
 
-        // Continuous golden solar sparks & crackling spear lightning tendrils during Overdrive
-        if (Math.random() < Math.min(0.85, 0.35 * si)) {
+        this.drawStar(ctx, sp.x, sp.y, 28 * Math.min(1.48, si), `rgba(255,255,245,${Math.min(1, 0.94 * si)})`);
+
+        if (Math.random() < Math.min(0.88, 0.38 * si)) {
           const ang = Math.random() * 6.28;
-          const spd = 2.4 + Math.random() * 6.5 * si;
-          this.particles.push({
+          const spd = 2.6 + Math.random() * 7.2 * si;
+          this._pushParticle({
             x: sp.x + (Math.random() - 0.5) * 14, y: sp.y + (Math.random() - 0.5) * 14,
             vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.2,
             size: 2.8 + Math.random() * 3.8, life: 0.95, decay: 0.022 + Math.random() * 0.016,
-            color: Math.random() > 0.35 ? '#ffe875' : '#ffffff', shape: 'star', rot: 0, vrot: 0, gravity: 0.02
+            color: Math.random() > 0.35 ? '#ffe875' : '#ffffff', shape: Math.random() > 0.45 ? 'streak' : 'star', rot: 0, vrot: 0, gravity: 0.02
           });
         }
-        if (this.spearRadiant.dualLightning && si >= 0.45 && ts - this.spearRadiant.lastDualBoltTs > 135) {
+        if (this.spearRadiant.dualLightning && si >= 0.45 && ts - this.spearRadiant.lastDualBoltTs > 130) {
           this.spearRadiant.lastDualBoltTs = ts;
-          // Continuous Left & Right Thunderbolts striking BOTH sides of Aurelia's Spear!
-          this._spawnForkedBolt(sp.x - (230 + Math.random() * 210), sp.y - 180 + Math.random() * 260, sp.x - 8, sp.y + Math.random() * 65, Math.random() > 0.45 ? '#ffd700' : '#00e8ff', 7.2, 0.72, 54);
-          this._spawnForkedBolt(sp.x + (230 + Math.random() * 210), sp.y - 180 + Math.random() * 260, sp.x + 8, sp.y + Math.random() * 65, Math.random() > 0.45 ? '#ffd700' : '#00e8ff', 7.2, 0.72, 54);
+          this._spawnForkedBolt(sp.x - (230 + Math.random() * 210), sp.y - 180 + Math.random() * 260, sp.x - 8, sp.y + Math.random() * 65, Math.random() > 0.45 ? '#ffd700' : '#00e8ff', 7.4, 0.72, 54);
+          this._spawnForkedBolt(sp.x + (230 + Math.random() * 210), sp.y - 180 + Math.random() * 260, sp.x + 8, sp.y + Math.random() * 65, Math.random() > 0.45 ? '#ffd700' : '#00e8ff', 7.4, 0.72, 54);
         } else if (si >= 0.95 && Math.random() < 0.16) {
           const arcAng = Math.random() * 6.28;
           const arcLen = 95 + Math.random() * 145 * si;
@@ -4095,11 +4492,11 @@
             const j = (k === 0) ? 0 : (Math.random() - 0.5) * 32;
             segs.push({ x: sp.x + Math.cos(arcAng) * arcLen * f + j, y: sp.y + Math.sin(arcAng) * arcLen * f + j });
           }
-          this.bolts.push({ segs, color: Math.random() > 0.35 ? '#ffd700' : '#ff68c8', life: 0.65, width: 4.5 });
+          this._pushBolt({ segs, color: Math.random() > 0.35 ? '#ffd700' : '#ff68c8', life: 0.65, width: 4.5 });
         }
       }
 
-      // Thick Incandescent Divine Solar Lances (Spear -> Big Multiplier / Sky)
+      // Thick Incandescent Divine Solar Lances
       for (let i = this.solarLances.length - 1; i >= 0; i--) {
         const ln = this.solarLances[i];
         ln.life -= 0.036;
@@ -4107,31 +4504,28 @@
         const a = Math.min(1, ln.life);
         const w = ln.width * (0.45 + 0.55 * a);
         ctx.lineCap = 'round';
-        // Outer golden bloom beam
-        ctx.globalAlpha = a * 0.42;
+        ctx.globalAlpha = a * 0.44;
         ctx.strokeStyle = ln.color;
-        ctx.lineWidth = w * 2.1;
+        ctx.lineWidth = w * 2.2;
         ctx.beginPath(); ctx.moveTo(ln.ax, ln.ay); ctx.lineTo(ln.bx, ln.by); ctx.stroke();
-        // Mid solar beam
-        ctx.globalAlpha = a * 0.78;
+        ctx.globalAlpha = a * 0.80;
         ctx.strokeStyle = '#ffe878';
-        ctx.lineWidth = w * 1.05;
+        ctx.lineWidth = w * 1.08;
         ctx.beginPath(); ctx.moveTo(ln.ax, ln.ay); ctx.lineTo(ln.bx, ln.by); ctx.stroke();
-        // Blinding white core lance
         ctx.globalAlpha = a;
         ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = Math.max(3, w * 0.38);
+        ctx.lineWidth = Math.max(3, w * 0.40);
         ctx.beginPath(); ctx.moveTo(ln.ax, ln.ay); ctx.lineTo(ln.bx, ln.by); ctx.stroke();
       }
       ctx.globalAlpha = 1;
 
       for (let i = this.beams.length - 1; i >= 0; i--) {
-        const b = this.beams[i]; b.r += (b.maxR - b.r) * 0.2; b.life -= 0.05;
+        const b = this.beams[i]; b.r += (b.maxR - b.r) * 0.21; b.life -= 0.048;
         if (b.life <= 0) { this.beams.splice(i, 1); continue; }
-        const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r * 1.15);
-        g.addColorStop(0, `rgba(255,255,255,${b.life * 0.55})`); g.addColorStop(0.45, b.color); g.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.globalAlpha = b.life * 0.7; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(b.x, b.y, b.r * 1.15, 0, 6.28); ctx.fill();
-        ctx.globalAlpha = b.life * 0.85; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.6 * b.life;
+        const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r * 1.18);
+        g.addColorStop(0, `rgba(255,255,255,${b.life * 0.58})`); g.addColorStop(0.45, b.color); g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.globalAlpha = b.life * 0.72; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(b.x, b.y, b.r * 1.18, 0, 6.28); ctx.fill();
+        ctx.globalAlpha = b.life * 0.88; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.8 * b.life;
         ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 6.28); ctx.stroke();
       }
       for (let i = this.bolts.length - 1; i >= 0; i--) {
@@ -4146,30 +4540,90 @@
         const p = this.particles[i]; p.x += p.vx; p.y += p.vy; p.vy += p.gravity; p.vx *= 0.985; p.rot += p.vrot; p.life -= p.decay;
         if (p.life <= 0) { this.particles.splice(i, 1); continue; }
         ctx.globalAlpha = Math.max(0, p.life);
-        if (p.shape === 'star') this.drawStar(ctx, p.x, p.y, p.size, p.color);
-        else {
+        if (p.shape === 'puff') {
+          const pr = p.size * (1.8 - p.life * 0.9);
+          const pg = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, pr);
+          pg.addColorStop(0, 'rgba(255,255,255,0.85)');
+          pg.addColorStop(0.38, p.color);
+          pg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = pg;
+          ctx.beginPath(); ctx.arc(p.x, p.y, pr, 0, 6.28); ctx.fill();
+        } else if (p.shape === 'streak') {
+          // Velocity-aligned incandescent spark streak!
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = Math.max(1.4, p.size * 0.85 * p.life);
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x - p.vx * 3.4, p.y - p.vy * 3.4);
+          ctx.stroke();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = Math.max(0.8, p.size * 0.35 * p.life);
+          ctx.stroke();
+        } else if (p.shape === 'feather') {
+          // Glowing golden Valkyrie wing feather tumbling outward!
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.beginPath(); ctx.ellipse(0, 0, p.size * 1.4, p.size * 0.34, 0, 0, 6.28); ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,0.85)';
+          ctx.beginPath(); ctx.ellipse(-p.size * 0.2, 0, p.size * 0.8, p.size * 0.12, 0, 0, 6.28); ctx.fill();
+          ctx.restore();
+        } else if (p.shape === 'star') {
+          this.drawStar(ctx, p.x, p.y, p.size, p.color);
+        } else {
           // 3D-Faceted Crystal Shatter Shard with glowing specular facet edge!
           ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
           ctx.fillStyle = p.color;
           ctx.beginPath(); ctx.moveTo(0, -p.size * 1.45); ctx.lineTo(p.size * 0.82, -p.size * 0.15); ctx.lineTo(p.size * 0.25, p.size * 1.25); ctx.lineTo(-p.size * 0.85, p.size * 0.1); ctx.closePath(); ctx.fill();
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
           ctx.beginPath(); ctx.moveTo(0, -p.size * 1.45); ctx.lineTo(p.size * 0.82, -p.size * 0.15); ctx.lineTo(0, p.size * 0.05); ctx.closePath(); ctx.fill();
-          ctx.strokeStyle = 'rgba(255, 240, 175, 0.65)'; ctx.lineWidth = 0.8; ctx.stroke();
+          ctx.strokeStyle = 'rgba(255, 240, 175, 0.72)'; ctx.lineWidth = 0.85; ctx.stroke();
           ctx.restore();
         }
       }
+
+      // Volumetric Tapered Bezier Ribbon Multiplier Comets!
       for (let i = this.projectiles.length - 1; i >= 0; i--) {
-        const pr = this.projectiles[i]; pr.t += 16.6 / pr.dur; const k = Math.min(1, pr.t);
+        const pr = this.projectiles[i]; pr.t += 16.6 / pr.dur; pr.spin += 0.22;
+        const k = Math.min(1, pr.t);
         const ease = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, u = 1 - ease;
         const x = u*u*pr.p0.x + 2*u*ease*pr.p1.x + ease*ease*pr.p2.x;
         const y = u*u*pr.p0.y + 2*u*ease*pr.p1.y + ease*ease*pr.p2.y;
-        for (let tq = 0; tq < 2; tq++) {
-          this.particles.push({ x: x+(Math.random()-0.5)*7, y: y+(Math.random()-0.5)*7, vx:(Math.random()-0.5)*1.8, vy:(Math.random()-0.5)*1.8, size:3.8, life:0.92, decay:0.055, color:tq===0?pr.color:'#fff', shape:'star', rot:0, vrot:0, gravity:0 });
+        pr.trail.push({ x, y });
+        if (pr.trail.length > 16) pr.trail.shift();
+
+        // Tapering glowing comet ribbon tail
+        ctx.lineCap = 'round';
+        for (let j = 1; j < pr.trail.length; j++) {
+          const frac = j / pr.trail.length;
+          ctx.globalAlpha = frac * 0.72;
+          ctx.strokeStyle = pr.color;
+          ctx.lineWidth = 3 + frac * 18;
+          ctx.beginPath(); ctx.moveTo(pr.trail[j - 1].x, pr.trail[j - 1].y); ctx.lineTo(pr.trail[j].x, pr.trail[j].y); ctx.stroke();
+          ctx.globalAlpha = frac * 0.92;
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.5 + frac * 7;
+          ctx.stroke();
         }
-        const h = ctx.createRadialGradient(x, y, 2, x, y, 28);
-        h.addColorStop(0, '#fff'); h.addColorStop(0.35, pr.color); h.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.globalAlpha = 1; ctx.fillStyle = h; ctx.beginPath(); ctx.arc(x, y, 28, 0, 6.28); ctx.fill();
-        ctx.font = '900 15px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.fillText(pr.label, x, y - 22);
+
+        for (let tq = 0; tq < 2; tq++) {
+          this._pushParticle({ x: x+(Math.random()-0.5)*10, y: y+(Math.random()-0.5)*10, vx:(Math.random()-0.5)*2.4, vy:(Math.random()-0.5)*2.4, size:3.8, life:0.88, decay:0.055, color:tq===0?pr.color:'#fff', shape:'streak', rot:0, vrot:0, gravity:0 });
+        }
+        const h = ctx.createRadialGradient(x, y, 2, x, y, 36);
+        h.addColorStop(0, '#fff'); h.addColorStop(0.32, pr.color); h.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.globalAlpha = 1; ctx.fillStyle = h; ctx.beginPath(); ctx.arc(x, y, 36, 0, 6.28); ctx.fill();
+        ctx.save(); ctx.translate(x, y); ctx.rotate(pr.spin);
+        this.drawStar(ctx, 0, 0, 15, '#ffffff');
+        ctx.restore();
+        // Bold stroked 3D multiplier flight label
+        ctx.save();
+        ctx.font = '900 22px "Segoe UI Black", "Arial Black", sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(26, 4, 42, 0.95)';
+        ctx.strokeText(pr.label, x, y - 28);
+        ctx.fillStyle = '#fff5a8';
+        ctx.fillText(pr.label, x, y - 28);
+        ctx.restore();
         if (k >= 1) { this.projectiles.splice(i, 1); pr.onArrive(); }
       }
       ctx.restore();
@@ -4179,48 +4633,84 @@
         const ft = this.floatingTexts[i];
         ft.y += ft.vy;
         ft.vy *= 0.965;
-        ft.scale += (1.12 - ft.scale) * 0.22;
+        ft.scale += (1.14 - ft.scale) * 0.22;
         ft.life -= 0.013;
         if (ft.life <= 0) { this.floatingTexts.splice(i, 1); continue; }
         ctx.save();
         ctx.globalAlpha = Math.min(1, ft.life * 1.55);
         ctx.translate(ft.x, ft.y);
         ctx.scale(ft.scale, ft.scale);
-        ctx.font = '900 34px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+        ctx.font = '900 36px "Segoe UI Black", -apple-system, BlinkMacSystemFont, sans-serif';
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.shadowColor = 'rgba(255, 196, 36, 0.95)';
-        ctx.shadowBlur = 16;
-        ctx.lineWidth = 7; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(24, 4, 42, 0.96)';
+        ctx.shadowColor = 'rgba(255, 196, 36, 0.98)';
+        ctx.shadowBlur = 18;
+        ctx.lineWidth = 7.5; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(24, 4, 42, 0.98)';
         ctx.strokeText(ft.text, 0, 0);
-        ctx.fillStyle = ft.color;
+        const tg = ctx.createLinearGradient(0, -18, 0, 18);
+        tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.42, ft.color); tg.addColorStop(1, '#ff9900');
+        ctx.fillStyle = tg;
         ctx.fillText(ft.text, 0, 0);
         ctx.restore();
       }
 
-      // 3D Perspective Gold Coin Fountain
-      if (this.goldFountainActive && this.coins.length < 95) {
-        for (let k = 0; k < 3; k++) {
-          const fromCenter = Math.random() > 0.3;
-          this.coins.push({
-            x: fromCenter ? (this.w * 0.5 + (Math.random() - 0.5) * 150) : Math.random() * this.w,
-            y: fromCenter ? (this.h + 10) : -20,
-            vx: fromCenter ? (Math.random() - 0.5) * 11 : (Math.random() - 0.5) * 3.2,
-            vy: fromCenter ? -(11.5 + Math.random() * 6.8) : (3.4 + Math.random() * 4.2),
-            r: 9.5 + Math.random() * 6.5, spin: Math.random() * 6.28, spinSpeed: 0.14 + Math.random() * 0.15
-          });
+      // 3D Embossed Perspective Gold Coin Fountain + Shimmering Metallic Foil Confetti!
+      if (this.goldFountainActive) {
+        if (this.coins.length < 115) {
+          for (let k = 0; k < 4; k++) {
+            const fromCenter = Math.random() > 0.28;
+            this.coins.push({
+              x: fromCenter ? (this.w * 0.5 + (Math.random() - 0.5) * 170) : Math.random() * this.w,
+              y: fromCenter ? (this.h + 12) : -22,
+              vx: fromCenter ? (Math.random() - 0.5) * 12.5 : (Math.random() - 0.5) * 3.5,
+              vy: fromCenter ? -(12.2 + Math.random() * 7.2) : (3.6 + Math.random() * 4.4),
+              r: 9.5 + Math.random() * 8.5, spin: Math.random() * 6.28, spinSpeed: 0.14 + Math.random() * 0.16
+            });
+          }
         }
+        if (this.confetti.length < 85) {
+          const cCols = ['#ffd700', '#ff4ec6', '#00e8ff', '#fff4a8', '#ff8c1a'];
+          for (let k = 0; k < 2; k++) {
+            this.confetti.push({
+              x: Math.random() * this.w, y: -12,
+              vx: (Math.random() - 0.5) * 3.2, vy: 2.2 + Math.random() * 3.4,
+              w: 8 + Math.random() * 7, h: 4 + Math.random() * 4,
+              rot: Math.random() * 6.28, vrot: (Math.random() - 0.5) * 0.22,
+              flip: Math.random() * 6.28, vflip: 0.14 + Math.random() * 0.14,
+              color: cCols[Math.floor(Math.random() * cCols.length)]
+            });
+          }
+        }
+      }
+      for (let i = this.confetti.length - 1; i >= 0; i--) {
+        const cf = this.confetti[i];
+        cf.x += cf.vx + Math.sin(ts * 0.004 + cf.flip) * 0.9;
+        cf.y += cf.vy; cf.rot += cf.vrot; cf.flip += cf.vflip;
+        if (cf.y > this.h + 24) { this.confetti.splice(i, 1); continue; }
+        ctx.save();
+        ctx.translate(cf.x, cf.y); ctx.rotate(cf.rot); ctx.scale(1, Math.cos(cf.flip));
+        ctx.fillStyle = Math.abs(Math.cos(cf.flip)) > 0.88 ? '#ffffff' : cf.color;
+        ctx.fillRect(-cf.w * 0.5, -cf.h * 0.5, cf.w, cf.h);
+        ctx.restore();
       }
       for (let i = this.coins.length - 1; i >= 0; i--) {
         const c = this.coins[i]; c.x += c.vx; c.y += c.vy; c.vy += 0.27; c.spin += c.spinSpeed;
-        if (c.y > this.h + 45 && c.vy > 0) { this.coins.splice(i, 1); continue; }
+        if (c.y > this.h + 50 && c.vy > 0) { this.coins.splice(i, 1); continue; }
         const sx = Math.cos(c.spin);
         ctx.save(); ctx.translate(c.x, c.y);
-        ctx.fillStyle = '#b86800'; ctx.beginPath(); ctx.ellipse(2.2 * Math.sign(sx), 0, Math.max(2, Math.abs(sx) * c.r), c.r, 0, 0, 6.28); ctx.fill();
+        // 3D Coin metallic thickness edge
+        ctx.fillStyle = '#9e5200'; ctx.beginPath(); ctx.ellipse(2.6 * Math.sign(sx || 1), 0, Math.max(2.2, Math.abs(sx) * c.r), c.r, 0, 0, 6.28); ctx.fill();
         ctx.scale(sx, 1);
         const cg = ctx.createLinearGradient(-c.r, -c.r, c.r, c.r);
-        cg.addColorStop(0, '#fff7b0'); cg.addColorStop(0.5, '#ffd700'); cg.addColorStop(1, '#e68a00');
-        ctx.fillStyle = cg; ctx.strokeStyle = '#fff0a6'; ctx.lineWidth = 1.6;
+        cg.addColorStop(0, '#fffce0'); cg.addColorStop(0.45, '#ffd700'); cg.addColorStop(1, '#d97600');
+        ctx.fillStyle = cg; ctx.strokeStyle = '#fff5b8'; ctx.lineWidth = 1.6;
         ctx.beginPath(); ctx.arc(0, 0, c.r, 0, 6.28); ctx.fill(); ctx.stroke();
+        // Embossed inner mint ring + dynamic metallic glint when turning edge-on
+        ctx.strokeStyle = 'rgba(130, 58, 0, 0.58)'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(0, 0, c.r * 0.66, 0, 6.28); ctx.stroke();
+        if (Math.abs(sx) < 0.35) {
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+          ctx.beginPath(); ctx.arc(0, -c.r * 0.3, c.r * 0.25, 0, 6.28); ctx.fill();
+        }
         ctx.restore();
       }
       requestAnimationFrame((tNow) => this.loop(tNow));
@@ -4777,18 +5267,25 @@
     princessReact(isEpic ? 'spear-overdrive' : 'spear-power', `${multVal}x SOLAR SPEAR!`, true);
     sound.playSpearAwakening(isEpic ? 1.55 : 1.15);
     sound.playThunderClap(isEpic ? 1.5 : 1.15);
+    fx.emitWingSurgeBurst(dom.princessWrap, true);
     fx.emitSpearDualLightning(dom.spearTipFlare, beamCol, pwr);
     fx.emitSpearDivineBeamTo(dom.spearTipFlare, targetEl, beamCol, pwr);
+    fx.emitColumnPillar(targetEl, beamCol, pwr);
+    fx.emitFramePulse(beamCol, isEpic ? 6 : 4);
     fx.setSpearRadiant(true, dom.spearTipFlare, isEpic ? 1.55 : 1.15, true);
     glShader.triggerShockwaveAtEl(targetEl, beamCol);
+    glShader.triggerEdgePulse(beamCol, 1.0);
     triggerFlash(true);
+    // Crisp 90ms cinema Hit-Stop freeze on 50x+ strikes before heavy camera shake!
+    if (multVal >= 50) await sleep(90);
     triggerShake(isEpic);
 
-    await sleep(Math.round(380 * (state.turbo ? 0.7 : 1)));
+    await sleep(Math.round(350 * (state.turbo ? 0.7 : 1)));
     // Second dual left & right spear lightning volley while hovering heroically at center stage!
     fx.emitSpearDualLightning(dom.spearTipFlare, '#ffd700', pwr * 0.95);
+    glShader.triggerShockwaveAtEl(dom.spearTipFlare, '#ffd700');
     sound.playThunderClap(isEpic ? 1.15 : 0.85);
-    await sleep(Math.round(460 * (state.turbo ? 0.65 : 1)));
+    await sleep(Math.round(450 * (state.turbo ? 0.65 : 1)));
 
     if (autoReturn) endCenterSpearSurge();
   }
@@ -4867,8 +5364,11 @@
       glShader.setStorm(1.0, isEpicOrMax);
       const waveCol = isMax ? '#ffd700' : (idx >= 2 ? '#00e5ff' : '#ffd700');
       glShader.triggerShockwaveAtEl(dom.bigWinAmount, waveCol);
+      glShader.triggerEdgePulse(waveCol, isMax ? 1.0 : 0.85);
+      fx.emitFramePulse(waveCol, isMax ? 8 : 4);
       fx.emitCornerFirework();
       if (isMax) {
+        fx.emitWingSurgeBurst(dom.princessWrap);
         fx.emitCornerFirework();
         fx.emitSpearDualLightning(dom.spearTipFlare, '#ffd700', 1.85);
         fx.emitSpearDivineBeamTo(dom.spearTipFlare, dom.bigWinTier, '#ffd700', 1.75, -78);
@@ -4878,6 +5378,7 @@
         princessReact('spear-overdrive', 'MAX WIN! 5,000x', true);
         fx.setSpearRadiant(true, dom.spearTipFlare, 1.65, true);
       } else if (isEpicOrMax) {
+        fx.emitWingSurgeBurst(dom.princessWrap);
         fx.emitSpearDualLightning(dom.spearTipFlare, waveCol, 1.35 + idx * 0.15);
         fx.emitSpearDivineBeamTo(dom.spearTipFlare, dom.bigWinTier, waveCol, 1.2 + idx * 0.14, -72);
         sound.playSpearAwakening(1.0 + idx * 0.2);
@@ -4958,8 +5459,10 @@
         sound.startTease();
         sound.playThunderClap(0.85);
         dom.reelGrid.classList.add('tease-active');
-        fx.setGodRays(0.78);
-        glShader.setStorm(0.95, true);
+        fx.setGodRays(0.84);
+        fx.emitFramePulse('#ff4ec6', 4);
+        glShader.setStorm(0.98, true);
+        glShader.triggerEdgePulse('#ff3cac', 0.95);
         princessReact('excited', 'VALHALLA!');
         setStatusMessage(t('statusTease'));
       }
@@ -4971,16 +5474,23 @@
       const dropDur = teasing ? 540 : Math.max(210, Math.round(330 * speedScale()));
       for (let r = 0; r < 5; r++) renderCell(c, r, grid[c][r], true, -290 - r * 32, dropDur);
       sound.playReelDrop(c);
+      fx.emitReelSlam(state.colEls[c], c, teasing);
 
       let colScat = false;
       for (let r = 0; r < 5; r++) {
         const s = grid[c][r];
         if (s.t === 'SCATTER') {
           landedScatters++; colScat = true;
-          fx.emitSymbolBurst(state.cellEls[c][r], '#ff3cac', 1.25);
+          fx.emitSymbolBurst(state.cellEls[c][r], '#ff3cac', 1.35);
+          fx.emitColumnPillar(state.cellEls[c][r], '#ff4ec6', 1.15);
+          fx.emitFramePulse('#ff4ec6', 2);
+          glShader.triggerShockwaveAtEl(state.cellEls[c][r], '#ff4ec6');
+          triggerShake(false, true);
         } else if (s.t === 'MULT') {
           sound.playMultiplierDrop(s.m);
           const beamCol = s.m >= 100 ? '#ffd700' : (s.m >= 25 ? '#ff3cac' : '#00e5ff');
+          fx.emitColumnPillar(state.cellEls[c][r], beamCol, s.m >= 25 ? 1.3 : 0.9);
+          fx.emitFramePulse(beamCol, s.m >= 25 ? 4 : 2);
           if (s.m >= 25) {
             bigDropOrbs.push({ el: state.cellEls[c][r], m: s.m, col: beamCol });
           } else {
@@ -5037,8 +5547,12 @@
         const node = state.cellEls[c][r].querySelector('.symbol-node');
         if (node) node.classList.add('winning');
       }
+      let primaryWinCol = '#ffd700';
+      let primaryWinEl = null;
       for (const id of Object.keys(byType)) {
         const def = SYMBOLS[id] || SYMBOLS.AMBER;
+        primaryWinCol = def.color;
+        if (!primaryWinEl) primaryWinEl = byType[id][0];
         fx.emitClusterLightning(byType[id], def.color);
         const cnt = byType[id].length;
         const p = def.pays;
@@ -5046,6 +5560,9 @@
         fx.spawnFloatingWin(byType[id], `+${fmt(cWinUnits)}`, '#ffe873');
         appendTumbleLogRow(id, cnt, cWinUnits);
       }
+      fx.emitFramePulse(primaryWinCol, Math.min(4, 2 + ti));
+      glShader.triggerEdgePulse(primaryWinCol, Math.min(0.92, 0.35 + ti * 0.16));
+      if (primaryWinEl && (tb.win >= 4 || ti >= 1)) glShader.triggerShockwaveAtEl(primaryWinEl, primaryWinCol);
       setBottomPrompt(`${t('winBannerPrefix')} ${fmt(nextTotalUnits)}`, true);
       updateTumbleTotal(nextTotalUnits);
 
@@ -5053,7 +5570,12 @@
       showHudWinUnits(prevTotalUnits, isFree && state.globalMult > 0 ? state.globalMult : 0);
       showTumbleToast(stepWinUnits, ti + 1);
       princessReact('casting', ti >= 2 ? t('tumbleCombo', { n: ti + 1 }) : 'SOLAR STRIKE!');
-      if (tb.win >= 8) { triggerFlash(tb.win >= 20); triggerShake(tb.win >= 20); sound.playThunderClap(0.75); }
+      if (tb.win >= 5 || ti >= 2) {
+        if (tb.win >= 12) await sleep(75); // Crisp cinema hit-stop freeze before big cluster explosion!
+        triggerFlash(tb.win >= 16);
+        triggerShake(tb.win >= 18, tb.win < 8);
+        if (tb.win >= 8) sound.playThunderClap(0.75);
+      }
 
       // Incrementally animate win counter for this tumble step (readable even in Turbo!)
       await animateCounterUnits(dom.hudWinAmount, prevTotalUnits, nextTotalUnits, Math.max(260, Math.round(420 * speedScale())));
@@ -5202,8 +5724,12 @@
     const fsList = roundState.freeSpins || [];
     if (fsList.length > 0) {
       sound.playFanfare(1.1);
-      triggerFlash();
-      fx.setGodRays(0.85);
+      triggerFlash(true);
+      fx.setGodRays(0.88);
+      fx.emitFramePulse('#ff4ec6', 6);
+      fx.emitCornerFirework();
+      fx.emitWingSurgeBurst(dom.princessWrap);
+      glShader.triggerEdgePulse('#ff4ec6', 1.0);
       princessReact('excited', t('fsWinTitle'));
 
       if (!isReplay && state.autoRunning && dom.stopOnBonusCheck.checked) stopAutoplay();

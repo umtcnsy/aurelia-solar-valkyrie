@@ -2,6 +2,18 @@
 
 All notable versions of **Aurelia: Solar Valkyrie** (evolved from *Starlight Princess* & *Olympus Thunder*) are documented below and correspond directly to tagged commits and GitHub Releases.
 
+## [9.0.0] - 2026-12-10 — Hyper-VFX Cinema Upgrade
+### Added
+- **WebGL GPU Shader v2 (`WebGLStormShader`)**: Dual simultaneous chromatic RGB shockwaves with radial plasma ripple distortion, sweeping upper-sky celestial aurora curtains, dynamic 4-edge wrath/solar rim vignette glow, and horizontal anamorphic flash.
+- **Living Temple Atmosphere**: Seamless organic radial flickering flames & rising heat wisps anchored to both top-left and top-right temple braziers, plus subtle luminous golden solar feathers drifting off Aurelia's wings (idle palm remains strictly `opacity: 0`).
+- **Travelling Gold Temple Frame Sparks (`emitFramePulse`)**: Twin incandescent comet sparks racing clockwise & counter-clockwise around the sculpted `.board-frame` perimeter on winning clusters, scatter drops, and multiplier surges.
+- **Reel Drop Speed Streaks, Micro-Slam & Column Energy Pillars**: Vertical drop motion streaks + bottom rail impact dust sparks + `colSlamBounce` per column, plus tall radiant vertical light pillars on Scatter and Multiplier landings.
+- **Tapered Bezier Ribbon Multiplier Comets (`launchMultiplierOrb` v2)**: 16-point tapering incandescent ribbon tails, rotating starburst heads, and 3D stroked gold badges.
+- **Multi-Material 3D Jewel Shatter & Cinema Hit-Stop**: 3D faceted specular crystal shards + velocity-aligned incandescent spark streaks + luminous center bloom puffs + crisp `75ms–90ms` hit-stop freezes on high clusters & `50x+` strikes.
+- **Scatter Tease Double-Helix Inferno**: Dual phase-shifted plasma ribbons spiralling up the teasing reel border alongside spotlight cones and sky lightning.
+- **Center-Stage Wing-Feather Burst & Cinema Anamorphic Spear Flare**: Explosive golden Valkyrie feathers on Aurelia's center-screen flight plus wide cyan-gold optical lens flare across her spearhead.
+- **Upgraded Celebration VFX**: 3D embossed spinning gold coins with mint-ring relief + tumbling metallic foil confetti ribbons + dual-ring willow corner fireworks, all pool-capped for locked 60 FPS.
+
 ## [8.0.0] - 2026-12-09 — AAA 512px Baroque Jewelry, Heroic Overlap & Public Share Studio
 ### Added
 - **4 AAA 512×512 Winged Baroque-Gold Multiplier Medallions** (`mult-green.png`, `mult-blue.png`, `mult-pink.png`, `mult-gold.png`) built with 2×2-MSAA compositing, real painted 24K filigree bezels, sculpted Valkyrie wings, deep 12-fold brilliant-cut gemstone cores, and 3D beveled gold lining-figure typography (`2x–500x`).
