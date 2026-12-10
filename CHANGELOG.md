@@ -2,6 +2,17 @@
 
 All notable versions of **Aurelia: Solar Valkyrie** (evolved from *Starlight Princess* & *Olympus Thunder*) are documented below and correspond directly to tagged commits and GitHub Releases.
 
+## [11.0.0] - 2026-12-10 — Commercial Pragmatic-1000 Mobile Stage & iOS WebKit Frame Lock
+### Fixed
+- **iOS Safari / Discord WKWebView Frame Slicing Bug**: Replaced flex + `aspect-ratio` conflict on `.board-frame` with deterministic CSS variables (`--mb-w` / `--mb-h`) and an absolute-pinned `.reel-grid` inside `overflow: hidden` `.board-inner`, guaranteeing all 5 rows stay 100% locked inside the 24K sculpted gold border across real iOS WebKit viewports (`390×695`, `390×844`, `375×667`).
+
+### Changed
+- **Commercial Pragmatic-1000 Mobile Portrait Composition**:
+  - Replaced miniature floating hero sprite with **colossal waist-up Aurelia** towering majestically right behind the top-right sculpted gold rail (legs tucked cleanly behind the reel frame, golden wings sweeping across the sunset sky).
+  - Docked embossed **Aurelia Solar Valkyrie** logo, **BONUS (`$200.00 • 15 FREE SPINS • 100X`)**, **DOUBLE CHANCE (`$2.50 • OFF/ON`)**, and **ROUND MULTIPLIER (`0x`)** cleanly down the left half beside Aurelia — eliminating wasted sky space and keeping the 6×5 reel board huge & edge-to-edge.
+  - Restored sculpted 24K gold bevel depth, `34px` winged corners, and top/bottom diamond frame crests on mobile without sacrificing 60 FPS performance.
+  - Hid redundant static idle tagline on mobile portrait so active Win / Free Spins pills pop cleanly overhead without touching Aurelia's wings.
+
 ## [10.0.0] - 2026-12-10 — Native Mobile Portrait/Landscape UX & Zero-Lag 60 FPS Engine
 ### Added
 - **Native Pragmatic-Style Mobile Portrait Layout (`390×844`, `375×667`, `430×932`, Android)**:

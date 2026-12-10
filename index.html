@@ -2111,181 +2111,247 @@
   body.mobile-perf .fs-overlay,
   body.mobile-perf .replay-overlay { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 
-  /* Mobile Portrait — Native Pragmatic-Style Full-Viewport Layout (iPhone SE, 14/15/16 Pro, Android) */
+  /* Mobile Portrait — Authentic Pragmatic Play 1000 Mobile Layout (390x695 iOS Safari/Discord, 390x844 Fullscreen, 375x667 SE, Android) */
   @media (max-width: 820px) and (min-height: 500px) and (orientation: portrait), (max-width: 620px) and (min-height: 500px) {
     .game-stage {
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px);
+      /* Deterministic WebKit-proof board sizing — guarantees ZERO iOS Safari flex+aspect-ratio frame slicing! */
+      --mb-w: min(calc(100vw - 14px), calc((100dvh - 365px) * 1.18));
+      --mb-h: calc(var(--mb-w) / 1.18);
     }
+
+    /* Floating Win / Free-Spin HUD overlaid cleanly at top-center only when active (keeps sunset sky & Aurelia clean!) */
     .stage-hud {
-      padding: 4px 10px 0;
-      min-height: 26px;
+      position: absolute;
+      top: calc(4px + env(safe-area-inset-top, 0px));
+      left: 0;
+      right: 0;
+      padding: 0 8px;
+      min-height: 0;
       gap: 6px;
-      z-index: 24;
+      z-index: 32;
+      pointer-events: none;
     }
-    .hud-banner { min-height: 24px; padding: 1px 6px; }
-    .hud-banner:has(.hud-win-calc.active) { padding: 3px 16px; border-width: 2px; }
-    .hud-status-text { font-size: clamp(9.5px, 2.7vw, 12.5px); letter-spacing: 0.25px; }
-    .hud-win-calc { font-size: clamp(16px, 5vw, 22px); gap: 8px; }
+    .hud-banner { min-height: 0; padding: 0; pointer-events: none; }
+    .hud-status-text { display: none !important; }
+    .hud-banner:has(.hud-win-calc.active) {
+      padding: 4px 18px;
+      border-width: 2px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.8), 0 0 22px rgba(255, 208, 48, 0.72);
+    }
+    .hud-win-calc { font-size: clamp(17px, 5.2vw, 23px); gap: 8px; }
     .win-prefix-tag { font-size: clamp(11px, 3vw, 14px); }
     .mult-pill-inline { font-size: 13px; padding: 2px 10px; }
+    .fs-hud-pills { pointer-events: auto; }
     .fs-badge { padding: 2px 8px; border-width: 1.5px; }
     .fs-badge span { font-size: 7.5px; }
     .fs-badge strong { font-size: 13px; }
 
     .stage-body {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      padding: 0 8px 2px;
-      gap: clamp(4px, 0.9dvh, 9px);
+      justify-content: flex-end;
+      padding: 0 7px 6px;
+      gap: 0;
       overflow: visible;
     }
 
-    /* Top Mobile Hero Showcase: Logo + Round Multiplier Left, Aurelia Hero Right Sweeping Over Board! */
+    /* Pragmatic-Style Top Hero Showcase: Left = Logo + Bonus + Double Chance + Round Mult, Right = Colossal Towering Aurelia! */
     .character-stage {
       display: flex !important;
       order: 1;
       width: 100%;
-      height: clamp(104px, 16.5dvh, 152px);
-      min-height: 96px;
-      flex-shrink: 0;
+      flex: 1 1 auto !important;
+      height: auto !important;
+      min-height: 204px;
       flex-direction: row;
       align-items: flex-end;
       justify-content: space-between;
-      padding: 0 4px;
+      padding: 0;
       position: relative;
-      z-index: 22;
+      z-index: 9;
       overflow: visible;
     }
+    .character-stage.center-surge { z-index: 34 !important; }
+    .game-stage.spear-celebrate .character-stage { z-index: 34 !important; }
+
     .valkyrie-logo-crest {
       position: absolute;
-      top: 0;
-      left: 2px;
+      top: clamp(6px, 1.4dvh, 18px);
+      left: 4px;
       right: auto;
-      width: clamp(162px, 47vw, 218px);
+      width: clamp(154px, 43vw, 188px);
       z-index: 24;
-      filter: drop-shadow(0 3px 8px rgba(24, 4, 34, 0.9));
+      filter: drop-shadow(0 3px 10px rgba(24, 4, 34, 0.92));
     }
     .mult-collector {
       position: absolute;
-      left: 6px;
-      bottom: 4px;
+      left: 4px;
+      bottom: clamp(8px, 1.4dvh, 18px);
       transform: none;
-      width: auto;
-      min-width: clamp(128px, 36vw, 168px);
-      max-width: 48vw;
-      padding: 4px 12px;
+      width: clamp(154px, 43vw, 182px);
+      max-width: 47vw;
+      padding: 4.5px 10px;
       border-width: 2px;
       border-radius: 10px;
-      z-index: 25;
+      z-index: 26;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
     .mult-collector.pulse { transform: scale(1.12); }
-    .mult-collector-label { font-size: 9px; letter-spacing: 0.6px; text-align: left; }
-    .mult-collector-val { font-size: 20px; line-height: 1; }
+    .mult-collector-label { font-size: 8.5px; letter-spacing: 0.5px; text-align: left; }
+    .mult-collector-val { font-size: 18px; line-height: 1; }
     .princess-callout {
-      top: 10%;
+      top: 12%;
       left: 52%;
-      font-size: 10px;
-      padding: 3px 10px;
+      font-size: 10.5px;
+      padding: 3px 11px;
+      z-index: 30;
     }
+    /* Colossal Aurelia towering heroically on right half of upper sky, legs tucked seamlessly behind top gold rail! */
     .princess-wrap {
       position: absolute;
-      right: -22px;
-      bottom: -36px;
-      width: clamp(172px, 47vw, 228px);
-      height: clamp(174px, 23.5dvh, 230px);
+      right: clamp(-52px, -12vw, -30px);
+      bottom: clamp(-74px, -9.5dvh, -44px);
+      top: auto;
+      width: clamp(256px, 68vw, 318px);
+      height: clamp(320px, 85vw, 398px);
       margin: 0 !important;
-      z-index: 22;
+      z-index: 10;
     }
     .character-stage.center-surge .princess-wrap {
-      transform: translate3d(var(--surge-x, -26vw), var(--surge-y, 20vh), 0) scale(1.38);
+      transform: translate3d(var(--surge-x, -20vw), var(--surge-y, 22vh), 0) scale(1.06);
     }
 
-    /* Full-Width Crisp 6x5 Slot Board */
-    .board-wrap-center {
-      order: 2;
-      width: 100%;
-      flex: 1 1 auto;
-      min-height: 0;
-      max-height: clamp(270px, 44dvh, 430px);
-      z-index: 12;
-    }
-    .board-frame {
-      width: min(100%, calc((100dvh - 365px) * 1.24));
-      min-width: min(100%, 310px);
-      aspect-ratio: 1.22 / 1;
-      max-height: 100%;
-      padding: 6px;
-      border-radius: 11px;
-    }
-    .board-frame::before { inset: 2.5px; border-width: 1.5px; border-radius: 8px; }
-    .board-inner { padding: 2px; border-radius: 7px; }
-    .reel-col { padding: 1px 1.5px; gap: 1px; }
-    .frame-wing { width: 28px; height: 28px; }
-    .frame-wing.tl { top: -8px; left: -8px; }
-    .frame-wing.tr { top: -8px; right: -8px; }
-    .frame-wing.bl { bottom: -8px; left: -8px; }
-    .frame-wing.br { bottom: -8px; right: -8px; }
-    .frame-crest { display: none; }
-    .symbol-node { left: -4%; top: -4%; width: 108%; height: 108%; }
-    .symbol-node.gem-art { left: -6%; top: -6%; width: 112%; height: 112%; }
-    .symbol-node.scatter-glow { left: -9%; top: -11%; width: 118%; height: 118%; }
-    .symbol-node.mult-orb { left: -7%; top: -7%; width: 114%; height: 114%; }
-    .symbol-node.mult-orb.legendary { left: -9%; top: -9%; width: 118%; height: 118%; }
-
-    /* Compact Symmetric Side-by-Side BONUS + DOUBLE CHANCE Feature Cards */
+    /* Stacked Pragmatic-Style Feature Plaques Nested Directly Under Logo on Left of Aurelia! */
     .temple-left-dock {
-      order: 3;
-      flex-direction: row;
-      width: 100%;
+      position: absolute;
+      top: clamp(62px, 9.2dvh, 84px);
+      left: 11px;
+      width: clamp(154px, 43vw, 182px);
       height: auto;
       max-height: none;
-      gap: 8px;
-      flex-shrink: 0;
-      align-items: stretch;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 26;
+      pointer-events: auto;
     }
     .temple-tumble-box { display: none; }
     .temple-bonus-plaque, .temple-dc-plaque {
-      flex: 1;
-      padding: 7px 8px;
+      width: 100%;
+      padding: 5px 8px;
       border-width: 2.5px;
-      border-radius: 12px;
-      gap: 2px;
+      border-radius: 11px;
+      gap: 1px;
       justify-content: center;
-      min-height: 68px;
-      box-shadow: 0 0 0 1.5px #5c2800, 0 6px 14px rgba(14, 2, 24, 0.65);
+      min-height: 0;
+      box-shadow: 0 0 0 1.5px #5c2800, 0 6px 14px rgba(14, 2, 24, 0.76);
     }
-    .temple-bonus-plaque::after, .temple-dc-plaque::after { inset: 2px; border-radius: 8px; }
-    .plaque-kicker, .dc-plaque-top { font-size: 11px; letter-spacing: 0.6px; }
-    .plaque-price, .dc-plaque-cost { font-size: clamp(19px, 5.5vw, 24px); -webkit-text-stroke: 0.9px #4a1804; }
-    .plaque-sub { display: block; font-size: 9px; letter-spacing: 0.3px; }
+    .temple-bonus-plaque::after, .temple-dc-plaque::after { inset: 2px; border-radius: 7px; }
+    .plaque-kicker, .dc-plaque-top { font-size: 9.5px; letter-spacing: 0.6px; }
+    .plaque-price, .dc-plaque-cost { font-size: clamp(17px, 4.8vw, 21px); -webkit-text-stroke: 0.8px #4a1804; line-height: 1.05; }
+    .plaque-sub { display: block; font-size: 8px; letter-spacing: 0.3px; }
     .dc-plaque-desc { display: none; }
     .dc-pill-toggle {
       margin-top: 2px;
-      min-width: 84px;
-      padding: 3px 9px;
-      gap: 8px;
-      font-size: 10.5px;
-      border-width: 2px;
+      min-width: 78px;
+      padding: 2px 8px;
+      gap: 7px;
+      font-size: 9.5px;
+      border-width: 1.8px;
     }
-    .dc-pill-dot { width: 16px; height: 16px; font-size: 9px; }
+    .dc-pill-dot { width: 14px; height: 14px; font-size: 8px; }
 
-    /* Clean Two-Row Mobile Bottom Dock: Centered Spin Cluster Above, Utility + Credit/Bet Below (ZERO OVERLAP!) */
+    /* Bulletproof iOS WebKit-Safe 6x5 Sculpted Gold Temple Reel Frame (100% locked right above bottom dock!) */
+    .board-wrap-center {
+      order: 2;
+      width: 100%;
+      height: auto !important;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 14;
+    }
+    .board-frame {
+      position: relative;
+      width: var(--mb-w);
+      height: var(--mb-h);
+      aspect-ratio: auto !important;
+      max-height: none !important;
+      flex: none;
+      display: block;
+      padding: 8px;
+      border-radius: 13px;
+      border: 2px solid #4e2000;
+      box-sizing: border-box;
+      background: linear-gradient(155deg, #fff9c4 0%, #f5be2a 18%, #995100 38%, #ffe366 56%, #8f4700 76%, #ffd74a 92%, #fff6b0 100%);
+      box-shadow:
+        0 0 0 1.5px rgba(255, 224, 120, 0.55),
+        0 10px 26px rgba(10, 2, 18, 0.86),
+        inset 0 2px 2px rgba(255, 255, 238, 0.92),
+        inset 0 -2px 4px rgba(84, 34, 0, 0.88);
+    }
+    .board-frame::before {
+      inset: 3px;
+      border-width: 1.5px;
+      border-radius: 9px;
+      z-index: 4;
+    }
+    .board-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: block;
+      padding: 0;
+      border-radius: 7px;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+    /* Absolute-pinned reel-grid guarantees Row 5 NEVER escapes or gets sliced by the bottom gold border on iOS Safari! */
+    .reel-grid {
+      position: absolute;
+      inset: 3px;
+      width: calc(100% - 6px);
+      height: calc(100% - 6px);
+    }
+    .reel-col {
+      padding: 2px 1.5px;
+      gap: 2px;
+      height: 100%;
+    }
+    .frame-wing { width: 34px; height: 34px; z-index: 16; }
+    .frame-wing.tl { top: -11px; left: -11px; }
+    .frame-wing.tr { top: -11px; right: -11px; }
+    .frame-wing.bl { bottom: -11px; left: -11px; }
+    .frame-wing.br { bottom: -11px; right: -11px; }
+    .frame-crest.left, .frame-crest.right { display: none; }
+    .frame-crest.top { width: 82px; height: 16px; top: -8px; }
+    .frame-crest.bot { width: 82px; height: 16px; bottom: -8px; }
+
+    .symbol-node { left: -2%; top: -2%; width: 104%; height: 104%; }
+    .symbol-node.gem-art { left: -4%; top: -4%; width: 108%; height: 108%; }
+    .symbol-node.scatter-glow { left: -7%; top: -8%; width: 114%; height: 114%; }
+    .symbol-node.mult-orb { left: -5%; top: -5%; width: 110%; height: 110%; }
+    .symbol-node.mult-orb.legendary { left: -7%; top: -7%; width: 114%; height: 114%; }
+
+    /* Clean Two-Row Ergonomic Mobile Bottom Dock: Centered Spin Cluster Right Below Board, Utility + Credit/Bet Below */
     .temple-bottom-bar {
       height: auto;
-      padding: 4px 10px 6px;
+      padding: 6px 10px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
       gap: 6px;
-      background: linear-gradient(180deg, rgba(16, 4, 26, 0) 0%, rgba(16, 4, 26, 0.84) 24%, rgba(10, 2, 18, 0.98) 100%);
+      z-index: 24;
+      background: linear-gradient(180deg, rgba(16, 4, 26, 0) 0%, rgba(16, 4, 26, 0.88) 22%, rgba(10, 2, 18, 0.98) 100%);
     }
     .dock-center { display: none; }
 
@@ -2296,7 +2362,7 @@
       align-items: center;
       justify-self: center;
     }
-    .spin-ring-row { gap: 20px; }
+    .spin-ring-row { gap: 22px; }
     .bet-circle-btn {
       width: 44px;
       height: 44px;
@@ -2308,13 +2374,13 @@
       height: 72px;
       margin-top: 0;
       border-width: 3px;
-      box-shadow: 0 0 0 3px rgba(255, 198, 48, 0.85), 0 8px 20px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 0 0 3px rgba(255, 198, 48, 0.88), 0 8px 20px rgba(0, 0, 0, 0.84);
     }
     .spin-circle-btn .spin-svg { width: 36px; height: 36px; }
     .spin-count-overlay { font-size: 20px; }
     .autoplay-pill-btn {
       height: 24px;
-      padding: 0 18px;
+      padding: 0 20px;
       font-size: 10.5px;
       margin-top: 5px;
       margin-right: 0;
@@ -2325,7 +2391,7 @@
       order: 2;
       width: 100%;
       padding: 6px 4px 2px;
-      border-top: 1px solid rgba(255, 214, 102, 0.22);
+      border-top: 1px solid rgba(255, 214, 102, 0.24);
       justify-content: space-between;
       gap: 8px;
     }
@@ -2382,26 +2448,30 @@
     .inline-alert { bottom: 156px; max-width: calc(100vw - 24px); white-space: normal; }
   }
 
-  /* Compact Small Portrait Phones (iPhone SE 375x667 / Short Androids <= 710px tall) */
-  @media (max-width: 520px) and (max-height: 710px) and (min-height: 500px) {
-    .character-stage { height: 88px; min-height: 82px; }
-    .valkyrie-logo-crest { width: 146px; }
-    .mult-collector { padding: 3px 9px; min-width: 114px; }
+  /* Compact Portrait Phones & iOS Browser Toolbars (390x695 Discord/Safari & iPhone SE 375x667 <= 735px tall) */
+  @media (max-width: 520px) and (max-height: 735px) and (min-height: 500px) {
+    .game-stage {
+      --mb-w: min(calc(100vw - 14px), calc((100dvh - 344px) * 1.18));
+      --mb-h: calc(var(--mb-w) / 1.18);
+    }
+    .character-stage { min-height: 192px; }
+    .valkyrie-logo-crest { width: clamp(146px, 41vw, 168px); top: 4px; }
+    .temple-left-dock { top: 55px; width: clamp(148px, 42vw, 168px); gap: 5px; }
+    .temple-bonus-plaque, .temple-dc-plaque { padding: 4px 6px; }
+    .plaque-price, .dc-plaque-cost { font-size: 16px; }
+    .plaque-sub { font-size: 7.5px; }
+    .dc-pill-toggle { min-width: 72px; padding: 1.5px 7px; font-size: 9px; }
+    .mult-collector { width: clamp(148px, 42vw, 168px); padding: 3.5px 9px; bottom: 5px; }
     .mult-collector-val { font-size: 16px; }
-    .princess-wrap { width: 148px; height: 152px; right: -18px; bottom: -30px; }
-    .board-wrap-center { max-height: 41dvh; }
-    .board-frame { width: min(100%, calc((100dvh - 312px) * 1.24)); padding: 5px; }
-    .temple-bonus-plaque, .temple-dc-plaque { min-height: 56px; padding: 5px 6px; }
-    .plaque-price, .dc-plaque-cost { font-size: 17px; }
-    .plaque-sub { font-size: 8px; }
-    .spin-circle-btn { width: 60px; height: 60px; }
-    .spin-circle-btn .spin-svg { width: 30px; height: 30px; }
+    .princess-wrap { width: clamp(232px, 62vw, 266px); height: clamp(290px, 78vw, 334px); right: -38px; bottom: -68px; }
+    .spin-circle-btn { width: 62px; height: 62px; }
+    .spin-circle-btn .spin-svg { width: 31px; height: 31px; }
     .bet-circle-btn { width: 38px; height: 38px; font-size: 20px; }
-    .autoplay-pill-btn { height: 21px; font-size: 9.5px; margin-top: 3px; }
+    .autoplay-pill-btn { height: 22px; font-size: 9.5px; margin-top: 3px; }
     .dock-icon-btn { width: 34px; height: 34px; }
     .dock-icon-btn .icon-svg { width: 17px; height: 17px; }
     .dock-stat-line strong { font-size: 14px; }
-    .temple-bottom-bar { padding: 2px 8px 4px; gap: 4px; }
+    .temple-bottom-bar { padding: 4px 8px 4px; gap: 4px; }
   }
 
   /* Popout S (400x225 ultra-compact viewport — full Replay & Base playability, ZERO scroll) */
