@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Aurelia: Solar Valkyrie — Interactive Share &amp; QA Studio</title>
   <link rel="icon" type="image/x-icon" href="../assets/valkyrie.ico" />
   <style>
@@ -180,11 +180,11 @@
       <div class="brand">
         <span class="brand-dot"></span>
         <span class="brand-title">Aurelia: Solar Valkyrie</span>
-        <span class="brand-ver" id="verTag">v9.0.0 Hyper-VFX</span>
+        <span class="brand-ver" id="verTag">v10.0.0 Mobile+60FPS</span>
       </div>
       <div class="controls">
         <select id="editionSelect" title="Switch Game Edition">
-          <option value="v8">v9.0 — Aurelia: Solar Valkyrie (Hyper-VFX Latest)</option>
+          <option value="v8">v10.0 — Aurelia: Solar Valkyrie (Latest Mobile+Desktop)</option>
           <option value="v3">v3.0 — Olympus Thunder (Zeus)</option>
           <option value="v1">v1.1 — Starlight Princess AAA</option>
         </select>
@@ -266,7 +266,7 @@
       }
 
       function render() {
-        var tags = { v8: 'v9.0.0 Hyper-VFX', v3: 'v3.0.0 Olympus Zeus', v1: 'v1.1.0 Starlight AAA' };
+        var tags = { v8: 'v10.0.0 Mobile+60FPS', v3: 'v3.0.0 Olympus Zeus', v1: 'v1.1.0 Starlight AAA' };
         verTag.textContent = tags[state.edition] || 'v8.0.0';
         frameBox.className = 'frame-box' + (state.vp === 'full' ? '' : ' ' + state.vp);
         document.querySelectorAll('[data-mode]').forEach(function (b) {

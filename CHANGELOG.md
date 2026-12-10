@@ -2,6 +2,17 @@
 
 All notable versions of **Aurelia: Solar Valkyrie** (evolved from *Starlight Princess* & *Olympus Thunder*) are documented below and correspond directly to tagged commits and GitHub Releases.
 
+## [10.0.0] - 2026-12-10 — Native Mobile Portrait/Landscape UX & Zero-Lag 60 FPS Engine
+### Added
+- **Native Pragmatic-Style Mobile Portrait Layout (`390×844`, `375×667`, `430×932`, Android)**:
+  - Restored **Aurelia hero character**, **Aurelia Solar Valkyrie** embossed logo, and **ROUND MULTIPLIER** pill in a dedicated top hero showcase header right above the 6×5 board.
+  - Edge-to-edge full-width 6×5 golden temple reel frame with compact corners and zero horizontal clipping.
+  - Symmetric equal-height **BONUS** (with `15 FREE SPINS • 100X` subtitle restored) and **DOUBLE CHANCE** feature cards.
+  - Centered mobile Spin cluster (`-` / `SPIN` / `+` + `AUTOPLAY`) above a separate full-width utility & wallet footer (`Info`, `SFX`, `Music`, `Turbo` on left; `CREDIT` & `BET` right-aligned on right) — zero overlap, full iOS `env(safe-area-inset-*)` support, and centered mobile Bet/Autoplay popovers.
+- **Mobile Landscape Polish (`844×390`)**: Expanded 6×5 board proportion and tightened bottom Spin/Autoplay dock so nothing clips on rotated phones.
+- **Automatic `IS_MOBILE_PERF` Zero-Lag 60 FPS Pipeline**:
+  - Disables heavy per-pixel WebGL FBM noise shader on mobile/touch devices (`body.mobile-perf`), caps Canvas DPR to `1.0` (4× lower Retina fillrate), replaces 120+/frame `createRadialGradient` allocations with pre-rendered 32×32 glow sprite stamps, throttles ambient background to 30fps, skips foreground canvas clearing/drawing completely when idle, removes 30 simultaneous CSS `drop-shadow` & `blur` offscreen GPU passes during reel drops, disables mobile `backdrop-filter` stalls, and adds `touch-action: manipulation` across all buttons.
+
 ## [9.0.0] - 2026-12-10 — Hyper-VFX Cinema Upgrade
 ### Added
 - **WebGL GPU Shader v2 (`WebGLStormShader`)**: Dual simultaneous chromatic RGB shockwaves with radial plasma ripple distortion, sweeping upper-sky celestial aurora curtains, dynamic 4-edge wrath/solar rim vignette glow, and horizontal anamorphic flash.

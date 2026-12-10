@@ -2,7 +2,7 @@
 
 [![Play Instant Demo](https://img.shields.io/badge/%E2%96%B6_PLAY_NOW-Instant_Demo-00e701?style=for-the-badge)](https://umtcnsy.github.io/aurelia-solar-valkyrie/play/)
 [![Interactive Share Studio](https://img.shields.io/badge/SHARE_%26_QA_STUDIO-Base_%7C_Social_%7C_Replay-ffd54f?style=for-the-badge)](https://umtcnsy.github.io/aurelia-solar-valkyrie/share/)
-[![Latest Release](https://img.shields.io/badge/release-v9.0.0-8b5cf6?style=for-the-badge)](https://github.com/umtcnsy/aurelia-solar-valkyrie/releases/tag/v9.0.0)
+[![Latest Release](https://img.shields.io/badge/release-v10.0.0-8b5cf6?style=for-the-badge)](https://github.com/umtcnsy/aurelia-solar-valkyrie/releases/tag/v10.0.0)
 [![Stake Engine Compliant](https://img.shields.io/badge/Stake_Engine_RGS-100%25_Compliant-1a9fff?style=for-the-badge)](#-stake-engine-rgs--compliance-checklist)
 
 A **6×5 Pay Anywhere** cascading slot game built for **Stake Engine / RGS** compliance, pairing AAA 512×512 baroque-gold jewelry artwork, WebGL bloom & volumetric lighting, dual forked spear lightning choreography, zero-dependency procedural Web Audio synthesis, and a mathematically verified Python RGS simulation suite.
@@ -80,6 +80,7 @@ Every milestone built during development is preserved as an authentic tagged com
 | **[v7.0.0](https://github.com/umtcnsy/aurelia-solar-valkyrie/releases/tag/v7.0.0)** | Center-Stage Surge & Dual Spear Lightning | Idle hand deactivated (`opacity: 0`), center-screen flight + dual lightning bolts on `25x–500x`. |
 | **[v8.0.0](https://github.com/umtcnsy/aurelia-solar-valkyrie/releases/tag/v8.0.0)** | AAA 512px Baroque Jewelry & Heroic Layout | 4 new 512px baroque winged medallions, 5 new 512px faceted filigree gems, enlarged HUD/logo, wing-over-board overlap, `/play/` & `/share/` launchers. |
 | **[v9.0.0](https://github.com/umtcnsy/aurelia-solar-valkyrie/releases/tag/v9.0.0)** | Hyper-VFX Cinema Engine | Dual GPU chromatic shockwaves + sky aurora, travelling gold frame energy sparks, organic temple brazier fire wisps, reel drop motion streaks & slam bounce, column energy pillars, double-helix scatter tease, tapered Bezier ribbon comets, 3D shards + velocity spark streaks, wing-feather bursts, cinema hit-stop & embossed coins + foil confetti. |
+| **[v10.0.0](https://github.com/umtcnsy/aurelia-solar-valkyrie/releases/tag/v10.0.0)** | Native Mobile Portrait/Landscape & 60 FPS Engine | Complete Pragmatic-style mobile portrait layout (top Aurelia + Logo + Round Multiplier, edge-to-edge 6×5 board, symmetric Bonus/Double Chance cards, centered Spin/Autoplay deck, clean safe-area Credit/Bet footer), landscape phone polish, and automatic zero-lag `IS_MOBILE_PERF` 60 FPS pipeline (pre-rendered sprite stamps, DPR-1 canvas, WebGL bypass, zero per-symbol GPU shadow thrash, idle foreground skip). |
 
 <details>
 <summary><strong>Evolution Gallery (v1 → v3 → v5 → v6 → v8)</strong></summary>
