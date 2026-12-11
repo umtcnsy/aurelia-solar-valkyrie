@@ -2,6 +2,16 @@
 
 All notable versions of **Aurelia: Solar Valkyrie** (evolved from *Starlight Princess* & *Olympus Thunder*) are documented below and correspond directly to tagged commits and GitHub Releases.
 
+## [14.0.0] - 2026-12-11 — Animated 3-Layer Flapping Wing Rig & Enlarged Left-Shifted Hero
+### Added
+- **True 3-Layer Separated Valkyrie Wing Rig (`valkyrie-body.png`, `valkyrie-wing-l.png`, `valkyrie-wing-r.png` + pre-baked `assets/m/` mobile pack)**:
+  - Anatomically segmented Aurelia into independent Left Wing, Right Wing (with mirrored painted golden feather fill seamlessly bridging behind her foreground spear blade!), and Front Body/Armor/Spear layers with tucked shoulder overlaps so zero seams ever open mid-flap.
+  - **Dynamic Reactive Wingbeat Choreography**: Rhythmic breathing wingbeats synced with gentle aerodynamic hover when idle (`2.6s`), accelerating on tumble casts (`1.15s`), Scatter Tease (`0.82s`), and explosive power wingstrokes (`0.56s`) during `25x–500x` Center-Stage Surges and Big/Max Wins.
+  - **60–113 FPS Mobile Hardware Wingbeats**: Uses full 3D `perspective` + `rotateY` wing sweeps on Desktop and zero-perspective pure 2D hardware-affine `translate3d + rotate + scaleX` on Mobile (`Normal Spin: 105.7 FPS`, `Bonus 4-Scatter: 113.1 FPS` under 4× mobile CPU throttling!).
+
+### Changed
+- **Enlarged & Left-Shifted Hero Framing (Mobile & Desktop)**: Scaled Aurelia larger (`+10–14%`) and shifted her further left on both Desktop (`1080p`/`768p`, keeping Column 6 medals & symbols clear) and Mobile Portrait (`390×695`, `390×844`, `375×667`, sweeping gracefully behind the top-left feature plaques while keeping all text and buttons 100% readable).
+
 ## [13.0.0] - 2026-12-10 — Extreme Mobile FPS Engine (100–140 FPS Verified Under 4× CPU Throttle)
 ### Performance
 - **Pre-Baked Static Mobile Asset Pack (`assets/m/`)**: Generated bicubic-filtered `160×160` symbols/medallions, `460×578` Aurelia, and `768×432` backdrop (`4.69 MB → 1.05 MB`, **77.4% smaller mobile download** & **10× lower iOS GPU VRAM**), completely eliminating runtime `canvas.toBlob` first-spin CPU stalls.

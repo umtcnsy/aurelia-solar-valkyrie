@@ -1102,12 +1102,12 @@
   .princess-callout.show { opacity: 1; transform: translateX(-50%) scale(1.04); }
 
   .princess-wrap {
-    width: clamp(465px, 38vw, 730px);
-    height: clamp(540px, 84vh, 880px);
-    margin-left: clamp(-142px, -7.4vw, -76px);
-    margin-right: clamp(-155px, -8.5vw, -92px);
-    margin-top: clamp(44px, 5.2vh, 66px);
-    margin-bottom: clamp(-50px, -4.6vh, -26px);
+    width: clamp(510px, 42vw, 800px);
+    height: clamp(590px, 90vh, 950px);
+    margin-left: clamp(-162px, -8.4vw, -94px);
+    margin-right: clamp(-142px, -7.4vw, -78px);
+    margin-top: clamp(32px, 4vh, 52px);
+    margin-bottom: clamp(-54px, -5vh, -28px);
     position: relative;
     z-index: 20;
     display: flex;
@@ -1121,7 +1121,7 @@
   .character-stage.center-surge .princess-wrap {
     transform: translate3d(var(--surge-x, -35vw), var(--surge-y, 0px), 0) scale(1.08);
   }
-  /* Pixel-locked 685x860 rig container so hand & spear flares never drift across resolutions */
+  /* Pixel-locked 685x860 3-Layer Winged Rig (Left Wing + Right Wing + Front Body/Spear) */
   .princess-img-stage {
     position: relative;
     aspect-ratio: 685 / 860;
@@ -1132,14 +1132,67 @@
     align-items: center;
     justify-content: center;
     overflow: visible;
-    animation: princessLevitate 3.4s ease-in-out infinite;
+    perspective: 720px;
+    animation: princessLevitate 2.6s ease-in-out infinite;
     transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   @keyframes princessLevitate {
-    0%, 100% { transform: translateY(0px) rotate(0deg) scaleY(1); }
-    50%      { transform: translateY(-10px) rotate(0.7deg) scaleY(1.015); }
+    0%, 100% { transform: translate3d(0, 4px, 0) rotate(0deg); }
+    45%      { transform: translate3d(0, -10px, 0) rotate(0.75deg); }
+    72%      { transform: translate3d(0, -3px, 0) rotate(-0.35deg); }
   }
+  .princess-wing {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 1;
+    backface-visibility: hidden;
+    filter: drop-shadow(0 0 14px rgba(255, 200, 62, 0.42));
+  }
+  .princess-wing.wing-left {
+    transform-origin: 40.1% 33.1%;
+    animation: wingFlapLeft 2.6s ease-in-out infinite;
+  }
+  .princess-wing.wing-right {
+    transform-origin: 60.1% 30.8%;
+    animation: wingFlapRight 2.6s ease-in-out infinite;
+  }
+  @keyframes wingFlapLeft {
+    0%, 100% { transform: rotateZ(5.5deg) rotateY(8deg) scaleX(1.0); }
+    42%      { transform: rotateZ(-11.5deg) rotateY(30deg) scaleX(0.90); }
+    68%      { transform: rotateZ(-3.5deg) rotateY(15deg) scaleX(0.96); }
+  }
+  @keyframes wingFlapRight {
+    0%, 100% { transform: rotateZ(-5.5deg) rotateY(-8deg) scaleX(1.0); }
+    42%      { transform: rotateZ(11.5deg) rotateY(-30deg) scaleX(0.90); }
+    68%      { transform: rotateZ(3.5deg) rotateY(-15deg) scaleX(0.96); }
+  }
+  @keyframes wingFlapLeftPower {
+    0%, 100% { transform: rotateZ(9deg) rotateY(6deg) scaleX(1.03); }
+    44%      { transform: rotateZ(-16deg) rotateY(36deg) scaleX(0.86); }
+  }
+  @keyframes wingFlapRightPower {
+    0%, 100% { transform: rotateZ(-9deg) rotateY(-6deg) scaleX(1.03); }
+    44%      { transform: rotateZ(16deg) rotateY(-36deg) scaleX(0.86); }
+  }
+  .character-stage.casting .princess-wing.wing-left,
+  .character-stage.palm-mult .princess-wing.wing-left { animation-duration: 1.15s; }
+  .character-stage.casting .princess-wing.wing-right,
+  .character-stage.palm-mult .princess-wing.wing-right { animation-duration: 1.15s; }
+  .character-stage.excited .princess-wing.wing-left { animation: wingFlapLeftPower 0.82s ease-in-out infinite; }
+  .character-stage.excited .princess-wing.wing-right { animation: wingFlapRightPower 0.82s ease-in-out infinite; }
+  .character-stage.spear-power .princess-wing.wing-left,
+  .character-stage.spear-overdrive .princess-wing.wing-left,
+  .character-stage.center-surge .princess-wing.wing-left { animation: wingFlapLeftPower 0.56s ease-in-out infinite; }
+  .character-stage.spear-power .princess-wing.wing-right,
+  .character-stage.spear-overdrive .princess-wing.wing-right,
+  .character-stage.center-surge .princess-wing.wing-right { animation: wingFlapRightPower 0.56s ease-in-out infinite; }
   .princess-img {
+    position: relative;
+    z-index: 2;
     width: 100%; height: 100%; object-fit: contain;
     filter: drop-shadow(-6px 12px 22px rgba(32, 6, 44, 0.78)) drop-shadow(0 0 22px rgba(255, 200, 62, 0.5));
     transition: filter 0.22s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -2001,7 +2054,7 @@
     .bet-circle-btn { width: 44px; height: 44px; font-size: 24px; }
     .autoplay-pill-btn { height: 26px; padding: 0 18px; font-size: 11.5px; margin-top: 4px; }
     .valkyrie-logo-crest { width: clamp(275px, 24.5vw, 355px); top: -22px; right: 8px; }
-    .princess-wrap { width: clamp(445px, 37.5vw, 540px); height: clamp(495px, 81vh, 640px); margin-left: -82px; margin-right: -102px; margin-top: 40px; margin-bottom: -34px; }
+    .princess-wrap { width: clamp(485px, 41vw, 595px); height: clamp(540px, 86vh, 695px); margin-left: -102px; margin-right: -86px; margin-top: 28px; margin-bottom: -36px; }
     .mult-collector { bottom: 20px; padding: 5px 10px; }
     .mult-collector-val { font-size: 23px; }
     .dock-prompt { font-size: clamp(13px, 1.45vw, 18px); }
@@ -2146,7 +2199,36 @@
   body.mobile-perf .spear-blade-glow { display: none !important; }
   body.mobile-perf .spear-corona-ring { display: none !important; }
   body.mobile-perf .spear-tip-flare { mix-blend-mode: normal; opacity: 0 !important; }
-  body.mobile-perf .princess-img-stage { animation: none !important; }
+  @keyframes wingFlapLeftMob {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(5.5deg) scaleX(1.0); }
+    42%      { transform: translate3d(0, 0, 0) rotate(-11.5deg) scaleX(0.85); }
+    68%      { transform: translate3d(0, 0, 0) rotate(-3.5deg) scaleX(0.94); }
+  }
+  @keyframes wingFlapRightMob {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-5.5deg) scaleX(1.0); }
+    42%      { transform: translate3d(0, 0, 0) rotate(11.5deg) scaleX(0.85); }
+    68%      { transform: translate3d(0, 0, 0) rotate(3.5deg) scaleX(0.94); }
+  }
+  @keyframes wingFlapLeftPowerMob {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(9deg) scaleX(1.03); }
+    44%      { transform: translate3d(0, 0, 0) rotate(-16deg) scaleX(0.79); }
+  }
+  @keyframes wingFlapRightPowerMob {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-9deg) scaleX(1.03); }
+    44%      { transform: translate3d(0, 0, 0) rotate(16deg) scaleX(0.79); }
+  }
+  body.mobile-perf .princess-wing { filter: none !important; backface-visibility: visible; will-change: transform; }
+  body.mobile-perf .princess-wing.wing-left { animation-name: wingFlapLeftMob; }
+  body.mobile-perf .princess-wing.wing-right { animation-name: wingFlapRightMob; }
+  body.mobile-perf .character-stage.excited .princess-wing.wing-left,
+  body.mobile-perf .character-stage.spear-power .princess-wing.wing-left,
+  body.mobile-perf .character-stage.spear-overdrive .princess-wing.wing-left,
+  body.mobile-perf .character-stage.center-surge .princess-wing.wing-left { animation-name: wingFlapLeftPowerMob; }
+  body.mobile-perf .character-stage.excited .princess-wing.wing-right,
+  body.mobile-perf .character-stage.spear-power .princess-wing.wing-right,
+  body.mobile-perf .character-stage.spear-overdrive .princess-wing.wing-right,
+  body.mobile-perf .character-stage.center-surge .princess-wing.wing-right { animation-name: wingFlapRightPowerMob; }
+  body.mobile-perf .princess-img-stage { perspective: none !important; animation: princessLevitate 2.6s ease-in-out infinite; will-change: transform; }
   body.mobile-perf .princess-img { filter: none !important; }
   body.mobile-perf .character-stage.spear-power .princess-img,
   body.mobile-perf .character-stage.spear-overdrive .princess-img { filter: brightness(1.24) contrast(1.06) !important; }
@@ -2273,14 +2355,14 @@
       padding: 3px 11px;
       z-index: 30;
     }
-    /* Colossal Aurelia towering heroically on right half of upper sky, legs tucked seamlessly behind top gold rail! */
+    /* Colossal Flapping-Wing Aurelia towering heroically left-shifted across upper sky, legs tucked cleanly behind top gold rail! */
     .princess-wrap {
       position: absolute;
-      right: clamp(-52px, -12vw, -30px);
-      bottom: clamp(-74px, -9.5dvh, -44px);
+      right: clamp(-24px, -5.5vw, -6px);
+      bottom: clamp(-86px, -11dvh, -54px);
       top: auto;
-      width: clamp(256px, 68vw, 318px);
-      height: clamp(320px, 85vw, 398px);
+      width: clamp(286px, 76vw, 356px);
+      height: clamp(358px, 95vw, 446px);
       margin: 0 !important;
       z-index: 10;
     }
@@ -2524,7 +2606,7 @@
     .dc-pill-toggle { min-width: 72px; padding: 1.5px 7px; font-size: 9px; }
     .mult-collector { width: clamp(148px, 42vw, 168px); padding: 3.5px 9px; bottom: 5px; }
     .mult-collector-val { font-size: 16px; }
-    .princess-wrap { width: clamp(232px, 62vw, 266px); height: clamp(290px, 78vw, 334px); right: -38px; bottom: -68px; }
+    .princess-wrap { width: clamp(266px, 71vw, 304px); height: clamp(334px, 89vw, 382px); right: -14px; bottom: -84px; }
     .spin-circle-btn { width: 62px; height: 62px; }
     .spin-circle-btn .spin-svg { width: 31px; height: 31px; }
     .bet-circle-btn { width: 38px; height: 38px; font-size: 20px; }
@@ -2739,7 +2821,9 @@
             <div class="spear-sky-beam" id="spearSkyBeam"></div>
             <div class="spear-corona-ring" id="spearCoronaRing"></div>
             <div class="spear-blade-glow" id="spearBladeGlow"></div>
-            <img class="princess-img" src="assets/valkyrie.png" alt="Aurelia Solar Valkyrie" />
+            <img class="princess-wing wing-left" src="assets/valkyrie-wing-l.png" alt="" aria-hidden="true" draggable="false" />
+            <img class="princess-wing wing-right" src="assets/valkyrie-wing-r.png" alt="" aria-hidden="true" draggable="false" />
+            <img class="princess-img princess-body" src="assets/valkyrie-body.png" alt="Aurelia Solar Valkyrie" draggable="false" />
             <div class="wand-tip-flare" id="wandTipFlare"></div>
             <div class="spear-tip-flare" id="spearTipFlare"></div>
           </div>
@@ -3374,8 +3458,12 @@
   }
   function warmSymbolAssetCache() {
     if (IS_MOBILE_PERF) {
-      const heroImg = document.querySelector('.princess-img');
-      if (heroImg) heroImg.src = 'assets/m/valkyrie.png';
+      const heroBody = document.querySelector('.princess-body');
+      const wingL = document.querySelector('.princess-wing.wing-left');
+      const wingR = document.querySelector('.princess-wing.wing-right');
+      if (heroBody) heroBody.src = 'assets/m/valkyrie-body.png';
+      if (wingL) wingL.src = 'assets/m/valkyrie-wing-l.png';
+      if (wingR) wingR.src = 'assets/m/valkyrie-wing-r.png';
     }
     const paths = [
       ...Object.values(SYMBOLS).map((s) => s.img).filter(Boolean),
