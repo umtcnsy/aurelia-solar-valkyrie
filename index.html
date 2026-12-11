@@ -1121,7 +1121,7 @@
   .character-stage.center-surge .princess-wrap {
     transform: translate3d(var(--surge-x, -35vw), var(--surge-y, 0px), 0) scale(1.08);
   }
-  /* Pixel-locked 685x860 3-Layer Winged Rig (Left Wing + Right Wing + Front Body/Spear) */
+  /* Pixel-locked 685x860 5-Layer Animated Valkyrie Rig (Wings + Flowing Royal Cape/Skirt + Front Armor/Spear) */
   .princess-img-stage {
     position: relative;
     aspect-ratio: 685 / 860;
@@ -1132,9 +1132,18 @@
     align-items: center;
     justify-content: center;
     overflow: visible;
-    perspective: 720px;
     animation: princessLevitate 2.6s ease-in-out infinite;
     transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  /* Unified Silhouette Mesh — applies ONE outer drop-shadow around all 5 rig layers combined (ZERO internal seam glow!) */
+  .princess-rig-mesh {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    perspective: 720px;
+    filter: drop-shadow(-6px 12px 22px rgba(32, 6, 44, 0.78)) drop-shadow(0 0 22px rgba(255, 200, 62, 0.48));
+    transition: filter 0.22s ease;
   }
   @keyframes princessLevitate {
     0%, 100% { transform: translate3d(0, 4px, 0) rotate(0deg); }
@@ -1143,21 +1152,25 @@
   }
   .princess-wing {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+    object-fit: fill;
     pointer-events: none;
     z-index: 1;
     backface-visibility: hidden;
-    filter: drop-shadow(0 0 14px rgba(255, 200, 62, 0.42));
   }
   .princess-wing.wing-left {
-    transform-origin: 40.1% 33.1%;
+    left: 0.584%;
+    top: 0.581%;
+    width: 42.482%;
+    height: 43.837%;
+    transform-origin: 93.13% 74.27%;
     animation: wingFlapLeft 2.6s ease-in-out infinite;
   }
   .princess-wing.wing-right {
-    transform-origin: 60.1% 30.8%;
+    left: 56.934%;
+    top: 0.465%;
+    width: 42.482%;
+    height: 38.256%;
+    transform-origin: 7.56% 79.33%;
     animation: wingFlapRight 2.6s ease-in-out infinite;
   }
   @keyframes wingFlapLeft {
@@ -1190,12 +1203,61 @@
   .character-stage.spear-power .princess-wing.wing-right,
   .character-stage.spear-overdrive .princess-wing.wing-right,
   .character-stage.center-surge .princess-wing.wing-right { animation: wingFlapRightPower 0.56s ease-in-out infinite; }
+  /* Flowing Crimson Royal Cape & Ivory-Gold Battle Skirt Secondary Wind Physics (Tight-Cropped 17% Area GPU Layers!) */
+  .princess-dress {
+    position: absolute;
+    object-fit: fill;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .princess-dress.dress-left {
+    left: 6.715%;
+    top: 42.791%;
+    width: 42.920%;
+    height: 41.163%;
+    transform-origin: 84.35% 16.95%;
+    animation: dressBillowLeft 3.1s ease-in-out infinite;
+  }
+  .princess-dress.dress-right {
+    left: 50.219%;
+    top: 41.163%;
+    width: 41.898%;
+    height: 42.209%;
+    transform-origin: 32.06% 15.43%;
+    animation: dressBillowRight 3.1s ease-in-out -0.75s infinite;
+  }
+  @keyframes dressBillowLeft {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) skewX(0deg) scale(1, 1); }
+    35%      { transform: translate3d(-1.5px, 1px, 0) rotate(4.2deg) skewX(2.6deg) scale(1.035, 0.99); }
+    70%      { transform: translate3d(1px, -1px, 0) rotate(-3.2deg) skewX(-2.2deg) scale(0.97, 1.01); }
+  }
+  @keyframes dressBillowRight {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) skewX(0deg) scale(1, 1); }
+    35%      { transform: translate3d(1.5px, 1px, 0) rotate(-4.4deg) skewX(-2.8deg) scale(1.035, 0.99); }
+    70%      { transform: translate3d(-1px, -1px, 0) rotate(3.2deg) skewX(2.2deg) scale(0.97, 1.01); }
+  }
+  @keyframes dressBillowLeftStorm {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-3.4deg) skewX(-2.4deg) scale(0.965, 1.01); }
+    45%      { transform: translate3d(-2px, 1.5px, 0) rotate(7.2deg) skewX(4.2deg) scale(1.065, 0.985); }
+  }
+  @keyframes dressBillowRightStorm {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(3.4deg) skewX(2.4deg) scale(0.965, 1.01); }
+    45%      { transform: translate3d(2px, 1.5px, 0) rotate(-7.4deg) skewX(-4.4deg) scale(1.065, 0.985); }
+  }
+  .character-stage.casting .princess-dress,
+  .character-stage.palm-mult .princess-dress { animation-duration: 1.45s; }
+  .character-stage.excited .princess-dress.dress-left { animation: dressBillowLeftStorm 1.05s ease-in-out infinite; }
+  .character-stage.excited .princess-dress.dress-right { animation: dressBillowRightStorm 1.05s ease-in-out -0.25s infinite; }
+  .character-stage.spear-power .princess-dress.dress-left,
+  .character-stage.spear-overdrive .princess-dress.dress-left,
+  .character-stage.center-surge .princess-dress.dress-left { animation: dressBillowLeftStorm 0.68s ease-in-out infinite; }
+  .character-stage.spear-power .princess-dress.dress-right,
+  .character-stage.spear-overdrive .princess-dress.dress-right,
+  .character-stage.center-surge .princess-dress.dress-right { animation: dressBillowRightStorm 0.68s ease-in-out -0.18s infinite; }
   .princess-img {
     position: relative;
     z-index: 2;
     width: 100%; height: 100%; object-fit: contain;
-    filter: drop-shadow(-6px 12px 22px rgba(32, 6, 44, 0.78)) drop-shadow(0 0 22px rgba(255, 200, 62, 0.5));
-    transition: filter 0.22s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     pointer-events: none;
   }
 
@@ -1362,15 +1424,15 @@
 
   /* Tier 1A: Normal Tumble / Reaction (NO Multiplier -> Hand stays OFF!) */
   .character-stage.casting .princess-img-stage { transform: scale(1.06) rotate(-2deg) translate(-6px, -6px); }
-  .character-stage.casting .princess-img {
-    filter: drop-shadow(0 0 30px rgba(255, 215, 64, 0.92)) brightness(1.12);
+  .character-stage.casting .princess-rig-mesh {
+    filter: drop-shadow(0 0 26px rgba(255, 215, 64, 0.9)) brightness(1.12);
   }
   .character-stage.casting .wand-tip-flare { opacity: 0 !important; transform: scale(0.18) !important; animation: none !important; }
 
   /* Tier 1B: SMALL MULTIPLIER PALM CAST (2x–20x ONLY -> Hand Ignites & Casts!) */
   .character-stage.palm-mult .princess-img-stage { transform: scale(1.09) rotate(-4deg) translate(-10px, -6px); }
-  .character-stage.palm-mult .princess-img {
-    filter: drop-shadow(0 0 36px rgba(0, 232, 255, 0.95)) drop-shadow(0 0 24px rgba(255, 215, 64, 0.9)) brightness(1.18);
+  .character-stage.palm-mult .princess-rig-mesh {
+    filter: drop-shadow(0 0 32px rgba(0, 232, 255, 0.92)) drop-shadow(0 0 22px rgba(255, 215, 64, 0.88)) brightness(1.18);
   }
   .character-stage.palm-mult .wand-tip-flare {
     opacity: 1 !important;
@@ -1379,8 +1441,8 @@
 
   /* Tier 2: Scatter Tease / Excited */
   .character-stage.excited .princess-img-stage { animation: princessCelebrate 0.44s ease-in-out infinite alternate; }
-  .character-stage.excited .princess-img {
-    filter: drop-shadow(0 0 40px rgba(255, 220, 70, 1)) drop-shadow(0 0 26px rgba(255, 72, 172, 0.92)) brightness(1.22);
+  .character-stage.excited .princess-rig-mesh {
+    filter: drop-shadow(0 0 36px rgba(255, 220, 70, 0.96)) drop-shadow(0 0 24px rgba(255, 72, 172, 0.88)) brightness(1.22);
   }
   .character-stage.excited .spear-tip-flare { transform: scale(2.1); opacity: 1; }
   .character-stage.excited .spear-corona-ring { opacity: 0.72; animation: spearCoronaSpin 4.5s linear infinite; }
@@ -1389,8 +1451,8 @@
   .character-stage.spear-power .princess-img-stage {
     transform: scale(1.12) translate(-8px, -14px) rotate(1.8deg);
   }
-  .character-stage.spear-power .princess-img {
-    filter: drop-shadow(0 0 42px rgba(255, 224, 72, 1)) drop-shadow(0 0 26px rgba(255, 128, 22, 0.95)) brightness(1.24) contrast(1.06);
+  .character-stage.spear-power .princess-rig-mesh {
+    filter: drop-shadow(0 0 36px rgba(255, 224, 72, 0.96)) drop-shadow(0 0 22px rgba(255, 128, 22, 0.9)) brightness(1.22) contrast(1.06);
   }
   .character-stage.spear-power .wand-tip-flare { opacity: 0 !important; transform: scale(0.18) !important; animation: none !important; }
   .character-stage.spear-power .spear-tip-flare {
@@ -1410,12 +1472,12 @@
   .character-stage.spear-overdrive .princess-img-stage {
     animation: princessOverdriveFloat 0.9s ease-in-out infinite;
   }
-  .character-stage.spear-overdrive .princess-img {
+  .character-stage.spear-overdrive .princess-rig-mesh {
     filter:
-      drop-shadow(0 0 18px #ffffff)
-      drop-shadow(0 0 48px rgba(255, 224, 64, 1))
-      drop-shadow(0 0 84px rgba(255, 110, 16, 0.95))
-      brightness(1.3) contrast(1.1) saturate(1.18);
+      drop-shadow(0 0 16px #ffffff)
+      drop-shadow(0 0 42px rgba(255, 224, 64, 0.96))
+      drop-shadow(0 0 76px rgba(255, 110, 16, 0.9))
+      brightness(1.28) contrast(1.08) saturate(1.16);
   }
   .character-stage.spear-overdrive .wand-tip-flare { opacity: 0 !important; transform: scale(0.18) !important; animation: none !important; }
   .character-stage.spear-overdrive .spear-tip-flare {
@@ -2217,9 +2279,30 @@
     0%, 100% { transform: translate3d(0, 0, 0) rotate(-9deg) scaleX(1.03); }
     44%      { transform: translate3d(0, 0, 0) rotate(16deg) scaleX(0.79); }
   }
+  @keyframes dressBillowLeftMob {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1); }
+    35%      { transform: translate3d(-1.5px, 1.5px, 0) rotate(5.4deg) scale(1.045, 0.985); }
+    70%      { transform: translate3d(1px, -1px, 0) rotate(-3.4deg) scale(0.96, 1.015); }
+  }
+  @keyframes dressBillowRightMob {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1); }
+    35%      { transform: translate3d(1.5px, 1.5px, 0) rotate(-5.6deg) scale(1.045, 0.985); }
+    70%      { transform: translate3d(-1px, -1px, 0) rotate(3.4deg) scale(0.96, 1.015); }
+  }
+  @keyframes dressBillowLeftStormMob {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-3.8deg) scale(0.955, 1.02); }
+    45%      { transform: translate3d(-2.5px, 2.5px, 0) rotate(8.6deg) scale(1.08, 0.975); }
+  }
+  @keyframes dressBillowRightStormMob {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(3.8deg) scale(0.955, 1.02); }
+    45%      { transform: translate3d(2.5px, 2.5px, 0) rotate(-8.8deg) scale(1.08, 0.975); }
+  }
   body.mobile-perf .princess-wing { filter: none !important; backface-visibility: visible; will-change: transform; }
+  body.mobile-perf .princess-dress { filter: none !important; will-change: transform; }
   body.mobile-perf .princess-wing.wing-left { animation-name: wingFlapLeftMob; }
   body.mobile-perf .princess-wing.wing-right { animation-name: wingFlapRightMob; }
+  body.mobile-perf .princess-dress.dress-left { animation-name: dressBillowLeftMob; }
+  body.mobile-perf .princess-dress.dress-right { animation-name: dressBillowRightMob; }
   body.mobile-perf .character-stage.excited .princess-wing.wing-left,
   body.mobile-perf .character-stage.spear-power .princess-wing.wing-left,
   body.mobile-perf .character-stage.spear-overdrive .princess-wing.wing-left,
@@ -2228,11 +2311,20 @@
   body.mobile-perf .character-stage.spear-power .princess-wing.wing-right,
   body.mobile-perf .character-stage.spear-overdrive .princess-wing.wing-right,
   body.mobile-perf .character-stage.center-surge .princess-wing.wing-right { animation-name: wingFlapRightPowerMob; }
+  body.mobile-perf .character-stage.excited .princess-dress.dress-left,
+  body.mobile-perf .character-stage.spear-power .princess-dress.dress-left,
+  body.mobile-perf .character-stage.spear-overdrive .princess-dress.dress-left,
+  body.mobile-perf .character-stage.center-surge .princess-dress.dress-left { animation-name: dressBillowLeftStormMob; }
+  body.mobile-perf .character-stage.excited .princess-dress.dress-right,
+  body.mobile-perf .character-stage.spear-power .princess-dress.dress-right,
+  body.mobile-perf .character-stage.spear-overdrive .princess-dress.dress-right,
+  body.mobile-perf .character-stage.center-surge .princess-dress.dress-right { animation-name: dressBillowRightStormMob; }
   body.mobile-perf .princess-img-stage { perspective: none !important; animation: princessLevitate 2.6s ease-in-out infinite; will-change: transform; }
+  body.mobile-perf .princess-rig-mesh { perspective: none !important; filter: none !important; }
   body.mobile-perf .princess-img { filter: none !important; }
-  body.mobile-perf .character-stage.spear-power .princess-img,
-  body.mobile-perf .character-stage.spear-overdrive .princess-img { filter: brightness(1.24) contrast(1.06) !important; }
-  body.mobile-perf .character-stage.palm-mult .princess-img { filter: brightness(1.16) !important; }
+  body.mobile-perf .character-stage.spear-power .princess-rig-mesh,
+  body.mobile-perf .character-stage.spear-overdrive .princess-rig-mesh { filter: brightness(1.24) contrast(1.06) !important; }
+  body.mobile-perf .character-stage.palm-mult .princess-rig-mesh { filter: brightness(1.16) !important; }
   body.mobile-perf .game-stage.spear-surge-active .board-wrap-center { filter: none !important; opacity: 0.58; transition: opacity 0.2s ease; }
   body.mobile-perf .reel-grid.tease-active .reel-col:not(.teasing) { filter: none !important; opacity: 0.44; }
   body.mobile-perf .reel-col.teasing { filter: none !important; animation: none !important; }
@@ -2821,9 +2913,13 @@
             <div class="spear-sky-beam" id="spearSkyBeam"></div>
             <div class="spear-corona-ring" id="spearCoronaRing"></div>
             <div class="spear-blade-glow" id="spearBladeGlow"></div>
-            <img class="princess-wing wing-left" src="assets/valkyrie-wing-l.png" alt="" aria-hidden="true" draggable="false" />
-            <img class="princess-wing wing-right" src="assets/valkyrie-wing-r.png" alt="" aria-hidden="true" draggable="false" />
-            <img class="princess-img princess-body" src="assets/valkyrie-body.png" alt="Aurelia Solar Valkyrie" draggable="false" />
+            <div class="princess-rig-mesh">
+              <img class="princess-wing wing-left" data-rig-src="valkyrie-wing-l.png" alt="" aria-hidden="true" draggable="false" />
+              <img class="princess-wing wing-right" data-rig-src="valkyrie-wing-r.png" alt="" aria-hidden="true" draggable="false" />
+              <img class="princess-dress dress-left" data-rig-src="valkyrie-dress-l.png" alt="" aria-hidden="true" draggable="false" />
+              <img class="princess-dress dress-right" data-rig-src="valkyrie-dress-r.png" alt="" aria-hidden="true" draggable="false" />
+              <img class="princess-img princess-body" data-rig-src="valkyrie-body.png" alt="Aurelia Solar Valkyrie" draggable="false" />
+            </div>
             <div class="wand-tip-flare" id="wandTipFlare"></div>
             <div class="spear-tip-flare" id="spearTipFlare"></div>
           </div>
@@ -3457,14 +3553,11 @@
     return path;
   }
   function warmSymbolAssetCache() {
-    if (IS_MOBILE_PERF) {
-      const heroBody = document.querySelector('.princess-body');
-      const wingL = document.querySelector('.princess-wing.wing-left');
-      const wingR = document.querySelector('.princess-wing.wing-right');
-      if (heroBody) heroBody.src = 'assets/m/valkyrie-body.png';
-      if (wingL) wingL.src = 'assets/m/valkyrie-wing-l.png';
-      if (wingR) wingR.src = 'assets/m/valkyrie-wing-r.png';
-    }
+    const rigBase = IS_MOBILE_PERF ? 'assets/m/' : 'assets/';
+    document.querySelectorAll('[data-rig-src]').forEach((el) => {
+      const file = el.getAttribute('data-rig-src');
+      if (file) el.src = rigBase + file;
+    });
     const paths = [
       ...Object.values(SYMBOLS).map((s) => s.img).filter(Boolean),
       'assets/mult-green.png', 'assets/mult-blue.png', 'assets/mult-pink.png', 'assets/mult-gold.png'
