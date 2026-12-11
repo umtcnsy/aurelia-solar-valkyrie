@@ -2,6 +2,10 @@
 
 All notable versions of **Aurelia: Solar Valkyrie** (evolved from *Starlight Princess* & *Olympus Thunder*) are documented below and correspond directly to tagged commits and GitHub Releases.
 
+## [16.1.0] - 2026-12-11 — Subtle Hero Rightward Framing Polish
+### Changed
+- **Refined Aurelia Resting Position (Desktop + Mobile)**: Nudged Aurelia slightly rightward (`+26px` at 1080p, `+20px` at 1440p/laptop, `+14px` tablet/mobile) so Column 6 multipliers (`25x`+) stay 100% clear on Desktop and mobile left plaques (`DOUBLE CHANCE` / `ROUND MULTIPLIER`) have cleaner breathing room while keeping her hero wing overlap intact.
+
 ## [16.0.0] - 2026-12-11 — Big Win Center-Stage Solar Spear Overdrive (Desktop + 129 FPS Mobile)
 ### Fixed & Added
 - **Center-Stage Big / Mega / Super / Sensational / Max Win Choreography (`flyAureliaToCenter`)**:

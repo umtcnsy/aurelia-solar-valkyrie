@@ -2,7 +2,7 @@
 
 [![Play Instant Demo](https://img.shields.io/badge/%E2%96%B6_PLAY_NOW-Instant_Demo-00e701?style=for-the-badge)](https://umtcnsy.github.io/aurelia-solar-valkyrie/play/)
 [![Interactive Share Studio](https://img.shields.io/badge/SHARE_%26_QA_STUDIO-Base_%7C_Social_%7C_Replay-ffd54f?style=for-the-badge)](https://umtcnsy.github.io/aurelia-solar-valkyrie/share/)
-[![Latest Release](https://img.shields.io/badge/release-v16.0.0-8b5cf6?style=for-the-badge)](https://github.com/umtcnsy/aurelia-solar-valkyrie/releases/tag/v16.0.0)
+[![Latest Release](https://img.shields.io/badge/release-v16.1.0-8b5cf6?style=for-the-badge)](https://github.com/umtcnsy/aurelia-solar-valkyrie/releases/tag/v16.1.0)
 [![Stake Engine Compliant](https://img.shields.io/badge/Stake_Engine_RGS-100%25_Compliant-1a9fff?style=for-the-badge)](#-stake-engine-rgs--compliance-checklist)
 
 A **6×5 Pay Anywhere** cascading slot game built for **Stake Engine / RGS** compliance, pairing AAA 512×512 baroque-gold jewelry artwork, WebGL bloom & volumetric lighting, dual forked spear lightning choreography, zero-dependency procedural Web Audio synthesis, and a mathematically verified Python RGS simulation suite.
