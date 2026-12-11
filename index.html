@@ -1040,10 +1040,16 @@
     z-index: 20;
   }
   .character-stage.center-surge {
-    z-index: 33;
+    z-index: 33 !important;
   }
   .game-stage.spear-celebrate .character-stage {
-    z-index: 34;
+    z-index: 33 !important;
+  }
+  .game-stage.spear-celebrate .valkyrie-logo-crest,
+  .game-stage.spear-celebrate .mult-collector,
+  .game-stage.spear-celebrate .princess-callout {
+    opacity: 0 !important;
+    transition: opacity 0.2s ease;
   }
   .character-stage.spear-overdrive .princess-rim-glow {
     background: radial-gradient(circle, #ffffff 0%, rgba(255, 232, 110, 0.96) 28%, rgba(255, 132, 18, 0.78) 54%, rgba(255, 42, 148, 0.34) 74%, transparent 86%);
@@ -1117,9 +1123,9 @@
     will-change: transform;
     transition: transform 0.28s cubic-bezier(0.22, 1.15, 0.36, 1);
   }
-  /* Dramatic Center-Stage Valkyrie Surge when casting Big Multipliers (25x–500x)! */
+  /* Dramatic Center-Stage Valkyrie Surge when casting Big Multipliers (25x–500x) & Big / Mega / Max Wins! */
   .character-stage.center-surge .princess-wrap {
-    transform: translate3d(var(--surge-x, -35vw), var(--surge-y, 0px), 0) scale(1.08);
+    transform: translate3d(var(--surge-x, -35vw), var(--surge-y, 0px), 0) scale(var(--surge-scale, 1.1));
   }
   /* Pixel-locked 685x860 5-Layer Animated Valkyrie Rig (Wings + Flowing Royal Cape/Skirt + Front Armor/Spear) */
   .princess-img-stage {
@@ -1910,7 +1916,17 @@
   }
   .auto-check input { accent-color: #00cf54; width: 16px; height: 16px; }
 
-  /* Overlays: Big Win, Free Spins, Replay Start/End, Connection Error, Loader */
+  /* Overlays: Big Win Dimmer (z:31 behind Center-Stage Aurelia z:33 & FX z:35) + Text Overlay (z:36) */
+  .bigwin-dimmer {
+    position: absolute;
+    inset: 0;
+    z-index: 31;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at 50% 42%, rgba(72, 18, 92, 0.72) 0%, rgba(16, 6, 36, 0.88) 58%, rgba(8, 4, 20, 0.94) 100%);
+    transition: opacity 0.24s ease;
+  }
+  .bigwin-dimmer.show { opacity: 1; }
   .overlay-backdrop {
     position: absolute; inset: 0; z-index: 32;
     background: radial-gradient(circle at 46% 48%, rgba(44, 12, 72, 0.76) 0%, rgba(10, 8, 26, 0.86) 62%, rgba(28, 8, 38, 0.56) 100%);
@@ -1918,8 +1934,16 @@
     display: none; align-items: center; justify-content: center;
     flex-direction: column; padding: 14px; text-align: center;
   }
+  #bigWinOverlay {
+    z-index: 36;
+    background: linear-gradient(180deg, transparent 0%, transparent 46%, rgba(18, 4, 34, 0.58) 70%, rgba(10, 2, 22, 0.86) 100%);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    justify-content: flex-end;
+    padding: 14px 14px clamp(26px, 7.5vh, 78px);
+  }
   #bigWinOverlay.show {
-    padding-right: clamp(14px, 16vw, 290px);
+    padding-right: 14px;
   }
   .overlay-backdrop.show { display: flex; animation: fadeIn 0.2s ease; }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -2246,21 +2270,37 @@
   body.mobile-perf .symbol-node svg.mult-label-svg,
   body.mobile-perf .symbol-node svg.scatter-banner-svg { filter: none !important; }
   body.mobile-perf .princess-magic-ring { display: none !important; }
-  body.mobile-perf .princess-rim-glow { display: none !important; filter: none !important; mix-blend-mode: normal; }
-  body.mobile-perf .character-stage.spear-power .princess-rim-glow,
-  body.mobile-perf .character-stage.spear-overdrive .princess-rim-glow,
-  body.mobile-perf .character-stage.center-surge .princess-rim-glow {
-    display: block !important;
-    filter: none !important;
-    animation: none !important;
-    background: radial-gradient(circle, rgba(255, 252, 200, 0.85) 0%, rgba(255, 186, 36, 0.52) 38%, rgba(255, 60, 172, 0.18) 64%, transparent 78%);
-  }
+  body.mobile-perf .princess-rim-glow { display: none !important; }
+  body.mobile-perf .spear-corona-ring { display: none !important; }
+  body.mobile-perf .spear-tip-flare { mix-blend-mode: screen; opacity: 0; }
   body.mobile-perf .spear-tip-flare::before,
   body.mobile-perf .spear-tip-flare::after,
   body.mobile-perf .spear-sky-beam,
-  body.mobile-perf .spear-blade-glow { display: none !important; }
-  body.mobile-perf .spear-corona-ring { display: none !important; }
-  body.mobile-perf .spear-tip-flare { mix-blend-mode: normal; opacity: 0 !important; }
+  body.mobile-perf .spear-blade-glow { filter: none !important; }
+  body.mobile-perf .spear-tip-flare::before {
+    width: 190px;
+    height: 11px;
+    background: radial-gradient(ellipse at center, #ffffff 0%, rgba(255, 240, 150, 0.86) 24%, rgba(255, 184, 36, 0.34) 55%, transparent 74%);
+  }
+  body.mobile-perf .spear-tip-flare::after {
+    width: 11px;
+    height: 155px;
+    background: radial-gradient(ellipse at center, #ffffff 0%, rgba(255, 240, 150, 0.86) 24%, rgba(255, 184, 36, 0.34) 55%, transparent 74%);
+  }
+  body.mobile-perf .spear-sky-beam {
+    width: 56px;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 196, 48, 0.24) 24%, rgba(255, 246, 178, 0.72) 48%, #ffffff 50%, rgba(255, 246, 178, 0.72) 52%, rgba(255, 196, 48, 0.24) 76%, transparent 100%);
+  }
+  body.mobile-perf .character-stage.spear-power .spear-tip-flare,
+  body.mobile-perf .character-stage.spear-overdrive .spear-tip-flare { opacity: 1 !important; }
+  body.mobile-perf .character-stage.spear-power .spear-tip-flare::before,
+  body.mobile-perf .character-stage.spear-power .spear-tip-flare::after,
+  body.mobile-perf .character-stage.spear-overdrive .spear-tip-flare::before,
+  body.mobile-perf .character-stage.spear-overdrive .spear-tip-flare::after { opacity: 0.94; }
+  body.mobile-perf .character-stage.spear-power .spear-sky-beam { opacity: 0.68; transform: scaleX(0.85); }
+  body.mobile-perf .character-stage.spear-overdrive .spear-sky-beam { opacity: 0.82; transform: scaleX(1.18); }
+  body.mobile-perf .character-stage.spear-power .spear-blade-glow { opacity: 0.8; }
+  body.mobile-perf .character-stage.spear-overdrive .spear-blade-glow { opacity: 0.95; }
   @keyframes wingFlapLeftMob {
     0%, 100% { transform: translate3d(0, 0, 0) rotate(5.5deg) scaleX(1.0); }
     42%      { transform: translate3d(0, 0, 0) rotate(-11.5deg) scaleX(0.85); }
@@ -2409,8 +2449,8 @@
       z-index: 9;
       overflow: visible;
     }
-    .character-stage.center-surge { z-index: 34 !important; }
-    .game-stage.spear-celebrate .character-stage { z-index: 26 !important; }
+    .character-stage.center-surge { z-index: 33 !important; }
+    .game-stage.spear-celebrate .character-stage { z-index: 33 !important; }
 
     .valkyrie-logo-crest {
       position: absolute;
@@ -2459,7 +2499,7 @@
       z-index: 10;
     }
     .character-stage.center-surge .princess-wrap {
-      transform: translate3d(var(--surge-x, -20vw), var(--surge-y, 22vh), 0) scale(1.06);
+      transform: translate3d(var(--surge-x, -20vw), var(--surge-y, 22vh), 0) scale(var(--surge-scale, 1.12));
     }
 
     /* Stacked Pragmatic-Style Feature Plaques Nested Directly Under Logo on Left of Aurelia! */
@@ -2674,7 +2714,8 @@
       gap: 10px;
       max-height: 62dvh;
     }
-    #bigWinOverlay.show { padding: 14px; }
+    #bigWinOverlay { padding: 14px 14px max(26px, 8dvh); }
+    #bigWinOverlay.show { padding: 14px 14px max(26px, 8dvh); }
     .bigwin-tier { font-size: clamp(28px, 9.5vw, 48px); }
     .bigwin-amount { font-size: clamp(32px, 11vw, 56px); }
     .bigwin-sub { font-size: 12px; }
@@ -3049,7 +3090,10 @@
       <button class="prag-cta-green" id="startAutoConfirmBtn" type="button">START AUTOPLAY</button>
     </div>
 
-    <!-- Big Win Overlay -->
+    <!-- Big Win Dimmer Backdrop (z:31 sits behind Center-Stage Aurelia z:33 & FX z:35) -->
+    <div class="bigwin-dimmer" id="bigWinDimmer"></div>
+
+    <!-- Big Win Overlay (z:36 sits cleanly in lower-center below Aurelia's blazing spear!) -->
     <div class="overlay-backdrop" id="bigWinOverlay" style="cursor:pointer;">
       <div class="bigwin-tier" id="bigWinTier">BIG WIN</div>
       <div class="bigwin-amount" id="bigWinAmount">0.00</div>
@@ -4720,6 +4764,12 @@
       this.spearRadiant.targetIntensity = active ? intensity : 0;
       this.spearRadiant.dualLightning = active && !!dualLightning;
     }
+    refreshSpearPoint(el = null) {
+      if (el) this.spearRadiant.el = el;
+      if (this.spearRadiant.el && this.spearRadiant.el.offsetParent !== null) {
+        this.spearRadiant.pt = this.getPt(this.spearRadiant.el, true);
+      }
+    }
 
     // 60 FPS Canvas 2D Cinema Replacements for Mobile WebGL Shader (Shockwaves, 4-Edge Rim Pulse & Screen Flash!)
     setWrathStorm(level, wrath = false) {
@@ -5482,12 +5532,12 @@
         const si = this.spearRadiant.intensity;
         this.spearRadiant.angle += 0.013 * (0.8 + si * 0.65) * dt;
 
-        // Mobile uses ONE tight blazing 150px-radius rotating solar corona (20x less fillrate than 2 full-screen 1084px wheels!)
+        // Mobile uses ONE crisp blazing 215px-radius rotating solar corona (still 12x less fillrate than 2 full-screen wheels -> 100+ FPS!)
         if (IS_MOBILE_PERF) {
-          this.drawGodRayWheel(ctx, sp.x, sp.y, this.spearRadiant.angle, Math.min(1.0, si * 0.92), this.rayWheelGold, 0.42, 165);
+          this.drawGodRayWheel(ctx, sp.x, sp.y, this.spearRadiant.angle, Math.min(1.0, si * 0.96), this.rayWheelGold, 0.72, 215);
         } else {
-          this.drawGodRayWheel(ctx, sp.x, sp.y, this.spearRadiant.angle, Math.min(1.0, si * 0.92), this.rayWheelGold, 0.78);
-          this.drawGodRayWheel(ctx, sp.x, sp.y, -this.spearRadiant.angle * 0.72, Math.min(0.88, si * 0.64), this.rayWheelCyan, 0.62);
+          this.drawGodRayWheel(ctx, sp.x, sp.y, this.spearRadiant.angle, Math.min(1.0, si * 0.95), this.rayWheelGold, 0.84);
+          this.drawGodRayWheel(ctx, sp.x, sp.y, -this.spearRadiant.angle * 0.72, Math.min(0.92, si * 0.68), this.rayWheelCyan, 0.66);
         }
 
         const haloR = (IS_MOBILE_PERF ? (68 + 26 * si) : (84 + 38 * si)) * (0.94 + 0.08 * Math.sin(ts * 0.014));
@@ -5830,6 +5880,7 @@
     multCollector: document.getElementById('multCollector'),
     multCollectorLabel: document.getElementById('multCollectorLabel'),
     multCollectorVal: document.getElementById('multCollectorVal'),
+    bigWinDimmer: document.getElementById('bigWinDimmer'),
     bigWinOverlay: document.getElementById('bigWinOverlay'),
     bigWinTier: document.getElementById('bigWinTier'),
     bigWinAmount: document.getElementById('bigWinAmount'),
@@ -6335,35 +6386,52 @@
     }
   }
 
+  // Smoothly flies Aurelia to DEAD CENTER of the screen (used by 25x-500x Multiplier Surges AND Big/Mega/Max Wins!)
+  // Uses DOMMatrix offset subtraction so even mid-return from a prior 100x surge, she ALWAYS lands at EXACT dead center!
+  async function flyAureliaToCenter(targetYFrac = 0.46, scaleVal = 1.10) {
+    const isVisibleStage = dom.characterStage && dom.characterStage.offsetParent !== null && dom.princessWrap;
+    if (!isVisibleStage) return false;
+    const sr = dom.gameStage.getBoundingClientRect();
+    const wr = dom.princessWrap.getBoundingClientRect();
+    const cs = getComputedStyle(dom.princessWrap);
+    let m41 = 0, m42 = 0;
+    if (cs.transform && cs.transform !== 'none') {
+      try {
+        const mat = new DOMMatrix(cs.transform);
+        m41 = mat.m41 || 0;
+        m42 = mat.m42 || 0;
+      } catch (_) {}
+    }
+    const baseX = (wr.left + wr.width * 0.5) - m41;
+    const baseY = (wr.top + wr.height * 0.5) - m42;
+    const dx = (sr.left + sr.width * 0.5) - baseX;
+    const dy = (sr.top + sr.height * targetYFrac) - baseY;
+    dom.princessWrap.style.setProperty('--surge-x', `${Math.round(dx)}px`);
+    dom.princessWrap.style.setProperty('--surge-y', `${Math.round(dy)}px`);
+    dom.princessWrap.style.setProperty('--surge-scale', String(scaleVal));
+    await new Promise((r) => requestAnimationFrame(r));
+    dom.gameStage.classList.add('spear-surge-active');
+    dom.characterStage.classList.remove('casting', 'palm-mult', 'excited');
+    const arrived = new Promise((resolve) => {
+      let done = false;
+      const finish = () => { if (!done) { done = true; dom.princessWrap.removeEventListener('transitionend', onEnd); resolve(); } };
+      const onEnd = (e) => { if (e.propertyName === 'transform') finish(); };
+      dom.princessWrap.addEventListener('transitionend', onEnd);
+      setTimeout(finish, 340);
+    });
+    dom.characterStage.classList.add('center-surge');
+    await arrived;
+    await new Promise((r) => requestAnimationFrame(r));
+    fx.refreshSpearPoint(dom.spearTipFlare);
+    return true;
+  }
+
   // EPIC CENTER-STAGE VALKYRIE SURGE: Aurelia flies to DEAD CENTER of the screen for Big Multipliers (25x-500x)
   // while Dual Left & Right Forked Lightning crashes into BOTH sides of her blazing Golden Spear!
   async function triggerCenterSpearSurge(multVal, targetEl, beamCol, autoReturn = true) {
-    const isVisibleStage = dom.characterStage && dom.characterStage.offsetParent !== null && dom.princessWrap;
     const isEpic = multVal >= 100;
     const pwr = isEpic ? 1.65 : 1.3;
-
-    if (isVisibleStage && !dom.characterStage.classList.contains('center-surge')) {
-      const sr = dom.gameStage.getBoundingClientRect();
-      const wr = dom.princessWrap.getBoundingClientRect();
-      const dx = (sr.left + sr.width * 0.5) - (wr.left + wr.width * 0.5);
-      const dy = (sr.top + sr.height * 0.47) - (wr.top + wr.height * 0.5);
-      dom.princessWrap.style.setProperty('--surge-x', `${Math.round(dx)}px`);
-      dom.princessWrap.style.setProperty('--surge-y', `${Math.round(dy)}px`);
-      await new Promise((r) => requestAnimationFrame(r));
-      dom.gameStage.classList.add('spear-surge-active');
-      dom.characterStage.classList.remove('casting', 'palm-mult', 'excited');
-      const arrived = new Promise((resolve) => {
-        let done = false;
-        const finish = () => { if (!done) { done = true; dom.princessWrap.removeEventListener('transitionend', onEnd); resolve(); } };
-        const onEnd = (e) => { if (e.propertyName === 'transform') finish(); };
-        dom.princessWrap.addEventListener('transitionend', onEnd);
-        setTimeout(finish, 460);
-      });
-      dom.characterStage.classList.add('center-surge');
-      // Guarantee Aurelia has 100% arrived at DEAD CENTER before igniting Dual Spear Lightning!
-      await arrived;
-      await new Promise((r) => requestAnimationFrame(r));
-    }
+    await flyAureliaToCenter(IS_MOBILE_PERF ? 0.42 : 0.47, isEpic ? 1.12 : 1.08);
 
     // NOW ignite blazing Spear Overdrive & Dual Left + Right Lightning directly at her CENTER-STAGE SPEAR!
     princessReact(isEpic ? 'spear-overdrive' : 'spear-power', `${multVal}x SOLAR SPEAR!`, true);
@@ -6482,8 +6550,8 @@
         sound.playSpearAwakening(1.65);
         sound.playThunderClap(1.55);
         sound.playFanfare(1.35);
-        princessReact('spear-overdrive', 'MAX WIN! 5,000x', true);
-        fx.setSpearRadiant(true, dom.spearTipFlare, 1.65, true);
+        princessReact('spear-overdrive', '', true);
+        fx.setSpearRadiant(true, dom.spearTipFlare, 1.75, true);
       } else if (isEpicOrMax) {
         fx.emitWingSurgeBurst(dom.princessWrap);
         fx.emitSpearDualLightning(dom.spearTipFlare, waveCol, 1.35 + idx * 0.15);
@@ -6491,20 +6559,29 @@
         sound.playSpearAwakening(1.0 + idx * 0.2);
         sound.playThunderClap(0.95 + idx * 0.22);
         sound.playFanfare(1 + idx * 0.12);
-        princessReact('spear-overdrive', tiers[idx].label, true);
-        fx.setSpearRadiant(true, dom.spearTipFlare, 1.15 + idx * 0.18, true);
+        princessReact('spear-overdrive', '', true);
+        fx.setSpearRadiant(true, dom.spearTipFlare, 1.25 + idx * 0.18, true);
       } else {
-        sound.playThunderClap(0.9);
+        fx.emitWingSurgeBurst(dom.princessWrap);
+        fx.emitSpearDualLightning(dom.spearTipFlare, '#ffd700', 1.22);
+        fx.emitSpearDivineBeamTo(dom.spearTipFlare, dom.bigWinTier, '#ffd700', 1.08, -64);
+        sound.playSpearAwakening(1.05);
+        sound.playThunderClap(0.95);
         sound.playFanfare(1);
-        princessReact('spear-power', tiers[idx].label, true);
-        fx.setSpearRadiant(true, dom.spearTipFlare, 0.88, true);
+        princessReact('spear-power', '', true);
+        fx.setSpearRadiant(true, dom.spearTipFlare, 1.12, true);
       }
     };
 
     dom.bigWinAmount.textContent = fmt(0);
     dom.gameStage.classList.add('spear-celebrate');
+    if (dom.bigWinDimmer) dom.bigWinDimmer.classList.add('show');
     dom.bigWinOverlay.classList.add('show');
     fx.setGodRays(1.0); fx.setGoldRain(true); sound.duckMusic(true);
+
+    // FLY AURELIA TO DEAD CENTER OF THE SCREEN FIRST so her blazing Solar Spear radiates from center stage!
+    const isPortraitMob = window.innerWidth <= 820 && window.innerHeight >= 500;
+    await flyAureliaToCenter(isPortraitMob ? 0.39 : 0.46, isPortraitMob ? 1.06 : 1.12);
     applyTier(0);
 
     const ratio = winUnits / Math.max(1, baseBetUnits);
@@ -6525,7 +6602,9 @@
     glShader.setStorm(state.inFreeSpins ? 0.85 : 0.28, state.inFreeSpins);
     sound.duckMusic(false);
     dom.bigWinOverlay.classList.remove('show');
+    if (dom.bigWinDimmer) dom.bigWinDimmer.classList.remove('show');
     dom.gameStage.classList.remove('spear-celebrate');
+    endCenterSpearSurge();
     clearPrincessPower();
   }
 

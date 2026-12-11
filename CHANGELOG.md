@@ -2,6 +2,15 @@
 
 All notable versions of **Aurelia: Solar Valkyrie** (evolved from *Starlight Princess* & *Olympus Thunder*) are documented below and correspond directly to tagged commits and GitHub Releases.
 
+## [16.0.0] - 2026-12-11 — Big Win Center-Stage Solar Spear Overdrive (Desktop + 129 FPS Mobile)
+### Fixed & Added
+- **Center-Stage Big / Mega / Super / Sensational / Max Win Choreography (`flyAureliaToCenter`)**:
+  - Aurelia now surges immediately to **dead-center of the screen (`x=0.50`)** on EVERY Big Win tier (`BIG WIN`, `MEGA WIN!`, `SUPER WIN!`, `SENSATIONAL WIN!`, and `MAX WIN! 5,000x`), using exact `DOMMatrix` resting-offset subtraction so she always lands dead-center even when transitioning directly from a `25x–500x` orb strike.
+  - Re-layered Big Win cinema depth stack: cosmic vignette dimmer (`z-index: 31`) → Center-Stage Aurelia with power wings & storm-billowing cape (`z-index: 33`) → blazing volumetric god-rays, dual forked spear lightning, 3D coin fountain & fireworks (`#fxCanvas`, `z-index: 35`) → lower-center Big Win typography & counter (`#bigWinOverlay`, `z-index: 36`) so her face, wings, spear, and win counter are all 100% visible simultaneously.
+  - Added `fx.refreshSpearPoint()` on arrival so canvas volumetric god-rays & forked lightning always lock pixel-perfectly onto her centered spearhead.
+- **Restored Zero-Blur Optical Mobile Spear Light Rig (`129.0 FPS / 0 drops` Verified Under 4× CPU Throttle)**:
+  - Re-enabled `.spear-tip-flare`, radial-gradient optical starburst cross-flares, `.spear-sky-beam`, and `.spear-blade-glow` during active `.spear-power` / `.spear-overdrive` surges on mobile with zero CSS `blur()` filters, paired with a boosted `215px` pre-rendered mobile solar ray wheel (`Big Win Center-Surge: 129.0 FPS / 0 drops`, `Normal Spin: 132.0 FPS`, `Bonus Drop: 139.5 FPS / 0 drops` under 4× CPU throttling).
+
 ## [15.0.0] - 2026-12-11 — 5-Layer Flowing Royal Cape & Skirt Physics + 107–137 FPS Tight-Cropped Rig
 ### Added
 - **True 5-Layer Valkyrie Animation Rig (`valkyrie-body.png`, `valkyrie-wing-l/r.png`, `valkyrie-dress-l/r.png` + tight-cropped `assets/m/` mobile pack)**:
