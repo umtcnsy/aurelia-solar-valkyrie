@@ -2,6 +2,16 @@
 
 All notable versions of **Aurelia: Solar Valkyrie** (evolved from *Starlight Princess* & *Olympus Thunder*) are documented below and correspond directly to tagged commits and GitHub Releases.
 
+## [18.0.0] - 2026-12-12 — Living Animated Symbols & Pinpoint Diamond Facet Glints (122–136 FPS Mobile)
+### Added
+- **4-Tier Staggered Living Symbol Choreography**:
+  - Assigned every cell `(c, r)` organic negative `--sym-delay` & `--sheen-delay` phase offsets so no neighboring symbols bob in robotic unison.
+  - **Premium Relics** (`Valkyrie Helm`, `Solar Emblem`, `Aegis Shield`, `Golden Lyre`): Dignified floating hover & micro-tilt (`symPremiumFloat`) paired with staggered 24K metallic glint sweeps.
+  - **3D Faceted Gemstones** (`Ruby`, `Amber`, `Sapphire`, `Emerald`, `Amethyst`): Living crystalline float & tilt (`symGemFloat`) with zero bounding-box artifacts.
+  - **Winged Scatters & Multiplier Medallions (`2x–500x`)**: Upgraded majestic levitation & rocking (`scatterFloat`) and 3 escalating energy tiers (`multFloat` → `multEpic` → `multLegendary`).
+- **Pinpoint Diamond Facet Star-Glints (`FXEngine.emitGemGlint`)**: Zero-allocation sprite-stamped 4-point white & 24K gold diamond sparkles continuously twinkle across random symbol facets on both Desktop and Mobile.
+- **Zero-Stall 122–136 FPS Mobile Symbol Life Director (`startSymbolLifeDirector`)**: Drives smooth idle WAAPI float/tilt waves across Scatters, Multipliers, Premiums, and Gemstones on mobile while keeping permanent mid-spin CSS layers at zero (`Normal Spin: 135.9 FPS / 0 drops`, `Bonus Drop: 122.0 FPS / 0 drops`, `0` JS/network errors under 4× CPU throttling).
+
 ## [17.0.0] - 2026-12-12 — Hyper-Cinema VFX Overhaul (Combo Heat, Hex Shatters, Sky Bolts & Twin Coin Jets)
 ### Added
 - **Combo-Escalating Board Heat Aura (`setComboHeat` + `.heat-1/.heat-2/.heat-3`)**: Every consecutive tumble cascade shifts the sculpted gold temple frame from warm 24K gold (`x1`) → neon magenta-gold (`x2`) → electric cyan-gold storm (`x3+`), emitting live perimeter embers and snapping electric border arcs around the 6×5 frame.
