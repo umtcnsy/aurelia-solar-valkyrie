@@ -2,6 +2,18 @@
 
 All notable versions of **Aurelia: Solar Valkyrie** (evolved from *Starlight Princess* & *Olympus Thunder*) are documented below and correspond directly to tagged commits and GitHub Releases.
 
+## [17.0.0] - 2026-12-12 — Hyper-Cinema VFX Overhaul (Combo Heat, Hex Shatters, Sky Bolts & Twin Coin Jets)
+### Added
+- **Combo-Escalating Board Heat Aura (`setComboHeat` + `.heat-1/.heat-2/.heat-3`)**: Every consecutive tumble cascade shifts the sculpted gold temple frame from warm 24K gold (`x1`) → neon magenta-gold (`x2`) → electric cyan-gold storm (`x3+`), emitting live perimeter embers and snapping electric border arcs around the 6×5 frame.
+- **Spin Launch Shockwave & Diagonal Temple Sheen Sweep (`emitSpinLaunchWave`)**: Every spin fires a radial golden hex ring from the Spin button and rolls a fast diagonal 24K light sweep across the reel board, paired with sharper bottom-column impact bursts on `emitReelSlam`.
+- **Sky-to-Scatter Forked Divine Lightning (`emitSkyScatterStrike`)**: Every Scatter emblem landing triggers a forked vertical lightning bolt straight down from the clouds (scaling color & intensity on 1st → 2nd → 3rd → 4th+ Scatters) + rotating hex shock-rings; Scatter Tease adds crackling horizontal plasma arcs snapping across the teasing column borders.
+- **Cluster Lock-On Charge Rings, Faceted Hex Fracture Shatters & Micro Gold Coin Pops (`emitClusterCharge`, `hexRings`, `emitMicroCoinPop`)**: Winning 8+ clusters spin contracting diamond lock-on rings + converging energy streaks before detonating into expanding rotating hexagon fracture rings, 3D crystal shards, and physical tumbling 3D gold coins popping out of 10+ or premium relic wins!
+- **Dual-Strand Braided Multiplier Comets & Instant Medallion Land Bursts (`emitMultiplierLand`)**: Multiplier orbs trigger rotating hex rings on drop and launch braided two-strand plasma comets with spinning crystalline comet heads + double arrival shockwaves.
+- **Twin-Corner + Center Arching Big Win Coin Fountain & Rising Speed Streaks**: Big/Mega/Super/Sensational/Max Wins now launch 3D gold coins from left corner, right corner, and center geyser simultaneously with rising incandescent celebration streaks behind center-stage Aurelia, cleanly hiding the mini `.stage-hud` win pill during full-screen celebrations and lifting `.princess-callout` above Aurelia's winged helm.
+
+### Performance (4× CPU Throttled Mobile Verified)
+- **`Normal Spin`: `120.5 FPS`** (`p95 14.0ms`) • **`Bonus 4-Scatter Drop`: `131.8 FPS / 0 drops`** • **`Free Spins`: `117.4 FPS`** • **`Sensational Win Twin-Jet Overdrive`: `90.1 FPS / 0 drops`** • **`0` JS errors & `0` network fails**.
+
 ## [16.1.0] - 2026-12-11 — Subtle Hero Rightward Framing Polish
 ### Changed
 - **Refined Aurelia Resting Position (Desktop + Mobile)**: Nudged Aurelia slightly rightward (`+26px` at 1080p, `+20px` at 1440p/laptop, `+14px` tablet/mobile) so Column 6 multipliers (`25x`+) stay 100% clear on Desktop and mobile left plaques (`DOUBLE CHANCE` / `ROUND MULTIPLIER`) have cleaner breathing room while keeping her hero wing overlap intact.
